@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   in English, German, French, Italian, Dutch and Polish.
 - Editable product profile table with multiple SN prefixes per model and
   longest-prefix matching for future model extensions.
+- Diagnostics download for devices and STREAM systems (**Settings → Devices &
+  services → ha EcoFlow official → ⋮ → Download diagnostics**). It includes the
+  product, firmware, master role, connection age, polling layout, blocks the
+  device rejected and all cached register values. Host, serial numbers
+  (device and battery packs) and the system group ID are redacted.
 
 ### Changed
 - Name virtual systems `EcoFLow STREAM System`, `EcoFLow STREAM System (2)`,
