@@ -3,7 +3,7 @@
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, SWITCHES
+from .const import SWITCHES
 
 
 class EcoFlowSwitch(CoordinatorEntity, SwitchEntity):
@@ -37,7 +37,7 @@ class EcoFlowSwitch(CoordinatorEntity, SwitchEntity):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     entities = [
         EcoFlowSwitch(coordinator, reg, SWITCHES[reg["offset"]])
         for reg in coordinator.registers

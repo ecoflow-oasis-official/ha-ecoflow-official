@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   requests to 28 block requests with the current register schema. Both the
   shared HA connection and bundled client remember rejected blocks and use
   individual reads for those blocks until the integration is reloaded.
+- Store each config entry's coordinator in `entry.runtime_data` instead of
+  `hass.data[DOMAIN][entry_id]`, following current Home Assistant guidance.
+  `hass.data[DOMAIN]` now only holds the shared STREAM system registry and
+  display-number reservations. No user-visible change.
 
 ### Fixed
 - Load entities for an existing firmware-group virtual system even when no

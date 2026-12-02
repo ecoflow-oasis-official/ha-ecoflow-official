@@ -41,7 +41,7 @@ class GroupTests(unittest.IsolatedAsyncioTestCase):
         system = self.ns["get_system"](self.hass, group)
         system.entry = entry
         system._entry_platforms_loaded = True
-        self.hass.data[self.ns["DOMAIN"]][entry_id] = system
+        entry.runtime_data = system
         return system, entry
 
     def sensor(self, system, offset, entity_id="sensor.existing_soc", domain="sensor"):
@@ -129,7 +129,7 @@ class GroupTests(unittest.IsolatedAsyncioTestCase):
         before = (sensor.entity_id, sensor.unique_id, sensor.device_id)
         # The legacy config entry exists but has not loaded its coordinator yet.
         self.hass.data[self.ns["DOMAIN"]]["_stream_systems"].pop("temporary:old")
-        self.hass.data[self.ns["DOMAIN"]].pop(entry.entry_id)
+        del entry.runtime_data
         slave = self.member("slave", 70000, role=0)
         placeholder = self.bind(self.hass, slave)
         owner = self.member("old", 70000, old_group="temporary:old")
@@ -262,7 +262,7 @@ class GroupTests(unittest.IsolatedAsyncioTestCase):
         await self.ns["async_setup_system_entry"](self.hass, entry)
         self.hass.config_entries.async_forward_entry_setups.assert_awaited_once_with(
             entry, self.ns["PLATFORMS"])
-        system = self.hass.data[self.ns["DOMAIN"]][entry.entry_id]
+        system = entry.runtime_data
         self.assertFalse(system.last_update_success)
         self.assertTrue(system._entry_platforms_loaded)
 
@@ -289,7 +289,7 @@ class GroupTests(unittest.IsolatedAsyncioTestCase):
                     lambda entities: added.update({platform: entities}))
         self.hass.config_entries.async_forward_entry_setups.side_effect = forward
         await self.ns["async_setup_system_entry"](self.hass, entry)
-        system = self.hass.data[self.ns["DOMAIN"]][entry.entry_id]
+        system = entry.runtime_data
         self.assertTrue(added["sensor"])
         self.assertTrue(added["number"])
         self.assertTrue(added["select"])
@@ -310,7 +310,7 @@ class GroupTests(unittest.IsolatedAsyncioTestCase):
         self.hass.config_entries.async_forward_entry_setups.side_effect = RuntimeError("platform failed")
         with self.assertRaisesRegex(RuntimeError, "platform failed"):
             await self.ns["async_setup_system_entry"](self.hass, entry)
-        system = self.hass.data[self.ns["DOMAIN"]][entry.entry_id]
+        system = entry.runtime_data
         self.assertIs(system._entry_platforms_loaded, False)
 
     async def test_slave_with_confirmed_group_waits_for_master_before_creating_entry(self):

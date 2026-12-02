@@ -3,7 +3,7 @@
 from homeassistant.components.select import SelectEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, SELECTS, SELECT_OPTION_KEYS
+from .const import SELECTS, SELECT_OPTION_KEYS
 
 
 class EcoFlowSelect(CoordinatorEntity, SelectEntity):
@@ -39,7 +39,7 @@ class EcoFlowSelect(CoordinatorEntity, SelectEntity):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     entities = [
         EcoFlowSelect(coordinator, reg, SELECTS[reg["offset"]])
         for reg in coordinator.registers

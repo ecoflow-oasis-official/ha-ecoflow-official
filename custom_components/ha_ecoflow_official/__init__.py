@@ -117,7 +117,7 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
             "Cannot reach " + str(entry.data[CONF_HOST]) + ": " + str(exc)
         ) from exc
 
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+    entry.runtime_data = coordinator
     _migrate_error_code_entity(hass, entry)
     system = None
     if coordinator.product in STREAM_PRODUCTS:
@@ -156,18 +156,17 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
 
 async def async_unload_entry(hass: HomeAssistant, entry) -> bool:
     if entry.data.get(SYSTEM_ENTRY):
-        coordinator = hass.data[DOMAIN][entry.entry_id]
+        coordinator = entry.runtime_data
         if coordinator._entry_platforms_loaded and not await hass.config_entries.async_unload_platforms(
             entry, PLATFORMS
         ):
             return False
-        hass.data[DOMAIN].pop(entry.entry_id)
         coordinator.entry = None
         coordinator._entry_platforms_loaded = False
         return True
     if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         return False
-    coordinator = hass.data[DOMAIN].pop(entry.entry_id)
+    coordinator = entry.runtime_data
     if system := getattr(coordinator, "_stream_system", None):
         system.async_detach(coordinator.key)
     await coordinator.async_close()

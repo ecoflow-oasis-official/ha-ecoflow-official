@@ -80,7 +80,8 @@ class SystemVisibilityTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_all_five_platforms_create_only_device_points(self):
         await self.prepare(None, self.coord)
-        hass = SimpleNamespace(data={self.ns["DOMAIN"]: {"entry": self.coord}})
+        hass = SimpleNamespace(data={})
+        self.coord.entry.runtime_data = self.coord
         for platform in ("sensor", "number", "select", "switch", "button"):
             tree = ast.parse((COMPONENT / f"{platform}.py").read_text(encoding="utf-8"))
             node = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef)

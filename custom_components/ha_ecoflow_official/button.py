@@ -3,7 +3,7 @@
 from homeassistant.components.button import ButtonEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import BUTTON_WRITES, DOMAIN
+from .const import BUTTON_WRITES
 
 
 class EcoFlowButton(CoordinatorEntity, ButtonEntity):
@@ -26,7 +26,7 @@ class EcoFlowButton(CoordinatorEntity, ButtonEntity):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     entities = [
         EcoFlowButton(coordinator, reg, BUTTON_WRITES[reg["name"]])
         for reg in coordinator.registers

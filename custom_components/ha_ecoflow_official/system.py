@@ -198,7 +198,7 @@ class StreamSystemCoordinator(DataUpdateCoordinator):
             # intact until a canonical entry exists and can own its entities.
             if self.entry is None:
                 return
-            old = self.hass.data.get(DOMAIN, {}).get(entry.entry_id)
+            old = getattr(entry, "runtime_data", None)
             if old is not None and old._entry_platforms_loaded:
                 if not await self.hass.config_entries.async_unload_platforms(entry, PLATFORMS):
                     return
@@ -390,7 +390,7 @@ async def async_setup_system_entry(hass, entry):
     system.entry = entry
     system._entry_platforms_loaded = None  # Setup in progress, not a reload request.
     system.async_update_source()
-    hass.data[DOMAIN][entry.entry_id] = system
+    entry.runtime_data = system
     has_hardware_group = _has_hardware_group(entry, system.group)
     if (system.active_master is None and not entry.data.get(MASTER_SEEN)
             and not has_hardware_group):

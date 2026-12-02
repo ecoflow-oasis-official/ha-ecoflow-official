@@ -6,7 +6,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
     BUTTON_WRITES,
-    DOMAIN,
     EXCLUDED_OFFSETS,
     SELECTS,
     SWITCHES,
@@ -108,7 +107,7 @@ class EcoFlowNumber(CoordinatorEntity, NumberEntity):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     entities = [
         EcoFlowNumber(coordinator, reg)
         for reg in _writable_numbers(coordinator.registers)

@@ -15,7 +15,7 @@ from homeassistant.const import (
 )
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, EXCLUDED_OFFSETS
+from .const import EXCLUDED_OFFSETS
 
 # UINT32 registers shown as dotted versions (high -> low byte segments)
 _VERSION_OFFSETS = {0x0000, 0x000B}
@@ -153,7 +153,7 @@ class EcoFlowSensor(CoordinatorEntity, SensorEntity):
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     entities = [
         EcoFlowSensor(coordinator, reg)
         for reg in coordinator.registers

@@ -173,7 +173,7 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         async def remove(entry_id):
             self.entries.remove(entry)
             self.entities.pop(old.entity_id)
-            self.hass.data[self.ns["DOMAIN"]].pop(entry_id, None)
+            vars(entry).pop("runtime_data", None)
             self.system.entry = None
         self.hass.config_entries.async_remove.side_effect = remove
         await self.ns["async_setup_system_entry"](self.hass, entry)
@@ -289,7 +289,7 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         result = await self.ns["async_setup_system_entry"](self.hass, entry)
         self.assertTrue(result)
         self.assertFalse(self.system.last_update_success)
-        self.assertIs(self.hass.data[self.ns["DOMAIN"]][entry.entry_id], self.system)
+        self.assertIs(entry.runtime_data, self.system)
         self.hass.config_entries.async_forward_entry_setups.assert_awaited_once_with(entry, self.ns["PLATFORMS"])
         self.assertTrue(all(r["region"].startswith("S") for r in self.system.registers))
 
@@ -390,7 +390,7 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         self.system._entry_platforms_loaded = False
         seen = {}
         async def forward(config_entry, platforms):
-            coord = self.hass.data[self.ns["DOMAIN"]][config_entry.entry_id]
+            coord = config_entry.runtime_data
             seen[config_entry.entry_id] = list(coord.registers)
         self.hass.config_entries.async_forward_entry_setups.side_effect = forward
         self.hass.config_entries.async_update_entry = lambda e, **kw: [
@@ -416,7 +416,7 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(all(r["region"].startswith("S") for r in seen[virtual.entry_id]))
         self.assertEqual(old.config_entry_id, virtual.entry_id)
         self.assertTrue(await ns["async_unload_entry"](self.hass, entry))
-        self.assertIn(virtual.entry_id, self.hass.data[self.ns["DOMAIN"]])
+        self.assertIs(virtual.runtime_data, self.system)
         self.assertFalse(self.system.last_update_success)
         self.assertEqual(old.config_entry_id, virtual.entry_id)
         physical.async_close.assert_awaited_once()
