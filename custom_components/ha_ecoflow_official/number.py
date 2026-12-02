@@ -2,9 +2,11 @@
 
 
 from homeassistant.components.number import NumberEntity, NumberMode
+from homeassistant.const import EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
+    CONFIG_OFFSETS,
     BUTTON_WRITES,
     DOMAIN,
     EXCLUDED_OFFSETS,
@@ -73,6 +75,8 @@ class EcoFlowNumber(CoordinatorEntity, NumberEntity):
         self._reg = reg
         self._attr_translation_key = f"reg_{reg['offset']:04x}"
         self._attr_unique_id = f"{coordinator.key}-{reg['offset']:04X}"
+        if reg["offset"] in CONFIG_OFFSETS:
+            self._attr_entity_category = EntityCategory.CONFIG
         self._attr_device_info = coordinator.device_info
         device_class, unit = unit_device_class(reg["unit"], reg["name"])
         self._attr_device_class = device_class

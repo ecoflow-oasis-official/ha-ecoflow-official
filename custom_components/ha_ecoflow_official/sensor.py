@@ -6,6 +6,7 @@ from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.components.sensor.const import SensorDeviceClass
 from homeassistant.const import (
     PERCENTAGE,
+    EntityCategory,
     UnitOfElectricCurrent,
     UnitOfElectricPotential,
     UnitOfEnergy,
@@ -15,7 +16,12 @@ from homeassistant.const import (
 )
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, EXCLUDED_OFFSETS
+from .const import (
+    DIAGNOSTIC_OFFSETS,
+    DISABLED_BY_DEFAULT_OFFSETS,
+    DOMAIN,
+    EXCLUDED_OFFSETS,
+)
 
 # UINT32 registers shown as dotted versions (high -> low byte segments)
 _VERSION_OFFSETS = {0x0000, 0x000B}
@@ -102,6 +108,10 @@ class EcoFlowSensor(CoordinatorEntity, SensorEntity):
         self._reg = reg
         self._attr_translation_key = f"reg_{reg['offset']:04x}"
         self._attr_unique_id = f"{coordinator.key}-{reg['offset']:04X}"
+        if reg["offset"] in DIAGNOSTIC_OFFSETS:
+            self._attr_entity_category = EntityCategory.DIAGNOSTIC
+        if reg["offset"] in DISABLED_BY_DEFAULT_OFFSETS:
+            self._attr_entity_registry_enabled_default = False
         self._attr_device_info = coordinator.device_info
         device_class, unit = unit_device_class(reg["unit"], reg["name"])
         if reg["offset"] == _BATTERY_CAPACITY_OFFSET:

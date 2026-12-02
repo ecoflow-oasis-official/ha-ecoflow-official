@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   in English, German, French, Italian, Dutch and Polish.
 - Editable product profile table with multiple SN prefixes per model and
   longest-prefix matching for future model extensions.
+- Entity categories: identity, rated values, capabilities, fault/error codes,
+  cell extremes and pack SOH/SN appear under **Diagnostic**; power limits, SOC
+  limits, backup reserve, grid feed-in settings, breaker capacity, LED
+  brightness and similar settings appear under **Configuration**. Live
+  values, setpoints, the control point and bypass switches stay primary.
+  Rarely needed points (protocol version, product number, manufacturer,
+  device clock, reactive/PF limits, fault codes 2–20, error codes 2–10, pack
+  SNs) are created disabled on new installs; existing entities keep their
+  enabled state.
 
 ### Changed
 - Name virtual systems `EcoFLow STREAM System`, `EcoFLow STREAM System (2)`,

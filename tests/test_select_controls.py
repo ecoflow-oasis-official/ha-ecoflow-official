@@ -16,7 +16,8 @@ class SelectTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.ns = load_methods("const.py", {})
         load_methods("registers_schema.py", self.ns)
-        self.ns.update(SelectEntity=SelectEntity, CoordinatorEntity=CoordinatorEntity)
+        self.ns.update(SelectEntity=SelectEntity, CoordinatorEntity=CoordinatorEntity,
+                       EntityCategory=SimpleNamespace(CONFIG="config", DIAGNOSTIC="diagnostic"),)
         load_methods("select.py", self.ns)
         self.coordinator = SimpleNamespace(
             key="existing-entry", device_info={}, data={}, async_write=AsyncMock()

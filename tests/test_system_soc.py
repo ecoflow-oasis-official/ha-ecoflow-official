@@ -25,6 +25,7 @@ class SystemSocTests(unittest.TestCase):
         self.ns.update(
             math=math, SensorEntity=SensorEntity, CoordinatorEntity=CoordinatorEntity,
             SensorDeviceClass=Attributes(), SensorStateClass=Attributes(), PERCENTAGE="%",
+            EntityCategory=Attributes(),
             **{name: Attributes() for name in (
                 "UnitOfElectricCurrent", "UnitOfElectricPotential", "UnitOfEnergy",
                 "UnitOfFrequency", "UnitOfPower", "UnitOfTemperature")},

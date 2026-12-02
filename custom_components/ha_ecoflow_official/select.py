@@ -1,9 +1,10 @@
 """Select platform: enumerated control registers."""
 
 from homeassistant.components.select import SelectEntity
+from homeassistant.const import EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, SELECTS, SELECT_OPTION_KEYS
+from .const import CONFIG_OFFSETS, DOMAIN, SELECTS, SELECT_OPTION_KEYS
 
 
 class EcoFlowSelect(CoordinatorEntity, SelectEntity):
@@ -17,6 +18,8 @@ class EcoFlowSelect(CoordinatorEntity, SelectEntity):
         self._options = options
         self._attr_translation_key = f"reg_{reg['offset']:04x}"
         self._attr_unique_id = f"{coordinator.key}-{reg['offset']:04X}"
+        if reg["offset"] in CONFIG_OFFSETS:
+            self._attr_entity_category = EntityCategory.CONFIG
         self._attr_device_info = coordinator.device_info
         keys = SELECT_OPTION_KEYS.get(reg["offset"], {})
         self._value_to_option = {value: keys.get(value, str(value)) for value in options}

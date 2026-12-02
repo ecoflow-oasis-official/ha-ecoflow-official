@@ -70,3 +70,41 @@ SELECT_OPTION_KEYS = {
         3: "inverter_point", 4: "grid_port_point",
     },
 }
+
+# Entity categories by register offset. A category only moves an entity to the
+# device page's Diagnostic/Configuration section; nothing is hidden or removed.
+# Identity, rated values, capabilities, fault/error codes and pack details.
+DIAGNOSTIC_OFFSETS = frozenset({
+    0x0000, 0x0001, 0x0002, 0x0003, 0x000B, 0x000E,  # Protocol, phase type, IDs, firmware.
+    0x0200, 0x0201, 0x0205,  # Grid code, device clock and time zone.
+    0x020F, 0x0211, 0x0213,  # Rated power and raw status words.
+    0x0221, 0x0223, 0x0227, 0x0260,  # Max active power, full capacity, feed-in cap.
+    *range(0x0266, 0x026A), 0x0270, 0x0271,  # Rated and reactive power limits, PF limits.
+    0x0272, 0x0273, 0x1400, 0x1401,  # Charge/discharge capability.
+    *range(0x0800, 0x0815),  # System fault count and codes.
+    0x0820, 0x1000, 0x1001, 0x1002, 0x1004,  # Pack/device counts, master flag, group.
+    *range(0x2010, 0x201B),  # Device error count and codes.
+    0x2202, 0x2204, 0x2206, 0x2207,  # Cell temperature/voltage extremes.
+    *range(0x2300, 0x230C),  # Pack SOH.
+    *range(0x2310, 0x2369, 8),  # Pack SNs.
+})
+# Diagnostic points rarely needed day to day: created disabled on new installs
+# (existing entities keep their state; users can enable any of them).
+DISABLED_BY_DEFAULT_OFFSETS = frozenset({
+    0x0000, 0x0002, 0x000E,  # Protocol version, product number, manufacturer.
+    0x0201, 0x0205,  # Device clock and time zone.
+    0x0267, 0x0268, 0x0269, 0x0270, 0x0271,  # Apparent/reactive limits, PF limits.
+    *range(0x0802, 0x0815),  # System fault codes 2-20 (count and code 1 stay).
+    *range(0x2012, 0x201B),  # Device error codes 2-10 (count and code 1 stay).
+    *range(0x2310, 0x2369, 8),  # Pack SNs.
+})
+# Settings rather than controls: limits, grid setup and device housekeeping.
+# Setpoints, the control point and bypass switches stay primary controls.
+CONFIG_OFFSETS = frozenset({
+    0x000D, 0x1003,  # Communication address, host election priority.
+    0x0217, 0x2200, 0x2201,  # Backup reserve, SOC lower/upper limit.
+    0x0218, 0x0219, 0x023C,  # Grid feed-in mode, max feed-in power, feed-in %.
+    0x021B, 0x021C,  # Breaker capacity, LED brightness.
+    0x0263,  # Battery control mode.
+    *range(0x1600, 0x1610, 2),  # Eight power limits.
+})

@@ -27,6 +27,7 @@ class NumberControlTests(unittest.IsolatedAsyncioTestCase):
         self.ns.update(
             NumberEntity=NumberEntity, CoordinatorEntity=CoordinatorEntity,
             NumberMode=SimpleNamespace(BOX="box", AUTO="auto"),
+            EntityCategory=SimpleNamespace(CONFIG="config", DIAGNOSTIC="diagnostic"),
             unit_device_class=lambda unit, name: (None, unit),
         )
         load_methods("number.py", self.ns)
