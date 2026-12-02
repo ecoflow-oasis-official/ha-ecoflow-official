@@ -310,6 +310,8 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         harness.setUp()
         flow = harness.flow()
         flow.async_abort = Mock(return_value={"type": "abort"})
+        flow._get_reconfigure_entry = lambda: SimpleNamespace(
+            data={"stream_system": True, "system_id": "default"})
         result = await flow.async_step_reconfigure({"system_id": "second"})
         self.assertEqual(result["type"], "abort")
         flow.async_abort.assert_called_once_with(reason="system_group_read_only")
@@ -367,7 +369,8 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_physical_and_virtual_entry_lifecycles_remain_independent(self):
         entry = SimpleNamespace(entry_id="physical", title="Old title", data={
-            "host": "192.0.2.1", "product": "STREAM 5000"})
+            "host": "192.0.2.1", "product": "STREAM 5000"}, options={},
+            add_update_listener=lambda listener: listener)
         callbacks = []
         entry.async_on_unload = callbacks.append
         self.entries.append(entry)
@@ -501,6 +504,8 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         entry.title = "Old title"
         entry.data["host"] = "192.0.2.1"
         entry.async_on_unload = Mock()
+        entry.options = {}
+        entry.add_update_listener = lambda listener: listener
         physical._data_cache = {}
         physical.product = "STREAM 5000"
         physical.registers = [r for r in self.ns["REGISTERS"] if physical.product in r["products"]]

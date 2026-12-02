@@ -105,8 +105,10 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
     expected_title = "ha EcoFlow official (" + str(entry.data[CONF_HOST]) + ")"
     if entry.title != expected_title:
         hass.config_entries.async_update_entry(entry, title=expected_title)
+    # Options (set in the options flow) take precedence over setup-time data.
+    options = dict(entry.options)
     coordinator = EcoFlowModbusCoordinator(
-        hass, dict(entry.data), entry.entry_id, entry
+        hass, {**entry.data, **options}, entry.entry_id, entry
     )
     try:
         await coordinator.async_config_entry_first_refresh()
@@ -118,6 +120,14 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
         ) from exc
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+
+    async def _async_options_updated(hass, updated_entry):
+        # The integration also updates entry data (serial, product, title);
+        # only a real options change needs a reload.
+        if dict(updated_entry.options) != options:
+            await hass.config_entries.async_reload(updated_entry.entry_id)
+
+    entry.async_on_unload(entry.add_update_listener(_async_options_updated))
     _migrate_error_code_entity(hass, entry)
     system = None
     if coordinator.product in STREAM_PRODUCTS:

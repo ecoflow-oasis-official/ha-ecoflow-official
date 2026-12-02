@@ -111,7 +111,9 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
             vol=SimpleNamespace(Schema=lambda value: value,
                                 Required=lambda key, **kw: key,
                                 Optional=lambda key, **kw: key),
-            config_entries=SimpleNamespace(ConfigFlow=FlowBase, SOURCE_IGNORE="ignore"),
+            config_entries=SimpleNamespace(ConfigFlow=FlowBase, OptionsFlow=object,
+                                           SOURCE_IGNORE="ignore"),
+            callback=lambda func: func,
             probe_device=AsyncMock(return_value=(True, "SN1234")),
         )
         self.ns = load_methods("config_flow.py", namespace)
