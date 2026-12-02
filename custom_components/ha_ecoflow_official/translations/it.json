@@ -25,6 +25,12 @@
       "system_group_read_only": "L’ID del gruppo di sistema viene letto automaticamente dal dispositivo. Il raggruppamento manuale non è supportato."
     }
   },
+  "issues": {
+    "device_unreachable": {
+      "title": "{name} all'indirizzo {host} non risponde",
+      "description": "Home Assistant non riceve una risposta Modbus da {name} all'indirizzo {host} da più di {minutes} minuti e continua a riprovare in background.\n\nVerifica che il dispositivo sia acceso e collegato alla rete, che **Modbus TCP** sia ancora attivo nell'app EcoFlow e che il suo indirizzo IP non sia cambiato. Questo messaggio scompare da solo non appena il dispositivo risponde di nuovo."
+    }
+  },
   "entity": {
     "sensor": {
       "reg_0000": {

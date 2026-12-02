@@ -25,6 +25,12 @@
       "system_group_read_only": "De systeemgroep-ID wordt automatisch van het apparaat gelezen. Handmatig groeperen wordt niet ondersteund."
     }
   },
+  "issues": {
+    "device_unreachable": {
+      "title": "{name} op {host} reageert niet",
+      "description": "Home Assistant heeft al meer dan {minutes} minuten geen Modbus-antwoord ontvangen van {name} op {host} en blijft het op de achtergrond proberen.\n\nControleer of het apparaat aan staat en met je netwerk is verbonden, of **Modbus TCP** nog is ingeschakeld in de EcoFlow-app en of het IP-adres niet is gewijzigd. Deze melding verdwijnt vanzelf zodra het apparaat weer reageert."
+    }
+  },
   "entity": {
     "sensor": {
       "reg_0000": {

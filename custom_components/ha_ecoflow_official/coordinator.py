@@ -13,6 +13,7 @@ from datetime import timedelta
 from time import monotonic
 
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -26,6 +27,7 @@ from .const import (
     RECONNECT_INTERVAL_S,
     RESPONSE_TIMEOUT_MULTIPLIER,
     SYSTEM_GROUP_OFFSET,
+    UNREACHABLE_ISSUE_AFTER_S,
 )
 from .link import create_link
 from .modbus_client import build_read_blocks
@@ -73,6 +75,8 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
         self._heartbeat_task: asyncio.Task | None = None
         self._connection_task: asyncio.Task | None = None
         self._reconnecting = False
+        self._outage_started: float | None = None
+        self._unreachable_issue = False
         self._last_response = monotonic()
         self._display_version: str | None = None
         self._applied_serial: str | None = None
@@ -195,6 +199,7 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
             return min(1, remaining)
         if not self._reconnecting:
             self._reconnecting = True
+            self._outage_started = monotonic()
             self._stream_system_values.clear()
             self._stream_role = None
             self._stream_group_id = None
@@ -205,12 +210,40 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
             await self.link.reconnect()
         except Exception:
             LOGGER.debug("Modbus reconnect failed for %s", self.host, exc_info=True)
+            if (self._outage_started is not None
+                    and monotonic() - self._outage_started >= UNREACHABLE_ISSUE_AFTER_S):
+                self._async_set_unreachable_issue(True)
             return RECONNECT_INTERVAL_S
         self._last_response = monotonic()
         self._reconnecting = False
+        self._outage_started = None
+        self._async_set_unreachable_issue(False)
         LOGGER.info("Modbus connection restored for %s", self.host)
         await self.async_request_refresh()
         return 1
+
+    def _async_set_unreachable_issue(self, unreachable: bool) -> None:
+        """Show a repair while the device stays unreachable; clear it on recovery."""
+        if unreachable == self._unreachable_issue:
+            return
+        self._unreachable_issue = unreachable
+        issue_id = f"device_unreachable_{self.key}"
+        if not unreachable:
+            ir.async_delete_issue(self.hass, DOMAIN, issue_id)
+            return
+        LOGGER.warning("%s at %s still unreachable after %s minutes; raised a repair issue",
+                       self.product, self.host, UNREACHABLE_ISSUE_AFTER_S // 60)
+        ir.async_create_issue(
+            self.hass, DOMAIN, issue_id,
+            is_fixable=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key="device_unreachable",
+            translation_placeholders={
+                "name": self.product,
+                "host": self.host,
+                "minutes": str(UNREACHABLE_ISSUE_AFTER_S // 60),
+            },
+        )
 
     async def _connection_loop(self) -> None:
         while True:
@@ -345,5 +378,7 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
             await asyncio.gather(*tasks, return_exceptions=True)
         self._heartbeat_task = None
         self._connection_task = None
+        # A removed or reloaded entry must not leave a stale repair behind.
+        self._async_set_unreachable_issue(False)
         if self.link is not None:
             await self.link.close()

@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   in English, German, French, Italian, Dutch and Polish.
 - Editable product profile table with multiple SN prefixes per model and
   longest-prefix matching for future model extensions.
+- Repair issue when a device stays unreachable for more than 5 minutes,
+  naming the product and host and what to check. It clears itself when the
+  device responds again or the entry is unloaded.
 
 ### Changed
 - Name virtual systems `EcoFLow STREAM System`, `EcoFLow STREAM System (2)`,

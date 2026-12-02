@@ -293,7 +293,8 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
                                read_all=AsyncMock(return_value={}))
         self.ns.update(DataUpdateCoordinator=CoordinatorBase, asyncio=asyncio,
                        logging=__import__("logging"), timedelta=timedelta,
-                       create_link=Mock(return_value=link), DeviceInfo=dict)
+                       create_link=Mock(return_value=link), DeviceInfo=dict,
+                       ir=Mock())
         cls = load_methods("coordinator.py", self.ns)["EcoFlowModbusCoordinator"]
         existing = entry(serial=serial, source=source)
         existing.data["product"] = product

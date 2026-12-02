@@ -26,6 +26,8 @@ DEFAULT_ADDRESS_OFFSET = 40001
 LOCAL_MODBUS_TIMEOUT_S = 5
 RECONNECT_INTERVAL_S = 3
 RESPONSE_TIMEOUT_MULTIPLIER = 3
+# Raise a repair issue once a device has been unreachable this long (seconds).
+UNREACHABLE_ISSUE_AFTER_S = 300
 
 # UTC is a UINT32 register supported by every product, unlike protocol version.
 RECONNECT_PROBE_OFFSET = 0x0201

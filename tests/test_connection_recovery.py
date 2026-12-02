@@ -171,6 +171,43 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.coord.link.close.assert_awaited_once()
 
 
+    async def test_short_outage_raises_no_repair(self):
+        self.clock = 115
+        await self.coord._check_connection()
+        self.clock += 290
+        await self.coord._check_connection()
+        self.ns["ir"].async_create_issue.assert_not_called()
+
+    async def test_long_outage_raises_one_repair_until_recovery(self):
+        ir = self.ns["ir"]
+        self.clock = 115
+        await self.coord._check_connection()
+        self.clock += 300
+        await self.coord._check_connection()
+        self.clock += 3
+        await self.coord._check_connection()
+        ir.async_create_issue.assert_called_once()
+        args, kwargs = ir.async_create_issue.call_args
+        self.assertEqual(args[1:], (self.ns["DOMAIN"], f"device_unreachable_{self.coord.key}"))
+        self.assertEqual(kwargs["translation_key"], "device_unreachable")
+        self.assertEqual(kwargs["translation_placeholders"],
+                         {"name": "PowerOcean", "host": "192.0.2.1", "minutes": "5"})
+        self.assertFalse(kwargs["is_fixable"])
+        ir.async_delete_issue.assert_not_called()
+        self.coord.link.reconnect.side_effect = None
+        await self.coord._check_connection()
+        ir.async_delete_issue.assert_called_once_with(
+            self.coord.hass, self.ns["DOMAIN"], f"device_unreachable_{self.coord.key}")
+        self.assertIsNone(self.coord._outage_started)
+
+    async def test_unload_clears_raised_repair_only(self):
+        ir = self.ns["ir"]
+        await self.coord.async_close()
+        ir.async_delete_issue.assert_not_called()
+        self.coord._unreachable_issue = True
+        await self.coord.async_close()
+        ir.async_delete_issue.assert_called_once()
+
 class LinkRecoveryTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         identity.ProbeTests.setUp(self)
