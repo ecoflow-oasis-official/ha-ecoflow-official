@@ -10,18 +10,22 @@ Home Assistant custom integration that connects to EcoFlow inverters via **Modbu
 
 - **Full register coverage** — all documented Modbus points mapped to HA entities
 - **Auto-discovery** — devices broadcast via mDNS (`_ecoflow._tcp.local.`), appear in HA automatically
-- **Product filtering** — only loads registers supported by your device (STREAM 5000, STREAM AC 5000)
+- **Product filtering** — only loads registers supported by your device
+  (STREAM 3000, STREAM 5000, STREAM AC 5000, DELTA 3000 Gen4, DELTA 3800 Gen4)
 - **Region labels** — entity names start with the protocol region, such as
   `D1. Device serial number (SN)` and `S1. Current system fault count`.
-- **Zero dependencies** — pymodbus is vendored; installs offline with no pip requirements
+- **HA-managed dependencies** — supports pymodbus 3.8.3 through 3.16.x, installed by Home Assistant
 - **Shared Modbus connection** — on HA 2026.9+, reuses the built-in Modbus integration's connection so multiple integrations can share a single TCP link
 
 ## Supported Devices
 
 | Device | Registers | Status |
 |--------|-----------|--------|
+| STREAM 3000 | Full | Supported |
 | STREAM 5000 | Full | Supported |
 | STREAM AC 5000 | Full | Supported |
+| DELTA 3000 Gen4 | 75 | Supported |
+| DELTA 3800 Gen4 | 75 | Supported |
 
 ## Installation
 
@@ -29,13 +33,20 @@ Home Assistant custom integration that connects to EcoFlow inverters via **Modbu
 
 1. Open HACS in Home Assistant
 2. Go to **Integrations** → **⋮** menu → **Custom repositories**
-3. Add `EcoFlow/modbus-API` with category **Integration**
+3. Add `EcoFlow-oasis-official/ha-EcoFlow-official` with category **Integration**
 4. Search for **ha EcoFlow official** and install
 5. Restart Home Assistant
 
 ### Manual
 
 Copy the `custom_components/ha_ecoflow_official` directory into your Home Assistant `config/custom_components/` folder and restart.
+
+### Upgrading
+
+Restart **Home Assistant fully** after installing an update, especially when
+upgrading from a release that bundled pymodbus. Reloading the integration alone
+can leave the previously imported library in memory. Keep your existing device
+configuration and follow any additional migration notes in [CHANGELOG.md](CHANGELOG.md).
 
 ## Configuration
 
@@ -52,6 +63,9 @@ model (for example, `STREAM AC 5000`) and `serial` for the device SN.
 
 STREAM devices expose their D-class points on individual devices. S-class points
 belong to a separate **EcoFLow STREAM System** device.
+
+DELTA 3000 Gen4 and DELTA 3800 Gen4 expose both S-class system points and D-class unit points
+on their own physical device.
 
 ### YAML (Advanced)
 
@@ -71,6 +85,10 @@ ha_ecoflow_official:
 | Number | Writable numeric registers | Backup reserve ratio, Power limits, Setpoints |
 | Select | Enumerated control registers | Control point |
 | Switch | Boolean control registers | Bypass AC1/2/3, Force off-grid |
+
+For products that support both energy backup and the backup reserve ratio, the
+ratio is unavailable while the backup switch is off or its state is unknown.
+Turn on energy backup and wait for confirmation before setting the ratio.
 
 ## Language Support
 
@@ -125,13 +143,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and contribution gu
 
 This project is licensed under the [MIT License](LICENSE).
 
-The vendored [pymodbus](https://github.com/pymodbus-dev/pymodbus) library is licensed under the [BSD-3-Clause License](custom_components/ha_ecoflow_official/vendor/LICENSE).
-
 ---
 
 [hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg
 [hacs-url]: https://hacs.xyz
-[ha-badge]: https://img.shields.io/badge/HA-2025.1%2B-41BDF5.svg
+[ha-badge]: https://img.shields.io/badge/HA-2025.2%2B-41BDF5.svg
 [ha-url]: https://www.home-assistant.io
 [license-badge]: https://img.shields.io/badge/License-MIT-yellow.svg
 [license-url]: LICENSE

@@ -7,6 +7,7 @@ They do not replace a live Home Assistant integration test.
 
 import ast
 import asyncio
+import struct
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
@@ -16,8 +17,17 @@ import unittest
 from time import monotonic
 from unittest.mock import AsyncMock, Mock
 
+from pymodbus import __version__ as pymodbus_version
+
+
+DEVICE_ID_PARAMETER = "device_id" if tuple(map(int, pymodbus_version.split(".")[:2])) >= (3, 10) else "slave"
+
 
 COMPONENT = Path(__file__).resolve().parents[1] / "custom_components/ha_ecoflow_official"
+
+
+class HomeAssistantError(Exception):
+    """Stand in for the unavailable Home Assistant service error."""
 
 
 class AbortFlow(Exception):
@@ -33,6 +43,9 @@ class ConfigEntries:
         self.updates.append(changes)
         for key, value in changes.items():
             setattr(entry, key, value)
+
+    def async_entries(self, domain):
+        return self.entries
 
 
 class FlowBase:
@@ -73,7 +86,21 @@ def load_methods(filename, namespace):
     )]
     namespace.setdefault("monotonic", monotonic)
     namespace.setdefault("UpdateFailed", RuntimeError)
+    namespace.setdefault("HomeAssistantError", HomeAssistantError)
     exec(compile(tree, str(COMPONENT / filename), "exec"), namespace)
+    return namespace
+
+
+def load_codec():
+    """Load the real pure codec and block planner without transport imports."""
+    tree = ast.parse((COMPONENT / "modbus_client.py").read_text(encoding="utf-8"))
+    keep = {"WORD_COUNT", "HIGH_WORD_FIRST", "LOW_WORD_FIRST"}
+    tree.body = [node for node in tree.body if isinstance(node, ast.FunctionDef)
+                 or (isinstance(node, ast.Assign)
+                     and any(isinstance(t, ast.Name) and t.id in keep
+                             for t in node.targets))]
+    namespace = {"struct": struct}
+    exec(compile(tree, str(COMPONENT / "modbus_client.py"), "exec"), namespace)
     return namespace
 
 
@@ -88,6 +115,7 @@ def entry(unique_id="legacy", host="192.0.2.1", serial=None, source="user"):
 class IdentityTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         namespace = load_methods("const.py", {})
+        load_methods("system_naming.py", namespace)
         load_methods("product_profiles.py", namespace)
         namespace.update(
             logging=__import__("logging"), CONF_HOST="host", CONF_PORT="port",
@@ -101,7 +129,7 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
 
     def flow(self, entries=(), source="zeroconf"):
         flow = self.ns["EcoFlowModbusFlowHandler"]()
-        flow.hass = SimpleNamespace(config_entries=ConfigEntries(list(entries)))
+        flow.hass = SimpleNamespace(data={}, config_entries=ConfigEntries(list(entries)))
         flow.source = source
         flow.context = {}
         return flow
@@ -193,6 +221,10 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
         coordinator._last_response = monotonic()
         coordinator._response_timeout = 15
         coordinator._data_cache = {}
+        coordinator._control_lock = asyncio.Lock()
+        coordinator._write_dependencies = {}
+        coordinator._enable_offsets = set()
+        coordinator._confirmed_enable_values = {}
         coordinator._stream_role = None
         coordinator._stream_system_values = {}
         coordinator._system_offsets = set()
@@ -204,6 +236,9 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
         coordinator.product = "PowerOcean"
         coordinator.platforms_loaded = False
         coordinator._product_reload_scheduled = False
+        coordinator.firmware_version = None
+        coordinator._firmware_loaded = True
+        coordinator._capability_reload_scheduled = False
         coordinator.link = SimpleNamespace(
             last_response=0,
             read_all=AsyncMock(return_value={0: 1}),
@@ -220,6 +255,7 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
         for serial, product in (
             ("ES21ZE1B2J7E0019", "STREAM 5000"),
             ("ES22ZE1B2J7E0019", "STREAM AC 5000"),
+            ("ES61000000000094", "STREAM 3000"),
             ("OTHER0019", "PowerOcean"),
             (None, "PowerOcean"),
         ):
@@ -231,16 +267,35 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["data"]["product"], product)
 
     async def test_discovery_reads_model_txt_field(self):
-        flow = self.flow()
-        result = await flow.async_step_zeroconf(SimpleNamespace(
-            host="192.0.2.1", port=502,
-            properties={"model": "STREAM AC 5000", "serial": "SN0019"},
-        ))
-        self.assertEqual(result["description_placeholders"]["name"],
-                         "STREAM AC 5000-0019")
-        result = await flow.async_step_zeroconf_confirm({})
-        self.assertEqual(result["data"]["product"], "STREAM AC 5000")
-        self.assertEqual(result["data"]["serial"], "SN0019")
+        for model, serial in (("STREAM AC 5000", "SN0019"), ("STREAM 3000", "ES61000000000094")):
+            with self.subTest(model=model):
+                flow = self.flow()
+                result = await flow.async_step_zeroconf(SimpleNamespace(
+                    host="192.0.2.1", port=502,
+                    properties={"model": model, "serial": serial},
+                ))
+                self.assertEqual(result["description_placeholders"]["name"],
+                                 f"{model}-{serial[-4:]}")
+                result = await flow.async_step_zeroconf_confirm({})
+                self.assertEqual(result["data"]["product"], model)
+                self.assertEqual(result["data"]["serial"], serial)
+
+    async def test_discovery_displays_and_stores_the_exact_model_txt_value(self):
+        for model in ("DELTA 3000 Gen4", "DELTA 3800 Gen4", "Delta4", "Delta4 Plus",
+                      "DELTA 3000 gen4", "Other model"):
+            with self.subTest(model=model):
+                serial = "D631000000000001"
+                flow = self.flow()
+                discovered = await flow.async_step_zeroconf(SimpleNamespace(
+                    host="192.0.2.1", port=502,
+                    properties={"model": model, "serial": serial}))
+                self.assertEqual(discovered["description_placeholders"]["name"],
+                                 f"{model}-0001")
+                self.assertEqual(flow.context["title_placeholders"]["name"], f"{model}-0001")
+                result = await flow.async_step_zeroconf_confirm({})
+                self.assertEqual(result["data"]["product"], model)
+                self.assertEqual(result["data"]["serial"], serial)
+                self.assertEqual(result["unique_id"], serial)
 
 
 class ProductTests(unittest.IsolatedAsyncioTestCase):
@@ -248,15 +303,27 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         self.ns = load_methods("const.py", {})
         load_methods("product_profiles.py", self.ns)
         load_methods("registers_schema.py", self.ns)
+        load_methods("capabilities.py", self.ns)
+        self.ns.update(load_codec())
 
     def test_profiles_normalize_sn_and_use_fallback(self):
         for serial, expected in (
             (" ES21abcd ", "STREAM 5000"),
             ("es22abcd", "STREAM AC 5000"),
+            (" es61abcd ", "STREAM 3000"),
             ("ES23abcd", "PowerOcean"), (None, "PowerOcean"),
         ):
             with self.subTest(serial=serial):
                 self.assertEqual(self.ns["product_from_serial"](serial), expected)
+
+    def test_stream_3000_uses_the_same_registers_as_both_5000_models(self):
+        registers = self.ns["REGISTERS"]
+        stream_3000 = [reg for reg in registers if "STREAM 3000" in reg["products"]]
+        self.assertEqual(len(stream_3000), 92)
+        for product in ("STREAM 5000", "STREAM AC 5000"):
+            with self.subTest(product=product):
+                expected = [reg for reg in registers if product in reg["products"]]
+                self.assertEqual(stream_3000, expected)
 
     def test_new_model_can_be_added_using_only_profile_table(self):
         self.ns["PRODUCT_SN_PREFIXES"]["Future model"] = ("ES30", "ES31")
@@ -266,7 +333,8 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(resolve("ES310019"), "Future model")
         self.assertEqual(resolve("ES301019"), "Special model")
 
-    def coordinator(self, serial=None, source="user", product="PowerOcean"):
+    def coordinator(self, serial=None, source="user", product="PowerOcean",
+                    firmware=None):
         class CoordinatorBase:
             def __init__(self, hass, *args, **kwargs):
                 self.hass = hass
@@ -283,12 +351,17 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         manager.async_schedule_reload = Mock()
         coordinator = cls(SimpleNamespace(config_entries=manager),
                           dict(existing.data), existing.entry_id, existing)
+        if firmware is not None:
+            coordinator.firmware_version = firmware
+            coordinator._firmware_loaded = True
+            coordinator._configure_registers()
         coordinator.async_refresh_device_display = AsyncMock()
         return coordinator
 
     async def test_legacy_wrong_model_is_corrected_before_first_poll(self):
         for prefix, expected in (("ES21", "STREAM 5000"),
-                                 ("ES22", "STREAM AC 5000")):
+                                 ("ES22", "STREAM AC 5000"),
+                                 ("ES61", "STREAM 3000")):
             with self.subTest(prefix=prefix):
                 coordinator = self.coordinator(serial=prefix + "0019")
                 await coordinator._async_update_data()
@@ -330,10 +403,57 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         await coordinator._async_update_data()
         self.assertEqual(coordinator.product, "STREAM 5000")
 
+    async def test_explicit_delta_mdns_model_is_kept_when_serial_suggests_another_model(self):
+        for serial, model in (("D631000000000001", "DELTA 3800 Gen4"),
+                              ("D641000000000001", "DELTA 3000 Gen4")):
+            with self.subTest(model=model):
+                coordinator = self.coordinator(serial=serial, source="zeroconf", product=model)
+                await coordinator._async_update_data()
+                self.assertEqual(coordinator.product, model)
+                self.assertEqual(coordinator.entry.data["product"], model)
+
+    async def test_delta_registry_display_refresh_keeps_user_name_and_device_identity(self):
+        for prefix, product in (("D631", "DELTA 3000 Gen4"), ("D641", "DELTA 3800 Gen4")):
+            for user_name in (None, "My backup battery"):
+                with self.subTest(product=product, user_name=user_name):
+                    serial = prefix + "000000000001"
+                    coordinator = self.coordinator(serial=serial, source="zeroconf", product=product)
+                    original_identifiers = set(coordinator.device_info["identifiers"])
+                    device = SimpleNamespace(id="keep-device-id", name=f"{product} Modbus 192.0.2.1",
+                                             name_by_user=user_name, model=product,
+                                             identifiers=original_identifiers)
+
+                    def update_device(device_id, **changes):
+                        self.assertEqual(device_id, device.id)
+                        self.assertNotIn("name_by_user", changes)
+                        for name, value in changes.items():
+                            setattr(device, name, value)
+
+                    registry = SimpleNamespace(async_update_device=Mock(side_effect=update_device))
+                    self.ns["dr"] = SimpleNamespace(
+                        async_get=lambda hass: registry,
+                        async_entries_for_config_entry=Mock(return_value=[device]),
+                    )
+                    await type(coordinator).async_refresh_device_display(coordinator)
+                    self.assertEqual(device.name, f"{product}-0001")
+                    self.assertEqual(device.model, product)
+                    self.assertEqual(device.serial_number, serial)
+                    self.assertEqual(device.name_by_user, user_name)
+                    self.assertEqual(device.id, "keep-device-id")
+                    self.assertEqual(device.identifiers, original_identifiers)
+                    self.assertEqual(coordinator.entry.title, f"{product}-0001 (192.0.2.1)")
+                    registry.async_update_device.assert_called_once()
+                    self.ns["dr"].async_entries_for_config_entry.assert_called_once_with(
+                        registry, "keep-this-entry")
+
 
 class ProbeTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         namespace = load_methods("const.py", {})
+        codec = load_codec()
+        namespace.update({name: codec[name] for name in
+                          ("build_read_blocks", "block_range", "decode_block",
+                           "HIGH_WORD_FIRST", "LOW_WORD_FIRST")})
         namespace.update(
             asyncio=asyncio, logging=__import__("logging"), Any=Any, Protocol=Protocol,
             ModbusClient=Mock(), decode_value=lambda *args: " SN1234 ",
@@ -345,7 +465,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_own_client_reads_identity_and_closes(self):
         client = Mock()
-        client.read_one.side_effect = [1, " SN1234 "]
+        client.read_one.return_value = " SN1234 "
         self.ns["ModbusClient"].return_value = client
 
         async def executor(func, *args):
@@ -355,11 +475,12 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             SimpleNamespace(async_add_executor_job=executor), {"host": "192.0.2.1"}
         )
         self.assertEqual(result, (True, "SN1234"))
+        self.assertEqual([call.args[0]["offset"] for call in client.read_one.call_args_list], [0x0003])
         client.close.assert_called_once()
 
     async def test_own_client_optional_sn_failure_allows_setup(self):
         client = Mock()
-        client.read_one.side_effect = [1, TimeoutError()]
+        client.read_one.side_effect = [TimeoutError(), 0]
         self.ns["ModbusClient"].return_value = client
 
         async def executor(func, *args):
@@ -369,9 +490,10 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             SimpleNamespace(async_add_executor_job=executor), {"host": "192.0.2.1"}
         )
         self.assertEqual(result, (True, None))
+        self.assertEqual([call.args[0]["offset"] for call in client.read_one.call_args_list], [0x0003, 0x0201])
         client.close.assert_called_once()
 
-    async def shared_probe(self, read):
+    async def shared_probe(self, read, conf=None):
         @asynccontextmanager
         async def temporary_unit(*args):
             yield SimpleNamespace(read_holding_registers=read)
@@ -380,13 +502,13 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
                        async_get_temporary_unit=temporary_unit,
                        ModbusTcpParams=lambda **kwargs: kwargs,
                        LOCAL_MODBUS_TIMEOUT_S=0.01)
-        return await self.ns["probe_device"](None, {"host": "192.0.2.1"})
+        return await self.ns["probe_device"](None, conf or {"host": "192.0.2.1"})
 
     async def test_shared_optional_sn_timeout_allows_setup(self):
         async def read(address, count):
             if count == 8:
                 await asyncio.Future()
-            return [1]
+            return [0, 0]
 
         self.assertEqual(await self.shared_probe(read), (True, None))
 
@@ -397,9 +519,51 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.shared_probe(read), (False, None))
 
     async def test_shared_client_reads_serial(self):
-        read = AsyncMock(side_effect=[[1], [0] * 8])
+        read = AsyncMock(return_value=[0] * 8)
         self.assertEqual(await self.shared_probe(read), (True, "SN1234"))
-        self.assertEqual(read.await_args_list[1].args, (40004, 8))
+        self.assertEqual(read.await_args_list[0].args, (40004, 8))
+        read.assert_awaited_once()
+
+    async def test_stream_never_probes_powerocean_protocol_version(self):
+        async def read(address, count):
+            if address == 40001:
+                raise RuntimeError("Modbus exception 0x02: illegal data address")
+            self.assertEqual((address, count), (40004, 8))
+            return [0] * 8
+        read_mock = AsyncMock(side_effect=read)
+        self.assertEqual(await self.shared_probe(read_mock), (True, "SN1234"))
+        read_mock.assert_awaited_once_with(40004, 8)
+
+    async def test_shared_sn_exception_falls_back_to_utc(self):
+        read = AsyncMock(side_effect=[RuntimeError("Modbus exception 0x02"), [0, 0]])
+        self.assertEqual(await self.shared_probe(read), (True, None))
+        self.assertEqual([call.args for call in read.await_args_list], [(40004, 8), (40514, 2)])
+
+    async def test_shared_short_response_is_not_a_successful_probe(self):
+        read = AsyncMock(side_effect=[[1], []])
+        self.assertEqual(await self.shared_probe(read), (False, None))
+
+    async def test_shared_respects_custom_address_offset(self):
+        read = AsyncMock(side_effect=[RuntimeError("SN unavailable"), [0, 0]])
+        self.assertEqual(await self.shared_probe(read, {"host": "192.0.2.1", "address_offset": 0}), (True, None))
+        self.assertEqual([call.args for call in read.await_args_list], [(3, 8), (513, 2)])
+
+    async def test_own_client_both_probes_fail_and_close(self):
+        client = Mock()
+        self.ns["ModbusClient"].return_value = client
+        async def executor(func, *args):
+            return func(*args)
+        for failures in ([None, None], [RuntimeError("illegal address"), TimeoutError()]):
+            client.read_one.side_effect = failures
+            self.assertEqual(await self.ns["probe_device"](
+                SimpleNamespace(async_add_executor_job=executor), {"host": "192.0.2.1"}), (False, None))
+        self.assertEqual(client.close.call_count, 2)
+
+    async def test_shared_empty_serial_still_proves_register_response(self):
+        self.ns["decode_value"] = lambda *args: "   "
+        read = AsyncMock(return_value=[0] * 8)
+        self.assertEqual(await self.shared_probe(read), (True, None))
+        read.assert_awaited_once()
 
 
 if __name__ == "__main__":

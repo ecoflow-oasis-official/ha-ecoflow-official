@@ -58,3 +58,48 @@ class RegisterMigrationTests(unittest.TestCase):
                                             "entry-201A": "sensor.new"})
         migrate(None, SimpleNamespace(entry_id="entry"))
         registry.async_update_entity.assert_not_called()
+
+    def read_only_migration(self, identities):
+        registry = Mock()
+        registry.async_get_entity_id.side_effect = (
+            lambda domain, platform, unique_id: identities.get(unique_id)
+        )
+
+        def remove(entity_id):
+            for key, value in list(identities.items()):
+                if value == entity_id:
+                    del identities[key]
+
+        registry.async_remove.side_effect = remove
+        tree = ast.parse((COMPONENT / "__init__.py").read_text(encoding="utf-8"))
+        node = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                    and n.name == "_migrate_read_only_selects")
+        namespace = {"er": SimpleNamespace(async_get=lambda hass: registry),
+                     "DOMAIN": "ha_ecoflow_official"}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), "__init__.py", "exec"), namespace)
+        return namespace["_migrate_read_only_selects"], registry
+
+    def test_read_only_select_is_removed(self):
+        identities = {"entry-0263": "select.battery_control_mode"}
+        migrate, registry = self.read_only_migration(identities)
+        coordinator = SimpleNamespace(
+            registers=[{"offset": 0x0263, "permission": "R"}])
+        migrate(None, coordinator, "entry")
+        self.assertEqual(identities, {})
+        registry.async_remove.assert_called_once_with("select.battery_control_mode")
+
+    def test_writable_select_is_kept(self):
+        identities = {"entry-0263": "select.battery_control_mode"}
+        migrate, registry = self.read_only_migration(identities)
+        coordinator = SimpleNamespace(
+            registers=[{"offset": 0x0263, "permission": "RW"}])
+        migrate(None, coordinator, "entry")
+        self.assertEqual(identities, {"entry-0263": "select.battery_control_mode"})
+        registry.async_remove.assert_not_called()
+
+    def test_missing_select_is_a_noop(self):
+        migrate, registry = self.read_only_migration({})
+        coordinator = SimpleNamespace(
+            registers=[{"offset": 0x0263, "permission": "R"}])
+        migrate(None, coordinator, "entry")
+        registry.async_remove.assert_not_called()

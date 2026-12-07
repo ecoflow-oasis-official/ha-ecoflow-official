@@ -1,0 +1,869 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Connetti ha EcoFlow official",
+        "description": "Inserisci l'indirizzo dell'inverter EcoFlow o del simulatore Modbus",
+        "data": {
+          "host": "Indirizzo IP",
+          "port": "Porta",
+          "unit_id": "ID unita",
+          "scan_interval": "Intervallo di scansione (secondi)"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Dispositivo ha EcoFlow official rilevato",
+        "description": "Trovato {name}. Aggiungerlo?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi. Verifica IP/porta e che il dispositivo sia in funzione"
+    },
+    "abort": {
+      "already_configured": "Questo dispositivo e gia configurato",
+      "system_group_read_only": "L’ID del gruppo di sistema viene letto automaticamente dal dispositivo. Il raggruppamento manuale non è supportato."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "reg_0000": {
+        "name": "D1. Versione protocollo"
+      },
+      "reg_0001": {
+        "name": "D1. Tipo di fase del sistema",
+        "state": {
+          "1": "Sistema trifase",
+          "2": "Sistema monofase"
+        }
+      },
+      "reg_0002": {
+        "name": "D1. Numero prodotto"
+      },
+      "reg_0003": {
+        "name": "D1. Numero di serie dispositivo (SN)"
+      },
+      "reg_000b": {
+        "name": "D1. Versione firmware"
+      },
+      "reg_000e": {
+        "name": "D1. Produttore"
+      },
+      "reg_0016": {
+        "name": "S3. Potenza attiva totale inverter"
+      },
+      "reg_0017": {
+        "name": "S2. Potenza reattiva totale inverter"
+      },
+      "reg_0200": {
+        "name": "D5. Codice rete"
+      },
+      "reg_0201": {
+        "name": "D1. Ora UTC"
+      },
+      "reg_0205": {
+        "name": "D1. Fuso orario"
+      },
+      "reg_0206": {
+        "name": "S2. Potenza di consumo del sistema"
+      },
+      "reg_0208": {
+        "name": "S2. Potenza di rete del sistema"
+      },
+      "reg_020a": {
+        "name": "S2. Potenza fotovoltaica del sistema"
+      },
+      "reg_020c": {
+        "name": "S2. Potenza della batteria del sistema"
+      },
+      "reg_020e": {
+        "name": "S2. SOC sistema"
+      },
+      "reg_020f": {
+        "name": "S3. Potenza nominale sistema"
+      },
+      "reg_0211": {
+        "name": "D1. Stato sistema 1"
+      },
+      "reg_0213": {
+        "name": "D1. Stato sistema 2"
+      },
+      "reg_0221": {
+        "name": "S3. Potenza attiva massima in uscita"
+      },
+      "reg_0223": {
+        "name": "S3. Potenza attiva massima in ingresso"
+      },
+      "reg_0225": {
+        "name": "S3. Potenza in uscita inverter"
+      },
+      "reg_0227": {
+        "name": "S3. Capacita piena batteria"
+      },
+      "reg_0229": {
+        "name": "S3. Capacita di scarica batteria"
+      },
+      "reg_022b": {
+        "name": "S3. Capacita di carica batteria"
+      },
+      "reg_022e": {
+        "name": "S3. Corrente fase A rete"
+      },
+      "reg_0230": {
+        "name": "S3. Corrente fase B rete"
+      },
+      "reg_0232": {
+        "name": "S3. Corrente fase C rete"
+      },
+      "reg_0234": {
+        "name": "S3. Tensione fase A"
+      },
+      "reg_0236": {
+        "name": "S3. Tensione fase B"
+      },
+      "reg_0238": {
+        "name": "S3. Tensione fase C"
+      },
+      "reg_023d": {
+        "name": "D3. Tensione batteria"
+      },
+      "reg_023f": {
+        "name": "D3. Corrente batteria"
+      },
+      "reg_0241": {
+        "name": "D3. Temperatura batteria"
+      },
+      "reg_0243": {
+        "name": "D5. Tensione fase A inverter"
+      },
+      "reg_0245": {
+        "name": "D5. Tensione fase B inverter"
+      },
+      "reg_0247": {
+        "name": "D5. Tensione fase C inverter"
+      },
+      "reg_0249": {
+        "name": "D5. Corrente fase A inverter"
+      },
+      "reg_024b": {
+        "name": "D5. Corrente fase B inverter"
+      },
+      "reg_024d": {
+        "name": "D5. Corrente fase C inverter"
+      },
+      "reg_024f": {
+        "name": "D5. Temperatura inverter"
+      },
+      "reg_0251": {
+        "name": "D5. Frequenza inverter"
+      },
+      "reg_0253": {
+        "name": "D2. Tensione PV1"
+      },
+      "reg_0255": {
+        "name": "D2. Tensione PV2"
+      },
+      "reg_0257": {
+        "name": "D2. Tensione PV3"
+      },
+      "reg_0259": {
+        "name": "D2. Corrente PV1"
+      },
+      "reg_025b": {
+        "name": "D2. Corrente PV2"
+      },
+      "reg_025d": {
+        "name": "D2. Corrente PV3"
+      },
+      "reg_0260": {
+        "name": "S3. Potenza massima effettiva di immissione"
+      },
+      "reg_0262": {
+        "name": "D3. Stato batteria"
+      },
+      "reg_0264": {
+        "name": "S2. Potenza reattiva (sistema)"
+      },
+      "reg_0266": {
+        "name": "S3. Potenza attiva massima nominale"
+      },
+      "reg_0267": {
+        "name": "S3. Potenza apparente massima"
+      },
+      "reg_0268": {
+        "name": "S3. Potenza reattiva massima in uscita"
+      },
+      "reg_0269": {
+        "name": "S3. Potenza reattiva massima in ingresso"
+      },
+      "reg_0270": {
+        "name": "S3. Limite PF (erogazione reattiva)"
+      },
+      "reg_0271": {
+        "name": "S3. Limite PF (assorbimento reattiva)"
+      },
+      "reg_0272": {
+        "name": "D3. Capacita di carica massima"
+      },
+      "reg_0273": {
+        "name": "D3. Capacita di scarica massima"
+      },
+      "reg_0800": {
+        "name": "S1. Conteggio guasti sistema attuali"
+      },
+      "reg_0801": {
+        "name": "S1. Codice guasto sistema 1"
+      },
+      "reg_0802": {
+        "name": "S1. Codice guasto sistema 2"
+      },
+      "reg_0803": {
+        "name": "S1. Codice guasto sistema 3"
+      },
+      "reg_0804": {
+        "name": "S1. Codice guasto sistema 4"
+      },
+      "reg_0805": {
+        "name": "S1. Codice guasto sistema 5"
+      },
+      "reg_0806": {
+        "name": "S1. Codice guasto sistema 6"
+      },
+      "reg_0807": {
+        "name": "S1. Codice guasto sistema 7"
+      },
+      "reg_0808": {
+        "name": "S1. Codice guasto sistema 8"
+      },
+      "reg_0809": {
+        "name": "S1. Codice guasto sistema 9"
+      },
+      "reg_080a": {
+        "name": "S1. Codice guasto sistema 10"
+      },
+      "reg_080b": {
+        "name": "S1. Codice guasto sistema 11"
+      },
+      "reg_080c": {
+        "name": "S1. Codice guasto sistema 12"
+      },
+      "reg_080d": {
+        "name": "S1. Codice guasto sistema 13"
+      },
+      "reg_080e": {
+        "name": "S1. Codice guasto sistema 14"
+      },
+      "reg_080f": {
+        "name": "S1. Codice guasto sistema 15"
+      },
+      "reg_0810": {
+        "name": "S1. Codice guasto sistema 16"
+      },
+      "reg_0811": {
+        "name": "S1. Codice guasto sistema 17"
+      },
+      "reg_0812": {
+        "name": "S1. Codice guasto sistema 18"
+      },
+      "reg_0813": {
+        "name": "S1. Codice guasto sistema 19"
+      },
+      "reg_0814": {
+        "name": "S1. Codice guasto sistema 20"
+      },
+      "reg_0820": {
+        "name": "D4. Conteggio batterie online"
+      },
+      "reg_0821": {
+        "name": "D4. Batteria 1 SOC"
+      },
+      "reg_0822": {
+        "name": "D4. Batteria 2 SOC"
+      },
+      "reg_0823": {
+        "name": "D4. Batteria 3 SOC"
+      },
+      "reg_0824": {
+        "name": "D4. Batteria 4 SOC"
+      },
+      "reg_0825": {
+        "name": "D4. Batteria 5 SOC"
+      },
+      "reg_0826": {
+        "name": "D4. Batteria 6 SOC"
+      },
+      "reg_0827": {
+        "name": "D4. Batteria 7 SOC"
+      },
+      "reg_0828": {
+        "name": "D4. Batteria 8 SOC"
+      },
+      "reg_0829": {
+        "name": "D4. Batteria 9 SOC"
+      },
+      "reg_082a": {
+        "name": "D4. Batteria 10 SOC"
+      },
+      "reg_082b": {
+        "name": "D4. Batteria 11 SOC"
+      },
+      "reg_082c": {
+        "name": "D4. Batteria 12 SOC"
+      },
+      "reg_0840": {
+        "name": "S4. Energia totale contatore (oggi)"
+      },
+      "reg_0850": {
+        "name": "S4. Energia totale inverter (oggi)"
+      },
+      "reg_0860": {
+        "name": "S4. Energia totale batteria (oggi)"
+      },
+      "reg_0870": {
+        "name": "S4. Energia importata dalla rete (totale)"
+      },
+      "reg_0872": {
+        "name": "S4. Importazione dalla rete (oggi)"
+      },
+      "reg_0880": {
+        "name": "S4. Energia esportata in rete (totale)"
+      },
+      "reg_0882": {
+        "name": "S4. Esportazione in rete (oggi)"
+      },
+      "reg_0890": {
+        "name": "S4. Energia di carica inverter (totale)"
+      },
+      "reg_0892": {
+        "name": "S4. Carica inverter (oggi)"
+      },
+      "reg_08a0": {
+        "name": "S4. Energia di scarica inverter (totale)"
+      },
+      "reg_08a2": {
+        "name": "S4. Scarica inverter (oggi)"
+      },
+      "reg_08b0": {
+        "name": "S4. Energia di carica batteria (totale)"
+      },
+      "reg_08b2": {
+        "name": "S4. Carica batteria (oggi)"
+      },
+      "reg_08c0": {
+        "name": "S4. Energia di scarica batteria (totale)"
+      },
+      "reg_08c2": {
+        "name": "S4. Scarica batteria (oggi)"
+      },
+      "reg_08d0": {
+        "name": "S4. Energia solare (totale)"
+      },
+      "reg_08d2": {
+        "name": "S4. Energia solare (oggi)"
+      },
+      "reg_1000": {
+        "name": "S1. Conteggio dispositivi sistema"
+      },
+      "reg_1001": {
+        "name": "D1. Flag master sistema"
+      },
+      "reg_1002": {
+        "name": "S1. Numero di dispositivi del sistema online"
+      },
+      "reg_1200": {
+        "name": "S4. Consumo domestico (totale)"
+      },
+      "reg_1202": {
+        "name": "S4. Consumo domestico (oggi)"
+      },
+      "reg_1300": {
+        "name": "S3. Potenza attiva fase A"
+      },
+      "reg_1302": {
+        "name": "S3. Potenza attiva fase B"
+      },
+      "reg_1304": {
+        "name": "S3. Potenza attiva fase C"
+      },
+      "reg_1400": {
+        "name": "S3. Capacita di carica batteria"
+      },
+      "reg_1401": {
+        "name": "S3. Capacita di scarica batteria"
+      },
+      "reg_2010": {
+        "name": "D1. Conteggio errori dispositivo"
+      },
+      "reg_2011": {
+        "name": "D1. Codice errore dispositivo 1"
+      },
+      "reg_2012": {
+        "name": "D1. Codice errore dispositivo 2"
+      },
+      "reg_2013": {
+        "name": "D1. Codice errore dispositivo 3"
+      },
+      "reg_2014": {
+        "name": "D1. Codice errore dispositivo 4"
+      },
+      "reg_2015": {
+        "name": "D1. Codice errore dispositivo 5"
+      },
+      "reg_2016": {
+        "name": "D1. Codice errore dispositivo 6"
+      },
+      "reg_2017": {
+        "name": "D1. Codice errore dispositivo 7"
+      },
+      "reg_2018": {
+        "name": "D1. Codice errore dispositivo 8"
+      },
+      "reg_2019": {
+        "name": "D1. Codice errore dispositivo 9"
+      },
+      "reg_201a": {
+        "name": "D1. Codice errore dispositivo 10"
+      },
+      "reg_2100": {
+        "name": "D2. Tensione PV4"
+      },
+      "reg_2102": {
+        "name": "D2. Corrente PV4"
+      },
+      "reg_2104": {
+        "name": "D2. Potenza PV1"
+      },
+      "reg_2106": {
+        "name": "D2. Potenza PV2"
+      },
+      "reg_2108": {
+        "name": "D2. Potenza PV3"
+      },
+      "reg_210a": {
+        "name": "D2. Potenza PV4"
+      },
+      "reg_2202": {
+        "name": "D3. Temperatura minima delle celle"
+      },
+      "reg_2204": {
+        "name": "D3. Temperatura massima delle celle"
+      },
+      "reg_2206": {
+        "name": "D3. Tensione massima cella"
+      },
+      "reg_2207": {
+        "name": "D3. Tensione minima cella"
+      },
+      "reg_2300": {
+        "name": "D4. Batteria 1 SOH"
+      },
+      "reg_2301": {
+        "name": "D4. Batteria 2 SOH"
+      },
+      "reg_2302": {
+        "name": "D4. Batteria 3 SOH"
+      },
+      "reg_2303": {
+        "name": "D4. Batteria 4 SOH"
+      },
+      "reg_2304": {
+        "name": "D4. Batteria 5 SOH"
+      },
+      "reg_2305": {
+        "name": "D4. Batteria 6 SOH"
+      },
+      "reg_2306": {
+        "name": "D4. Batteria 7 SOH"
+      },
+      "reg_2307": {
+        "name": "D4. Batteria 8 SOH"
+      },
+      "reg_2308": {
+        "name": "D4. Batteria 9 SOH"
+      },
+      "reg_2309": {
+        "name": "D4. Batteria 10 SOH"
+      },
+      "reg_230a": {
+        "name": "D4. Batteria 11 SOH"
+      },
+      "reg_230b": {
+        "name": "D4. Batteria 12 SOH"
+      },
+      "reg_2310": {
+        "name": "D4. Batteria 1 SN"
+      },
+      "reg_2318": {
+        "name": "D4. Batteria 2 SN"
+      },
+      "reg_2320": {
+        "name": "D4. Batteria 3 SN"
+      },
+      "reg_2328": {
+        "name": "D4. Batteria 4 SN"
+      },
+      "reg_2330": {
+        "name": "D4. Batteria 5 SN"
+      },
+      "reg_2338": {
+        "name": "D4. Batteria 6 SN"
+      },
+      "reg_2340": {
+        "name": "D4. Batteria 7 SN"
+      },
+      "reg_2348": {
+        "name": "D4. Batteria 8 SN"
+      },
+      "reg_2350": {
+        "name": "D4. Batteria 9 SN"
+      },
+      "reg_2358": {
+        "name": "D4. Batteria 10 SN"
+      },
+      "reg_2360": {
+        "name": "D4. Batteria 11 SN"
+      },
+      "reg_2368": {
+        "name": "D4. Batteria 12 SN"
+      },
+      "reg_2400": {
+        "name": "D5. Stato rete/fuori rete",
+        "state": {
+          "0": "Fuori rete",
+          "1": "Connesso alla rete"
+        }
+      },
+      "reg_2401": {
+        "name": "D5. Potenza bypass AC1"
+      },
+      "reg_2404": {
+        "name": "D5. Potenza bypass AC2"
+      },
+      "reg_2407": {
+        "name": "D5. Potenza bypass AC3"
+      },
+      "reg_1004": {
+        "name": "D1. ID gruppo di sistema"
+      },
+      "reg_0286": {
+        "name": "S2. Potenza del contatore"
+      },
+      "reg_081f": {
+        "name": "D3. Stato operativo della batteria",
+        "state": {
+          "0": "Standby",
+          "1": "Carica",
+          "2": "Scarica",
+          "3": "Carica forzata della batteria",
+          "4": "Calibrazione della batteria in corso"
+        }
+      },
+      "reg_2370": {
+        "name": "D3. Autonomia residua SOC"
+      },
+      "reg_2372": {
+        "name": "D3. Tempo di carica residuo SOC"
+      },
+      "reg_240a": {
+        "name": "D5. Potenza della porta USB-A"
+      },
+      "reg_240c": {
+        "name": "D5. Potenza della porta USB-C"
+      },
+      "reg_240e": {
+        "name": "D5. Potenza della porta 4+8"
+      },
+      "reg_0284": {
+        "name": "S2. Potenza attiva PV dell'inverter di terze parti"
+      },
+      "reg_02a2": {
+        "name": "S3. Interruzione per sovratensione di rete (livello 1)"
+      },
+      "reg_02a4": {
+        "name": "S3. Interruzione per sottotensione di rete (livello 1)"
+      },
+      "reg_02a6": {
+        "name": "S3. Interruzione per sovrafrequenza di rete (livello 1)"
+      },
+      "reg_02a8": {
+        "name": "S3. Interruzione per sottofrequenza di rete (livello 1)"
+      },
+      "reg_02aa": {
+        "name": "S3. Interruzione per sovratensione di rete (livello 2)"
+      },
+      "reg_02ac": {
+        "name": "S3. Interruzione per sottotensione di rete (livello 2)"
+      },
+      "reg_02ae": {
+        "name": "S3. Interruzione per sovrafrequenza di rete (livello 2)"
+      },
+      "reg_02b0": {
+        "name": "S3. Interruzione per sottofrequenza di rete (livello 2)"
+      },
+      "reg_1204": {
+        "name": "S4. Energia di carica batteria (totale batterie online)"
+      },
+      "reg_1206": {
+        "name": "S4. Energia di scarica batteria (totale batterie online)"
+      },
+      "reg_201b": {
+        "name": "D1. Versione EMS"
+      },
+      "reg_201d": {
+        "name": "D1. SN EMS"
+      },
+      "reg_2025": {
+        "name": "D1. Versione PCS"
+      },
+      "reg_2027": {
+        "name": "D1. SN PCS"
+      },
+      "reg_202f": {
+        "name": "D1. Versione coperchio superiore 1"
+      },
+      "reg_2031": {
+        "name": "D1. SN coperchio superiore 1"
+      },
+      "reg_2039": {
+        "name": "D1. Versione coperchio superiore 2"
+      },
+      "reg_203b": {
+        "name": "D1. SN coperchio superiore 2"
+      },
+      "reg_2043": {
+        "name": "D1. Versione coperchio superiore 3"
+      },
+      "reg_2045": {
+        "name": "D1. SN coperchio superiore 3"
+      },
+      "reg_204d": {
+        "name": "D1. Versione coperchio superiore 4"
+      },
+      "reg_204f": {
+        "name": "D1. SN coperchio superiore 4"
+      },
+      "reg_2057": {
+        "name": "D1. Versione batteria 1"
+      },
+      "reg_2059": {
+        "name": "D1. Versione batteria 2"
+      },
+      "reg_205b": {
+        "name": "D1. Versione batteria 3"
+      },
+      "reg_205d": {
+        "name": "D1. Versione batteria 4"
+      },
+      "reg_205f": {
+        "name": "D1. Versione batteria 5"
+      },
+      "reg_2061": {
+        "name": "D1. Versione batteria 6"
+      },
+      "reg_2063": {
+        "name": "D1. Versione batteria 7"
+      },
+      "reg_2065": {
+        "name": "D1. Versione batteria 8"
+      },
+      "reg_2067": {
+        "name": "D1. Versione batteria 9"
+      },
+      "reg_2069": {
+        "name": "D1. Versione batteria 10"
+      },
+      "reg_206b": {
+        "name": "D1. Versione batteria 11"
+      },
+      "reg_206d": {
+        "name": "D1. Versione batteria 12"
+      },
+      "reg_0263": {
+        "name": "S3. Modalita controllo batteria",
+        "state": {
+          "0": "Remoto",
+          "1": "Locale"
+        }
+      }
+    },
+    "number": {
+      "reg_000d": {
+        "name": "D1. Indirizzo di comunicazione dispositivo"
+      },
+      "reg_0215": {
+        "name": "S3. Comando di controllo sistema"
+      },
+      "reg_0217": {
+        "name": "S3. Percentuale riserva di backup"
+      },
+      "reg_0219": {
+        "name": "S3. Potenza massima di immissione in rete"
+      },
+      "reg_021b": {
+        "name": "S3. Capacita interruttore"
+      },
+      "reg_021c": {
+        "name": "D6. Luminosità LED"
+      },
+      "reg_021d": {
+        "name": "S3. Setpoint potenza sistema"
+      },
+      "reg_021f": {
+        "name": "S3. Setpoint potenza inverter"
+      },
+      "reg_023a": {
+        "name": "S3. Setpoint carica/scarica batteria"
+      },
+      "reg_023c": {
+        "name": "S3. Percentuale limite immissione"
+      },
+      "reg_0274": {
+        "name": "D5. Percentuale uscita attiva inverter"
+      },
+      "reg_1003": {
+        "name": "D1. Priorita elezione host"
+      },
+      "reg_1600": {
+        "name": "S3. Limite potenza di carica batteria"
+      },
+      "reg_1602": {
+        "name": "S3. Limite potenza di scarica batteria"
+      },
+      "reg_1604": {
+        "name": "S3. Limite di potenza in ingresso al punto contatore"
+      },
+      "reg_1606": {
+        "name": "S3. Limite di potenza in uscita al punto contatore"
+      },
+      "reg_1608": {
+        "name": "S3. Limite potenza in uscita inverter"
+      },
+      "reg_160a": {
+        "name": "S3. Limite potenza in ingresso inverter"
+      },
+      "reg_160c": {
+        "name": "S3. Limite potenza in uscita porta rete"
+      },
+      "reg_160e": {
+        "name": "S3. Limite potenza in ingresso porta rete"
+      },
+      "reg_1611": {
+        "name": "S3. Potenza obiettivo batteria"
+      },
+      "reg_1612": {
+        "name": "S3. Potenza obiettivo contatore"
+      },
+      "reg_1613": {
+        "name": "S3. Potenza obiettivo inverter"
+      },
+      "reg_1614": {
+        "name": "S3. Potenza obiettivo porta rete"
+      },
+      "reg_2200": {
+        "name": "S3. Limite inferiore SOC"
+      },
+      "reg_2201": {
+        "name": "S3. Limite superiore SOC"
+      },
+      "reg_1615": {
+        "name": "S3. Potenza reattiva target della porta di rete"
+      },
+      "reg_1616": {
+        "name": "S3. Limite di produzione PV"
+      }
+    },
+    "select": {
+      "reg_0218": {
+        "name": "S3. Modalita immissione in rete",
+        "state": {
+          "0": "Modalita limitata",
+          "1": "Modalita illimitata",
+          "2": "Limite percentuale"
+        }
+      },
+      "reg_022d": {
+        "name": "S3. Modalita operativa sistema",
+        "state": {
+          "1": "Autoconsumo",
+          "2": "Modalita AI"
+        }
+      },
+      "reg_0263": {
+        "name": "S3. Modalita controllo batteria",
+        "state": {
+          "0": "Remoto",
+          "1": "Locale"
+        }
+      },
+      "reg_0275": {
+        "name": "S3. Modalita controllo VPP (AU)",
+        "state": {
+          "0": "Autoconsumo",
+          "1": "Potenza sistema",
+          "2": "Potenza inverter",
+          "3": "Potenza batteria"
+        }
+      },
+      "reg_0277": {
+        "name": "S3. Interruttore potenza batteria (AU)",
+        "state": {
+          "0": "Consenti carica e scarica",
+          "1": "Carica disabilitata",
+          "2": "Scarica disabilitata",
+          "3": "Entrambi disabilitati"
+        }
+      },
+      "reg_1610": {
+        "name": "S3. Punto di controllo",
+        "state": {
+          "none": "Nessuno",
+          "battery_point": "Punto batteria",
+          "meter_point": "Punto contatore",
+          "inverter_point": "Punto inverter",
+          "grid_port_point": "Punto della porta di rete",
+          "grid_port_reactive_power_point": "Controllo potenza reattiva porta di rete"
+        }
+      }
+    },
+    "switch": {
+      "reg_0276": {
+        "name": "S3. Interruttore avvio graduale (AU)"
+      },
+      "reg_0278": {
+        "name": "S3. Forza fuori rete (AU)"
+      },
+      "reg_2403": {
+        "name": "D6. Interruttore bypass AC1"
+      },
+      "reg_2406": {
+        "name": "D6. Interruttore bypass AC2"
+      },
+      "reg_2409": {
+        "name": "D6. Interruttore bypass AC3"
+      },
+      "reg_1618": {
+        "name": "S3. Interruttore di connessione alla rete"
+      },
+      "reg_2500": {
+        "name": "D6. Interruttore di riserva energetica"
+      },
+      "reg_2501": {
+        "name": "D6. Interruttore del cicalino"
+      },
+      "reg_2502": {
+        "name": "D6. Interruttore X-Boost"
+      },
+      "reg_1617": {
+        "name": "S3. Commutazione rete/fuori rete"
+      }
+    }
+  },
+  "exceptions": {
+    "backup_reserve_disabled": {
+      "message": "Attivare la riserva energetica prima di impostare la percentuale di riserva di backup."
+    },
+    "backup_reserve_state_unknown": {
+      "message": "Impossibile confermare lo stato dell’interruttore di riserva energetica. Riprovare dopo l’aggiornamento del dispositivo."
+    }
+  }
+}

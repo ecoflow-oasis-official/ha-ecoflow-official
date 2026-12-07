@@ -3,7 +3,6 @@ import asyncio
 import socket
 import struct
 import threading
-import sys
 import unittest
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -11,7 +10,6 @@ from unittest.mock import AsyncMock, Mock
 import test_device_identity as identity
 import test_number_controls as numbers
 
-sys.path.insert(0, str(identity.COMPONENT / "vendor"))
 from pymodbus.client import ModbusTcpClient
 from pymodbus.exceptions import ConnectionException, ModbusIOException
 from pymodbus.pdu import ExceptionResponse
@@ -40,7 +38,9 @@ class RecoveryTests(unittest.IsolatedAsyncioTestCase):
         cls = type(self.coord)
         custom = cls(self.coord.hass, self.coord.conf, "test", self.coord.entry)
         self.assertEqual(custom._response_timeout, 90)
-        self.assertEqual(len(custom._partitions), 30)
+        self.assertEqual(len(custom._partitions), 19)
+        self.assertAlmostEqual(
+            custom.update_interval.total_seconds(), 30 / 19, places=5)
 
     async def test_exact_deadline_is_three_full_scan_intervals(self):
         self.assertEqual(self.coord._response_timeout, 15)
@@ -177,17 +177,23 @@ class LinkRecoveryTests(unittest.IsolatedAsyncioTestCase):
             ModbusExceptionError=DeviceExceptionError,
             monotonic=lambda: 42,
             word_count=lambda dtype, length=8: 2 if dtype == "UINT32" else 1,
-            decode_value=lambda dtype, words, length=8: words[0],
-            encode_value=lambda dtype, value, length=8: (
-                [value] if dtype == "UINT16" else [0, value]
-            ),
+            decode_value=lambda dtype, words, length=8,
+                word_order="high_word_first": words[0],
+            encode_value=lambda dtype, value, length=8,
+                word_order="high_word_first": (
+                    [value] if dtype == "UINT16" else
+                    ([value, 0] if word_order == "low_word_first"
+                     else [0, value])
+                ),
         )
 
     def shared_link(self):
         link = object.__new__(self.ns["SharedModbusLink"])
         link._lock = asyncio.Lock()
+        link._single_read_blocks = set()
         link._address_offset = 40001
         link.last_response = 0
+        link.word_order = self.ns["HIGH_WORD_FIRST"]
         link._unit = SimpleNamespace(
             disconnect=AsyncMock(),
             read_holding_registers=AsyncMock(return_value=[0, 0]),
@@ -195,6 +201,27 @@ class LinkRecoveryTests(unittest.IsolatedAsyncioTestCase):
             write_registers=AsyncMock(),
         )
         return link
+
+    async def test_own_read_one_forwards_word_order(self):
+        link = object.__new__(self.ns["OwnClientLink"])
+        link._client = Mock()
+        link._client.read_one.return_value = 800
+
+        async def run(func, *args):
+            return func(*args)
+
+        link._hass = SimpleNamespace(async_add_executor_job=run)
+        reg = {"offset": 0x1602, "dtype": "UINT32"}
+        result = await link.read_one(reg, self.ns["HIGH_WORD_FIRST"])
+        self.assertEqual(result, 800)
+        link._client.read_one.assert_called_once_with(
+            reg, self.ns["HIGH_WORD_FIRST"])
+
+    async def test_single_register_write_uses_fc06(self):
+        link = self.shared_link()
+        await link.write_value(0x021B, "UINT16", 50)
+        link._unit.write_register.assert_awaited_once_with(40001 + 0x021B, 50)
+        link._unit.write_registers.assert_not_awaited()
 
     async def test_own_reconnect_drains_executor_before_unload(self):
         job = asyncio.get_running_loop().create_future()
@@ -280,11 +307,12 @@ class LinkRecoveryTests(unittest.IsolatedAsyncioTestCase):
         finally:
             release.set()
             await asyncio.gather(reconnect, write)
-        link._unit.write_register.assert_awaited_once()
+        link._unit.write_register.assert_awaited_once_with(40001 + 0x025F, 1)
+        link._unit.write_registers.assert_not_awaited()
 
     async def test_shared_poll_continues_after_device_exception_without_fake_value(self):
         link = self.shared_link()
-        link._unit.read_holding_registers.side_effect = [DeviceExceptionError(), [7]]
+        link._unit.read_holding_registers.side_effect = [DeviceExceptionError(), DeviceExceptionError(), [7]]
         regs = [{"offset": i, "dtype": "UINT16"} for i in range(2)]
         self.assertEqual(await link.read_all(regs), {0: None, 1: 7})
         self.assertEqual(link.last_response, 42)
@@ -296,9 +324,17 @@ class LinkRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(link.last_response, 42)
         link._unit.read_holding_registers.side_effect = TimeoutError
         regs = [{"offset": i, "dtype": "UINT16"} for i in range(3)]
-        self.assertEqual(await link.read_all(regs), {0: None})
+        self.assertEqual(await link.read_all(regs), {0: None, 1: None, 2: None})
         self.assertEqual(link._unit.read_holding_registers.await_count, 2)
         self.assertEqual(link.last_response, 42)
+
+    async def test_shared_write_uses_high_word_first_even_for_low_word_reads(self):
+        link = self.shared_link()
+        link.word_order = self.ns["LOW_WORD_FIRST"]
+        await link.write_value(0x1602, "UINT32", 800)
+        link._unit.write_registers.assert_awaited_once_with(
+            40001 + 0x1602, [0, 800])
+        link._unit.write_register.assert_not_awaited()
 
     async def test_shared_write_acks_refresh_deadline(self):
         for dtype in ("UINT16", "UINT32"):
@@ -331,6 +367,7 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.ns = harness.codec
         self.ns.update(threading=__import__("threading"), monotonic=lambda: 100,
                        ModbusTcpClient=Mock(), ConnectionException=OSError,
+                       ModbusIOException=ModbusIOException,
                        ExceptionResponse=ExceptionResponse,
                        LOGGER=__import__("logging").getLogger(__name__))
         self.client = self.ns["ModbusClient"]({"host": "192.0.2.1"})
@@ -341,7 +378,8 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
     def test_reconnect_closes_stale_socket_and_confirms_zero_reply(self):
         self.client.reconnect()
         self.transport.close.assert_called_once()
-        self.transport.read_holding_registers.assert_called_once_with(40001 + 0x0201, 2, slave=1)
+        self.transport.read_holding_registers.assert_called_once_with(
+            40001 + 0x0201, count=2, **{identity.DEVICE_ID_PARAMETER: 1})
         self.assertEqual(self.client.last_response, 100)
         self.assertFalse(self.client._interrupt_poll.is_set())
         self.ns["ModbusTcpClient"].assert_called_once_with(
@@ -397,7 +435,8 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
 
     def test_poll_continues_after_device_exception(self):
         self.transport.read_holding_registers.side_effect = [
-            ExceptionResponse(3, 2), SimpleNamespace(isError=lambda: False, registers=[7])
+            ExceptionResponse(3, 2), ExceptionResponse(3, 2),
+            SimpleNamespace(isError=lambda: False, registers=[7])
         ]
         regs = [{"offset": i, "dtype": "UINT16"} for i in range(2)]
         self.assertEqual(self.client.read_all(regs), {0: None, 1: 7})
@@ -423,7 +462,54 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.client.unit_id = 5
         self.client.address_offset = 0
         self.client.reconnect()
-        self.transport.read_holding_registers.assert_called_once_with(0x0201, 2, slave=5)
+        self.transport.read_holding_registers.assert_called_once_with(
+            0x0201, count=2, **{identity.DEVICE_ID_PARAMETER: 5})
+
+    def test_write_uses_high_word_first_even_for_low_word_reads(self):
+        self.client.word_order = self.ns["LOW_WORD_FIRST"]
+        self.transport.write_registers.return_value = SimpleNamespace(
+            isError=lambda: False)
+        self.client.write_value(0x1602, "UINT32", 800)
+        self.transport.write_registers.assert_called_once_with(
+            40001 + 0x1602, [0, 800], **{identity.DEVICE_ID_PARAMETER: 1})
+        self.transport.write_register.assert_not_called()
+
+    def test_idle_reconnect_only_applies_to_jt321(self):
+        self.transport.connected = True
+        self.client.product = "PowerOcean Single Phase"
+        self.client.last_response = 0  # 100 - 0 > 4
+        self.client._ensure_connected()
+        self.transport.close.assert_called_once()
+        self.transport.close.reset_mock()
+        self.transport.connected = True
+        for product in (None, "PowerOcean", "STREAM 5000",
+                        "STREAM AC 5000", "Delta4", "Delta4 Plus"):
+            with self.subTest(product=product):
+                self.client.product = product
+                self.client.last_response = 0
+                self.client._ensure_connected()
+                self.transport.close.assert_not_called()
+
+    def test_coordinator_passes_its_product_to_the_own_client(self):
+        harness = identity.ProductTests()
+        harness.setUp()
+        harness.coordinator(serial="J32000000000001")
+        self.assertEqual(
+            harness.ns["create_link"].call_args.args[2]["product"],
+            "PowerOcean Single Phase")
+        harness.coordinator(serial="ES21000000000001")
+        self.assertEqual(
+            harness.ns["create_link"].call_args.args[2]["product"],
+            "STREAM 5000")
+
+    def test_product_change_updates_the_client_gate(self):
+        harness = identity.ProductTests()
+        harness.setUp()
+        coordinator = harness.coordinator()
+        coordinator.link.read_one.return_value = "J32000000000001"
+        self.assertIsNone(getattr(coordinator.link, "product", None))
+        asyncio.run(coordinator._async_update_data())
+        self.assertEqual(coordinator.link.product, "PowerOcean Single Phase")
 
     def test_write_acks_and_refusals_refresh_deadline_without_masking_write_errors(self):
         for dtype, method in (("UINT16", "write_register"), ("UINT32", "write_registers")):
@@ -442,7 +528,7 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
 
 
 class TcpRecoveryTests(unittest.TestCase):
-    """Exercise the actual bundled transport, including complete TCP frames."""
+    """Exercise the installed transport, including complete TCP frames."""
 
     def run_probe(self, probe_response):
         harness = OwnClientRecoveryTests()
