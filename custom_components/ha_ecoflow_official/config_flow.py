@@ -25,7 +25,9 @@ from .const import (
     SYSTEM_NUMBER,
 )
 from .link import probe_device
-from .product_profiles import product_from_serial
+from .product_profiles import (
+    DEFAULT_PRODUCT, OCEAN2_PRODUCTS, PRODUCT_SN_PREFIXES, product_from_serial,
+)
 from .system_naming import async_system_number, system_name
 
 LOGGER = logging.getLogger(__name__)
@@ -148,6 +150,24 @@ class EcoFlowModbusFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         properties = discovery_info.properties or {}
         model = properties.get("model") or None
         serial = (properties.get("serial") or "").strip() or None
+        known_model = model == DEFAULT_PRODUCT or (
+            model in PRODUCT_SN_PREFIXES and model not in OCEAN2_PRODUCTS
+        )
+        if not serial and not known_model:
+            try:
+                reachable, detected_serial = await probe_device(
+                    self.hass, _defaults({CONF_HOST: host, CONF_PORT: port})
+                )
+            except Exception:  # noqa: BLE001 - discovery remains available
+                reachable, detected_serial = False, None
+            if reachable and product_from_serial(detected_serial) in OCEAN2_PRODUCTS:
+                serial = detected_serial
+        inferred = product_from_serial(serial)
+        if inferred in OCEAN2_PRODUCTS:
+            model = inferred
+        elif model in OCEAN2_PRODUCTS:
+            # These display names are not confirmed mDNS identifiers.
+            model = None
         self._zc_data = {
             CONF_HOST: host,
             CONF_PORT: port,

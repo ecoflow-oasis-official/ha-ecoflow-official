@@ -27,6 +27,216 @@
   },
   "entity": {
     "sensor": {
+      "reg_0842": {
+        "name": "S4. Énergie totale du compteur (hier)"
+      },
+      "reg_0844": {
+        "name": "S4. Énergie totale du compteur (il y a 2 jours)"
+      },
+      "reg_0846": {
+        "name": "S4. Énergie totale du compteur (il y a 3 jours)"
+      },
+      "reg_0848": {
+        "name": "S4. Énergie totale du compteur (il y a 4 jours)"
+      },
+      "reg_084a": {
+        "name": "S4. Énergie totale du compteur (il y a 5 jours)"
+      },
+      "reg_084c": {
+        "name": "S4. Énergie totale du compteur (il y a 6 jours)"
+      },
+      "reg_0852": {
+        "name": "S4. Énergie totale de l'onduleur (hier)"
+      },
+      "reg_0854": {
+        "name": "S4. Énergie totale de l'onduleur (il y a 2 jours)"
+      },
+      "reg_0856": {
+        "name": "S4. Énergie totale de l'onduleur (il y a 3 jours)"
+      },
+      "reg_0858": {
+        "name": "S4. Énergie totale de l'onduleur (il y a 4 jours)"
+      },
+      "reg_085a": {
+        "name": "S4. Énergie totale de l'onduleur (il y a 5 jours)"
+      },
+      "reg_085c": {
+        "name": "S4. Énergie totale de l'onduleur (il y a 6 jours)"
+      },
+      "reg_0862": {
+        "name": "S4. Énergie totale de la batterie (hier)"
+      },
+      "reg_0864": {
+        "name": "S4. Énergie totale de la batterie (il y a 2 jours)"
+      },
+      "reg_0866": {
+        "name": "S4. Énergie totale de la batterie (il y a 3 jours)"
+      },
+      "reg_0868": {
+        "name": "S4. Énergie totale de la batterie (il y a 4 jours)"
+      },
+      "reg_086a": {
+        "name": "S4. Énergie totale de la batterie (il y a 5 jours)"
+      },
+      "reg_086c": {
+        "name": "S4. Énergie totale de la batterie (il y a 6 jours)"
+      },
+      "reg_0874": {
+        "name": "S4. Importation réseau (hier)"
+      },
+      "reg_0876": {
+        "name": "S4. Importation réseau (il y a 2 jours)"
+      },
+      "reg_0878": {
+        "name": "S4. Importation réseau (il y a 3 jours)"
+      },
+      "reg_087a": {
+        "name": "S4. Importation réseau (il y a 4 jours)"
+      },
+      "reg_087c": {
+        "name": "S4. Importation réseau (il y a 5 jours)"
+      },
+      "reg_087e": {
+        "name": "S4. Importation réseau (il y a 6 jours)"
+      },
+      "reg_0884": {
+        "name": "S4. Exportation réseau (hier)"
+      },
+      "reg_0886": {
+        "name": "S4. Exportation réseau (il y a 2 jours)"
+      },
+      "reg_0888": {
+        "name": "S4. Exportation réseau (il y a 3 jours)"
+      },
+      "reg_088a": {
+        "name": "S4. Exportation réseau (il y a 4 jours)"
+      },
+      "reg_088c": {
+        "name": "S4. Exportation réseau (il y a 5 jours)"
+      },
+      "reg_088e": {
+        "name": "S4. Exportation réseau (il y a 6 jours)"
+      },
+      "reg_0894": {
+        "name": "S4. Charge onduleur (hier)"
+      },
+      "reg_0896": {
+        "name": "S4. Charge onduleur (il y a 2 jours)"
+      },
+      "reg_0898": {
+        "name": "S4. Charge onduleur (il y a 3 jours)"
+      },
+      "reg_089a": {
+        "name": "S4. Charge onduleur (il y a 4 jours)"
+      },
+      "reg_089c": {
+        "name": "S4. Charge onduleur (il y a 5 jours)"
+      },
+      "reg_089e": {
+        "name": "S4. Charge onduleur (il y a 6 jours)"
+      },
+      "reg_08a4": {
+        "name": "S4. Décharge onduleur (hier)"
+      },
+      "reg_08a6": {
+        "name": "S4. Décharge onduleur (il y a 2 jours)"
+      },
+      "reg_08a8": {
+        "name": "S4. Décharge onduleur (il y a 3 jours)"
+      },
+      "reg_08aa": {
+        "name": "S4. Décharge onduleur (il y a 4 jours)"
+      },
+      "reg_08ac": {
+        "name": "S4. Décharge onduleur (il y a 5 jours)"
+      },
+      "reg_08ae": {
+        "name": "S4. Décharge onduleur (il y a 6 jours)"
+      },
+      "reg_08b4": {
+        "name": "S4. Charge batterie (hier)"
+      },
+      "reg_08b6": {
+        "name": "S4. Charge batterie (il y a 2 jours)"
+      },
+      "reg_08b8": {
+        "name": "S4. Charge batterie (il y a 3 jours)"
+      },
+      "reg_08ba": {
+        "name": "S4. Charge batterie (il y a 4 jours)"
+      },
+      "reg_08bc": {
+        "name": "S4. Charge batterie (il y a 5 jours)"
+      },
+      "reg_08be": {
+        "name": "S4. Charge batterie (il y a 6 jours)"
+      },
+      "reg_08c4": {
+        "name": "S4. Décharge batterie (hier)"
+      },
+      "reg_08c6": {
+        "name": "S4. Décharge batterie (il y a 2 jours)"
+      },
+      "reg_08c8": {
+        "name": "S4. Décharge batterie (il y a 3 jours)"
+      },
+      "reg_08ca": {
+        "name": "S4. Décharge batterie (il y a 4 jours)"
+      },
+      "reg_08cc": {
+        "name": "S4. Décharge batterie (il y a 5 jours)"
+      },
+      "reg_08ce": {
+        "name": "S4. Décharge batterie (il y a 6 jours)"
+      },
+      "reg_08d4": {
+        "name": "S4. Énergie solaire (hier)"
+      },
+      "reg_08d6": {
+        "name": "S4. Énergie solaire (il y a 2 jours)"
+      },
+      "reg_08d8": {
+        "name": "S4. Énergie solaire (il y a 3 jours)"
+      },
+      "reg_08da": {
+        "name": "S4. Énergie solaire (il y a 4 jours)"
+      },
+      "reg_08dc": {
+        "name": "S4. Énergie solaire (il y a 5 jours)"
+      },
+      "reg_08de": {
+        "name": "S4. Énergie solaire (il y a 6 jours)"
+      },
+      "reg_000d": {
+        "name": "D1. Adresse de communication de l'appareil"
+      },
+      "reg_0219": {
+        "name": "S3. Puissance d'injection réseau max"
+      },
+      "reg_021d": {
+        "name": "S3. Consigne de puissance du système"
+      },
+      "reg_021f": {
+        "name": "S3. Consigne de puissance de l'onduleur"
+      },
+      "reg_023a": {
+        "name": "S3. Consigne de charge/décharge de la batterie"
+      },
+      "reg_1615": {
+        "name": "S3. Puissance réactive cible du port réseau"
+      },
+      "reg_1616": {
+        "name": "S3. Limite de production PV"
+      },
+      "reg_2200": {
+        "name": "S3. Limite basse SOC"
+      },
+      "reg_2201": {
+        "name": "S3. Limite haute SOC"
+      },
+      "reg_0218": {
+        "name": "S3. Mode d'injection réseau"
+      },
       "reg_0000": {
         "name": "D1. Version du protocole"
       },
@@ -816,6 +1026,7 @@
       "reg_1610": {
         "name": "S3. Point de contrôle",
         "state": {
+          "legacy_control": "Utiliser l’ancien mode de commande",
           "none": "Aucun",
           "battery_point": "Point batterie",
           "meter_point": "Point compteur",

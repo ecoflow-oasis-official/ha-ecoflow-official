@@ -27,10 +27,14 @@ class EcoFlowSelect(CoordinatorEntity, SelectEntity):
         super().__init__(coordinator)
         self._reg = reg
         self._options = _available_options(coordinator, reg["offset"], options)
+        if "select_values" in reg:
+            self._options = {value: label for value, label in self._options.items()
+                             if value in reg["select_values"]}
         self._attr_translation_key = f"reg_{reg['offset']:04x}"
         self._attr_unique_id = f"{coordinator.key}-{reg['offset']:04X}"
         self._attr_device_info = coordinator.device_info
-        keys = SELECT_OPTION_KEYS.get(reg["offset"], {})
+        keys = {**SELECT_OPTION_KEYS.get(reg["offset"], {}),
+                **reg.get("select_option_keys", {})}
         self._value_to_option = {
             value: keys.get(value, str(value)) for value in self._options
         }
@@ -57,6 +61,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     entities = [
         EcoFlowSelect(coordinator, reg, SELECTS[reg["offset"]])
         for reg in coordinator.registers
-        if reg["offset"] in SELECTS and reg["permission"] in ("RW", "W")
+        if (reg["offset"] in SELECTS and reg["permission"] in ("RW", "W")
+            and not reg.get("hidden"))
     ]
     async_add_entities(entities)

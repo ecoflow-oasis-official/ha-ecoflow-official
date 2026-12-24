@@ -96,7 +96,7 @@ class Jt321Tests(unittest.IsolatedAsyncioTestCase):
 
     def test_product_matches_exactly_the_confirmed_protocol(self):
         self.assertEqual(len(OFFSETS), 200)
-        self.assertEqual(len(self.registers), 257)
+        self.assertEqual(len(self.registers), 317)
         for product, count in (("PowerOcean", 131), ("STREAM 5000", 92),
                                ("STREAM AC 5000", 92), ("DELTA 3000 Gen4", 75),
                                ("DELTA 3800 Gen4", 75)):
@@ -436,7 +436,7 @@ class Jt321Tests(unittest.IsolatedAsyncioTestCase):
                     self.assertTrue(
                         doc["entity"]["number"][f"reg_{hex_key}"]["name"].strip())
                 state = doc["entity"]["select"]["reg_1610"]["state"]
-                self.assertEqual(set(state), set(SELECT_KEYS))
+                self.assertLessEqual(set(SELECT_KEYS), set(state))
                 self.assertTrue(all(state.values()))
         self.assertEqual(
             source["entity"]["sensor"]["reg_0284"]["name"],

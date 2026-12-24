@@ -27,6 +27,216 @@
   },
   "entity": {
     "sensor": {
+      "reg_0842": {
+        "name": "S4. Zähler Gesamtenergie (gestern)"
+      },
+      "reg_0844": {
+        "name": "S4. Zähler Gesamtenergie (vor 2 Tagen)"
+      },
+      "reg_0846": {
+        "name": "S4. Zähler Gesamtenergie (vor 3 Tagen)"
+      },
+      "reg_0848": {
+        "name": "S4. Zähler Gesamtenergie (vor 4 Tagen)"
+      },
+      "reg_084a": {
+        "name": "S4. Zähler Gesamtenergie (vor 5 Tagen)"
+      },
+      "reg_084c": {
+        "name": "S4. Zähler Gesamtenergie (vor 6 Tagen)"
+      },
+      "reg_0852": {
+        "name": "S4. Wechselrichter Gesamtenergie (gestern)"
+      },
+      "reg_0854": {
+        "name": "S4. Wechselrichter Gesamtenergie (vor 2 Tagen)"
+      },
+      "reg_0856": {
+        "name": "S4. Wechselrichter Gesamtenergie (vor 3 Tagen)"
+      },
+      "reg_0858": {
+        "name": "S4. Wechselrichter Gesamtenergie (vor 4 Tagen)"
+      },
+      "reg_085a": {
+        "name": "S4. Wechselrichter Gesamtenergie (vor 5 Tagen)"
+      },
+      "reg_085c": {
+        "name": "S4. Wechselrichter Gesamtenergie (vor 6 Tagen)"
+      },
+      "reg_0862": {
+        "name": "S4. Batterie Gesamtenergie (gestern)"
+      },
+      "reg_0864": {
+        "name": "S4. Batterie Gesamtenergie (vor 2 Tagen)"
+      },
+      "reg_0866": {
+        "name": "S4. Batterie Gesamtenergie (vor 3 Tagen)"
+      },
+      "reg_0868": {
+        "name": "S4. Batterie Gesamtenergie (vor 4 Tagen)"
+      },
+      "reg_086a": {
+        "name": "S4. Batterie Gesamtenergie (vor 5 Tagen)"
+      },
+      "reg_086c": {
+        "name": "S4. Batterie Gesamtenergie (vor 6 Tagen)"
+      },
+      "reg_0874": {
+        "name": "S4. Netzbezug (gestern)"
+      },
+      "reg_0876": {
+        "name": "S4. Netzbezug (vor 2 Tagen)"
+      },
+      "reg_0878": {
+        "name": "S4. Netzbezug (vor 3 Tagen)"
+      },
+      "reg_087a": {
+        "name": "S4. Netzbezug (vor 4 Tagen)"
+      },
+      "reg_087c": {
+        "name": "S4. Netzbezug (vor 5 Tagen)"
+      },
+      "reg_087e": {
+        "name": "S4. Netzbezug (vor 6 Tagen)"
+      },
+      "reg_0884": {
+        "name": "S4. Netzeinspeisung (gestern)"
+      },
+      "reg_0886": {
+        "name": "S4. Netzeinspeisung (vor 2 Tagen)"
+      },
+      "reg_0888": {
+        "name": "S4. Netzeinspeisung (vor 3 Tagen)"
+      },
+      "reg_088a": {
+        "name": "S4. Netzeinspeisung (vor 4 Tagen)"
+      },
+      "reg_088c": {
+        "name": "S4. Netzeinspeisung (vor 5 Tagen)"
+      },
+      "reg_088e": {
+        "name": "S4. Netzeinspeisung (vor 6 Tagen)"
+      },
+      "reg_0894": {
+        "name": "S4. Wechselrichter Ladung (gestern)"
+      },
+      "reg_0896": {
+        "name": "S4. Wechselrichter Ladung (vor 2 Tagen)"
+      },
+      "reg_0898": {
+        "name": "S4. Wechselrichter Ladung (vor 3 Tagen)"
+      },
+      "reg_089a": {
+        "name": "S4. Wechselrichter Ladung (vor 4 Tagen)"
+      },
+      "reg_089c": {
+        "name": "S4. Wechselrichter Ladung (vor 5 Tagen)"
+      },
+      "reg_089e": {
+        "name": "S4. Wechselrichter Ladung (vor 6 Tagen)"
+      },
+      "reg_08a4": {
+        "name": "S4. Wechselrichter Entladung (gestern)"
+      },
+      "reg_08a6": {
+        "name": "S4. Wechselrichter Entladung (vor 2 Tagen)"
+      },
+      "reg_08a8": {
+        "name": "S4. Wechselrichter Entladung (vor 3 Tagen)"
+      },
+      "reg_08aa": {
+        "name": "S4. Wechselrichter Entladung (vor 4 Tagen)"
+      },
+      "reg_08ac": {
+        "name": "S4. Wechselrichter Entladung (vor 5 Tagen)"
+      },
+      "reg_08ae": {
+        "name": "S4. Wechselrichter Entladung (vor 6 Tagen)"
+      },
+      "reg_08b4": {
+        "name": "S4. Batterie Ladung (gestern)"
+      },
+      "reg_08b6": {
+        "name": "S4. Batterie Ladung (vor 2 Tagen)"
+      },
+      "reg_08b8": {
+        "name": "S4. Batterie Ladung (vor 3 Tagen)"
+      },
+      "reg_08ba": {
+        "name": "S4. Batterie Ladung (vor 4 Tagen)"
+      },
+      "reg_08bc": {
+        "name": "S4. Batterie Ladung (vor 5 Tagen)"
+      },
+      "reg_08be": {
+        "name": "S4. Batterie Ladung (vor 6 Tagen)"
+      },
+      "reg_08c4": {
+        "name": "S4. Batterie Entladung (gestern)"
+      },
+      "reg_08c6": {
+        "name": "S4. Batterie Entladung (vor 2 Tagen)"
+      },
+      "reg_08c8": {
+        "name": "S4. Batterie Entladung (vor 3 Tagen)"
+      },
+      "reg_08ca": {
+        "name": "S4. Batterie Entladung (vor 4 Tagen)"
+      },
+      "reg_08cc": {
+        "name": "S4. Batterie Entladung (vor 5 Tagen)"
+      },
+      "reg_08ce": {
+        "name": "S4. Batterie Entladung (vor 6 Tagen)"
+      },
+      "reg_08d4": {
+        "name": "S4. Solarenergie (gestern)"
+      },
+      "reg_08d6": {
+        "name": "S4. Solarenergie (vor 2 Tagen)"
+      },
+      "reg_08d8": {
+        "name": "S4. Solarenergie (vor 3 Tagen)"
+      },
+      "reg_08da": {
+        "name": "S4. Solarenergie (vor 4 Tagen)"
+      },
+      "reg_08dc": {
+        "name": "S4. Solarenergie (vor 5 Tagen)"
+      },
+      "reg_08de": {
+        "name": "S4. Solarenergie (vor 6 Tagen)"
+      },
+      "reg_000d": {
+        "name": "D1. Geräte-Kommunikationsadresse"
+      },
+      "reg_0219": {
+        "name": "S3. Max. Netz-Einspeiseleistung"
+      },
+      "reg_021d": {
+        "name": "S3. System-Leistungssollwert"
+      },
+      "reg_021f": {
+        "name": "S3. Wechselrichter-Leistungssollwert"
+      },
+      "reg_023a": {
+        "name": "S3. Batterie Lade-/Entladesollwert"
+      },
+      "reg_1615": {
+        "name": "S3. Blindleistungs-Sollwert am Netzanschluss"
+      },
+      "reg_1616": {
+        "name": "S3. PV-Erzeugungsgrenze"
+      },
+      "reg_2200": {
+        "name": "S3. SOC Untergrenze"
+      },
+      "reg_2201": {
+        "name": "S3. SOC Obergrenze"
+      },
+      "reg_0218": {
+        "name": "S3. Netz-Einspeisemodus"
+      },
       "reg_0000": {
         "name": "D1. Protokollversion"
       },
@@ -816,6 +1026,7 @@
       "reg_1610": {
         "name": "S3. Steuerpunkt",
         "state": {
+          "legacy_control": "Bisherige Steuerung verwenden",
           "none": "Keiner",
           "battery_point": "Batteriepunkt",
           "meter_point": "Zählerpunkt",

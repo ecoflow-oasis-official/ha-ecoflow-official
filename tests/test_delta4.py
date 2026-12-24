@@ -70,7 +70,7 @@ class Delta4Tests(unittest.IsolatedAsyncioTestCase):
 
     def test_both_products_match_exactly_the_confirmed_protocol(self):
         self.assertEqual(len(OFFSETS), 75)
-        self.assertEqual(len(self.registers), 257)
+        self.assertEqual(len(self.registers), 317)
         for product, count in (("PowerOcean", 131), ("STREAM 5000", 92),
                                ("STREAM AC 5000", 92)):
             self.assertEqual(len(self.points(product)), count)

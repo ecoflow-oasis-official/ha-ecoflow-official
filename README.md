@@ -4,14 +4,14 @@
 [![Home Assistant][ha-badge]][ha-url]
 [![License][license-badge]][license-url]
 
-Home Assistant custom integration that connects to EcoFlow inverters via **Modbus TCP**, exposing all register points as entities.
+Home Assistant custom integration that connects to EcoFlow inverters via **Modbus TCP**, exposing supported telemetry and controls as entities.
 
 ## Features
 
-- **Full register coverage** — all documented Modbus points mapped to HA entities
+- **Modbus telemetry and controls** — expose device readings and supported settings
 - **Auto-discovery** — devices broadcast via mDNS (`_ecoflow._tcp.local.`), appear in HA automatically
 - **Product filtering** — only loads registers supported by your device
-  (STREAM 3000, STREAM 5000, STREAM AC 5000, DELTA 3000 Gen4, DELTA 3800 Gen4)
+  (STREAM 3000, STREAM 5000, STREAM AC 5000, DELTA 3000 Gen4, DELTA 3800 Gen4, OCEAN 2, Ocean2 Plus Single-Phase)
 - **Region labels** — entity names start with the protocol region, such as
   `D1. Device serial number (SN)` and `S1. Current system fault count`.
 - **HA-managed dependencies** — supports pymodbus 3.8.3 through 3.16.x, installed by Home Assistant
@@ -26,6 +26,8 @@ Home Assistant custom integration that connects to EcoFlow inverters via **Modbu
 | STREAM AC 5000 | Full | Supported |
 | DELTA 3000 Gen4 | 75 | Supported |
 | DELTA 3800 Gen4 | 75 | Supported |
+| OCEAN 2 | 259 | Supported |
+| Ocean2 Plus Single-Phase | 259 | Supported |
 
 ## Installation
 

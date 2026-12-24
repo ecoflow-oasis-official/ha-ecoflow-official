@@ -6,6 +6,7 @@ Regenerate registers_schema.py from that table.
 """
 
 DEFAULT_PRODUCT = "PowerOcean"
+OCEAN2_PRODUCTS = ("OCEAN 2", "Ocean2 Plus Single-Phase")
 
 # One model may have multiple prefixes. The longest matching prefix wins.
 PRODUCT_SN_PREFIXES: dict[str, tuple[str, ...]] = {
@@ -15,6 +16,8 @@ PRODUCT_SN_PREFIXES: dict[str, tuple[str, ...]] = {
     "DELTA 3000 Gen4": ("D631",),
     "DELTA 3800 Gen4": ("D641",),
     "PowerOcean Single Phase": ("J32",),
+    OCEAN2_PRODUCTS[0]: ("RE1",),
+    OCEAN2_PRODUCTS[1]: ("RE4",),
 }
 
 # Products whose 32-bit UINT32/INT32/FLOAT registers use the low word first

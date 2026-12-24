@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - Add STREAM 3000 (`ES61`) with the same 92 Modbus points and virtual STREAM
   system support as STREAM 5000 and STREAM AC 5000.
+- Add OCEAN 2 (RE1) and Ocean2 Plus Single-Phase (RE4) using the same
+  259-point table. Identify both from their serial prefix and keep their
+  entities on the corresponding physical device.
+- For these two models, offer active power control points 0 through 4,
+  signed targets and eight power limits. Selecting legacy control (0)
+  returns control to the legacy path. A limit of 0 means 0 W; 2147483647
+  clears that Modbus limit. Reactive power and PV limit settings are read-only.
 - Support DELTA 3000 Gen4 (`D631`) and DELTA 3800 Gen4 (`D641`) through manual
   setup and mDNS discovery, with 75 protocol points per model. Keep all system and unit
   entities on the corresponding physical device.

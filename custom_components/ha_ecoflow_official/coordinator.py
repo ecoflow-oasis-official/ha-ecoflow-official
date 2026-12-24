@@ -39,7 +39,9 @@ from .capabilities import (
     firmware_supports_v2,
     powerocean_hidden_offsets,
 )
-from .product_profiles import LOW_WORD_FIRST_PRODUCTS, product_from_serial
+from .product_profiles import (
+    LOW_WORD_FIRST_PRODUCTS, OCEAN2_PRODUCTS, product_from_serial,
+)
 from .registers_schema import REGISTERS
 
 LOGGER = logging.getLogger(__name__)
@@ -74,6 +76,8 @@ def filter_registers(product, firmware_version=None):
                 and not firmware_supports_v2(firmware_version)):
             continue
         override = dict(reg.get("overrides", {}).get(product) or {})
+        if product in OCEAN2_PRODUCTS:
+            override.update(reg.get("ocean2", {}))
         if (product in ("PowerOcean", "PowerOcean Single Phase")
                 and reg["offset"] == 0x0263):
             # Battery control mode is read-only on both PowerOcean families.
@@ -99,11 +103,13 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
         self.host = conf["host"]
         self.serial = conf.get("serial") or None
         self._serial_loaded = bool(self.serial)
-        self._infer_product = entry.source in {"user", "import"} or not conf.get(CONF_PRODUCT)
-        self.product = (
-            product_from_serial(self.serial) if self._infer_product
-            else conf[CONF_PRODUCT]
+        inferred = product_from_serial(self.serial)
+        self._infer_product = (
+            entry.source in {"user", "import"}
+            or not conf.get(CONF_PRODUCT)
+            or inferred in OCEAN2_PRODUCTS
         )
+        self.product = inferred if self._infer_product else conf[CONF_PRODUCT]
         self.link = create_link(
             hass, entry, {**conf, CONF_PRODUCT: self.product},
             word_order_for_product(self.product)
@@ -368,8 +374,9 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
                 self._serial_loaded = True
         serial = self.serial_number(self._data_cache)
         product_changed = False
-        if self._infer_product:
-            product = product_from_serial(serial)
+        product = product_from_serial(serial)
+        if self._infer_product or product in OCEAN2_PRODUCTS:
+            self._infer_product = True
             if product != self.product:
                 self.product = product
                 self.link.word_order = word_order_for_product(product)

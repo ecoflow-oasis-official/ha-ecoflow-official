@@ -27,6 +27,216 @@
   },
   "entity": {
     "sensor": {
+      "reg_0842": {
+        "name": "S4. Meter totale energie (gisteren)"
+      },
+      "reg_0844": {
+        "name": "S4. Meter totale energie (2 dagen geleden)"
+      },
+      "reg_0846": {
+        "name": "S4. Meter totale energie (3 dagen geleden)"
+      },
+      "reg_0848": {
+        "name": "S4. Meter totale energie (4 dagen geleden)"
+      },
+      "reg_084a": {
+        "name": "S4. Meter totale energie (5 dagen geleden)"
+      },
+      "reg_084c": {
+        "name": "S4. Meter totale energie (6 dagen geleden)"
+      },
+      "reg_0852": {
+        "name": "S4. Omvormer totale energie (gisteren)"
+      },
+      "reg_0854": {
+        "name": "S4. Omvormer totale energie (2 dagen geleden)"
+      },
+      "reg_0856": {
+        "name": "S4. Omvormer totale energie (3 dagen geleden)"
+      },
+      "reg_0858": {
+        "name": "S4. Omvormer totale energie (4 dagen geleden)"
+      },
+      "reg_085a": {
+        "name": "S4. Omvormer totale energie (5 dagen geleden)"
+      },
+      "reg_085c": {
+        "name": "S4. Omvormer totale energie (6 dagen geleden)"
+      },
+      "reg_0862": {
+        "name": "S4. Batterij totale energie (gisteren)"
+      },
+      "reg_0864": {
+        "name": "S4. Batterij totale energie (2 dagen geleden)"
+      },
+      "reg_0866": {
+        "name": "S4. Batterij totale energie (3 dagen geleden)"
+      },
+      "reg_0868": {
+        "name": "S4. Batterij totale energie (4 dagen geleden)"
+      },
+      "reg_086a": {
+        "name": "S4. Batterij totale energie (5 dagen geleden)"
+      },
+      "reg_086c": {
+        "name": "S4. Batterij totale energie (6 dagen geleden)"
+      },
+      "reg_0874": {
+        "name": "S4. Net import (gisteren)"
+      },
+      "reg_0876": {
+        "name": "S4. Net import (2 dagen geleden)"
+      },
+      "reg_0878": {
+        "name": "S4. Net import (3 dagen geleden)"
+      },
+      "reg_087a": {
+        "name": "S4. Net import (4 dagen geleden)"
+      },
+      "reg_087c": {
+        "name": "S4. Net import (5 dagen geleden)"
+      },
+      "reg_087e": {
+        "name": "S4. Net import (6 dagen geleden)"
+      },
+      "reg_0884": {
+        "name": "S4. Net export (gisteren)"
+      },
+      "reg_0886": {
+        "name": "S4. Net export (2 dagen geleden)"
+      },
+      "reg_0888": {
+        "name": "S4. Net export (3 dagen geleden)"
+      },
+      "reg_088a": {
+        "name": "S4. Net export (4 dagen geleden)"
+      },
+      "reg_088c": {
+        "name": "S4. Net export (5 dagen geleden)"
+      },
+      "reg_088e": {
+        "name": "S4. Net export (6 dagen geleden)"
+      },
+      "reg_0894": {
+        "name": "S4. Omvormer laden (gisteren)"
+      },
+      "reg_0896": {
+        "name": "S4. Omvormer laden (2 dagen geleden)"
+      },
+      "reg_0898": {
+        "name": "S4. Omvormer laden (3 dagen geleden)"
+      },
+      "reg_089a": {
+        "name": "S4. Omvormer laden (4 dagen geleden)"
+      },
+      "reg_089c": {
+        "name": "S4. Omvormer laden (5 dagen geleden)"
+      },
+      "reg_089e": {
+        "name": "S4. Omvormer laden (6 dagen geleden)"
+      },
+      "reg_08a4": {
+        "name": "S4. Omvormer ontladen (gisteren)"
+      },
+      "reg_08a6": {
+        "name": "S4. Omvormer ontladen (2 dagen geleden)"
+      },
+      "reg_08a8": {
+        "name": "S4. Omvormer ontladen (3 dagen geleden)"
+      },
+      "reg_08aa": {
+        "name": "S4. Omvormer ontladen (4 dagen geleden)"
+      },
+      "reg_08ac": {
+        "name": "S4. Omvormer ontladen (5 dagen geleden)"
+      },
+      "reg_08ae": {
+        "name": "S4. Omvormer ontladen (6 dagen geleden)"
+      },
+      "reg_08b4": {
+        "name": "S4. Batterij laden (gisteren)"
+      },
+      "reg_08b6": {
+        "name": "S4. Batterij laden (2 dagen geleden)"
+      },
+      "reg_08b8": {
+        "name": "S4. Batterij laden (3 dagen geleden)"
+      },
+      "reg_08ba": {
+        "name": "S4. Batterij laden (4 dagen geleden)"
+      },
+      "reg_08bc": {
+        "name": "S4. Batterij laden (5 dagen geleden)"
+      },
+      "reg_08be": {
+        "name": "S4. Batterij laden (6 dagen geleden)"
+      },
+      "reg_08c4": {
+        "name": "S4. Batterij ontladen (gisteren)"
+      },
+      "reg_08c6": {
+        "name": "S4. Batterij ontladen (2 dagen geleden)"
+      },
+      "reg_08c8": {
+        "name": "S4. Batterij ontladen (3 dagen geleden)"
+      },
+      "reg_08ca": {
+        "name": "S4. Batterij ontladen (4 dagen geleden)"
+      },
+      "reg_08cc": {
+        "name": "S4. Batterij ontladen (5 dagen geleden)"
+      },
+      "reg_08ce": {
+        "name": "S4. Batterij ontladen (6 dagen geleden)"
+      },
+      "reg_08d4": {
+        "name": "S4. Zonne-energie (gisteren)"
+      },
+      "reg_08d6": {
+        "name": "S4. Zonne-energie (2 dagen geleden)"
+      },
+      "reg_08d8": {
+        "name": "S4. Zonne-energie (3 dagen geleden)"
+      },
+      "reg_08da": {
+        "name": "S4. Zonne-energie (4 dagen geleden)"
+      },
+      "reg_08dc": {
+        "name": "S4. Zonne-energie (5 dagen geleden)"
+      },
+      "reg_08de": {
+        "name": "S4. Zonne-energie (6 dagen geleden)"
+      },
+      "reg_000d": {
+        "name": "D1. Communicatieadres apparaat"
+      },
+      "reg_0219": {
+        "name": "S3. Max terugleververmogen net"
+      },
+      "reg_021d": {
+        "name": "S3. Systeem vermogen instelpunt"
+      },
+      "reg_021f": {
+        "name": "S3. Omvormer vermogen instelpunt"
+      },
+      "reg_023a": {
+        "name": "S3. Batterij laad-/ontlaadinstelpunt"
+      },
+      "reg_1615": {
+        "name": "S3. Doelwaarde blindvermogen netpoort"
+      },
+      "reg_1616": {
+        "name": "S3. PV-opwekkingslimiet"
+      },
+      "reg_2200": {
+        "name": "S3. SOC ondergrens"
+      },
+      "reg_2201": {
+        "name": "S3. SOC bovengrens"
+      },
+      "reg_0218": {
+        "name": "S3. Teruglevermodus net"
+      },
       "reg_0000": {
         "name": "D1. Protocolversie"
       },
@@ -816,6 +1026,7 @@
       "reg_1610": {
         "name": "S3. Regelpunt",
         "state": {
+          "legacy_control": "Oude regeling gebruiken",
           "none": "Geen",
           "battery_point": "Batterijpunt",
           "meter_point": "Meterpunt",

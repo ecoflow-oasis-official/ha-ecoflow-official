@@ -27,24 +27,234 @@
   },
   "entity": {
     "sensor": {
+      "reg_0842": {
+        "name": "S4. Meter total energy (yesterday)"
+      },
+      "reg_0844": {
+        "name": "S4. Meter total energy (2 days ago)"
+      },
+      "reg_0846": {
+        "name": "S4. Meter total energy (3 days ago)"
+      },
+      "reg_0848": {
+        "name": "S4. Meter total energy (4 days ago)"
+      },
+      "reg_084a": {
+        "name": "S4. Meter total energy (5 days ago)"
+      },
+      "reg_084c": {
+        "name": "S4. Meter total energy (6 days ago)"
+      },
+      "reg_0852": {
+        "name": "S4. Inverter total energy (yesterday)"
+      },
+      "reg_0854": {
+        "name": "S4. Inverter total energy (2 days ago)"
+      },
+      "reg_0856": {
+        "name": "S4. Inverter total energy (3 days ago)"
+      },
+      "reg_0858": {
+        "name": "S4. Inverter total energy (4 days ago)"
+      },
+      "reg_085a": {
+        "name": "S4. Inverter total energy (5 days ago)"
+      },
+      "reg_085c": {
+        "name": "S4. Inverter total energy (6 days ago)"
+      },
+      "reg_0862": {
+        "name": "S4. Battery total energy (yesterday)"
+      },
+      "reg_0864": {
+        "name": "S4. Battery total energy (2 days ago)"
+      },
+      "reg_0866": {
+        "name": "S4. Battery total energy (3 days ago)"
+      },
+      "reg_0868": {
+        "name": "S4. Battery total energy (4 days ago)"
+      },
+      "reg_086a": {
+        "name": "S4. Battery total energy (5 days ago)"
+      },
+      "reg_086c": {
+        "name": "S4. Battery total energy (6 days ago)"
+      },
+      "reg_0874": {
+        "name": "S4. Grid import (yesterday)"
+      },
+      "reg_0876": {
+        "name": "S4. Grid import (2 days ago)"
+      },
+      "reg_0878": {
+        "name": "S4. Grid import (3 days ago)"
+      },
+      "reg_087a": {
+        "name": "S4. Grid import (4 days ago)"
+      },
+      "reg_087c": {
+        "name": "S4. Grid import (5 days ago)"
+      },
+      "reg_087e": {
+        "name": "S4. Grid import (6 days ago)"
+      },
+      "reg_0884": {
+        "name": "S4. Grid export (yesterday)"
+      },
+      "reg_0886": {
+        "name": "S4. Grid export (2 days ago)"
+      },
+      "reg_0888": {
+        "name": "S4. Grid export (3 days ago)"
+      },
+      "reg_088a": {
+        "name": "S4. Grid export (4 days ago)"
+      },
+      "reg_088c": {
+        "name": "S4. Grid export (5 days ago)"
+      },
+      "reg_088e": {
+        "name": "S4. Grid export (6 days ago)"
+      },
+      "reg_0894": {
+        "name": "S4. Inverter charge (yesterday)"
+      },
+      "reg_0896": {
+        "name": "S4. Inverter charge (2 days ago)"
+      },
+      "reg_0898": {
+        "name": "S4. Inverter charge (3 days ago)"
+      },
+      "reg_089a": {
+        "name": "S4. Inverter charge (4 days ago)"
+      },
+      "reg_089c": {
+        "name": "S4. Inverter charge (5 days ago)"
+      },
+      "reg_089e": {
+        "name": "S4. Inverter charge (6 days ago)"
+      },
+      "reg_08a4": {
+        "name": "S4. Inverter discharge (yesterday)"
+      },
+      "reg_08a6": {
+        "name": "S4. Inverter discharge (2 days ago)"
+      },
+      "reg_08a8": {
+        "name": "S4. Inverter discharge (3 days ago)"
+      },
+      "reg_08aa": {
+        "name": "S4. Inverter discharge (4 days ago)"
+      },
+      "reg_08ac": {
+        "name": "S4. Inverter discharge (5 days ago)"
+      },
+      "reg_08ae": {
+        "name": "S4. Inverter discharge (6 days ago)"
+      },
+      "reg_08b4": {
+        "name": "S4. Battery charge (yesterday)"
+      },
+      "reg_08b6": {
+        "name": "S4. Battery charge (2 days ago)"
+      },
+      "reg_08b8": {
+        "name": "S4. Battery charge (3 days ago)"
+      },
+      "reg_08ba": {
+        "name": "S4. Battery charge (4 days ago)"
+      },
+      "reg_08bc": {
+        "name": "S4. Battery charge (5 days ago)"
+      },
+      "reg_08be": {
+        "name": "S4. Battery charge (6 days ago)"
+      },
+      "reg_08c4": {
+        "name": "S4. Battery discharge (yesterday)"
+      },
+      "reg_08c6": {
+        "name": "S4. Battery discharge (2 days ago)"
+      },
+      "reg_08c8": {
+        "name": "S4. Battery discharge (3 days ago)"
+      },
+      "reg_08ca": {
+        "name": "S4. Battery discharge (4 days ago)"
+      },
+      "reg_08cc": {
+        "name": "S4. Battery discharge (5 days ago)"
+      },
+      "reg_08ce": {
+        "name": "S4. Battery discharge (6 days ago)"
+      },
+      "reg_08d4": {
+        "name": "S4. Solar energy (yesterday)"
+      },
+      "reg_08d6": {
+        "name": "S4. Solar energy (2 days ago)"
+      },
+      "reg_08d8": {
+        "name": "S4. Solar energy (3 days ago)"
+      },
+      "reg_08da": {
+        "name": "S4. Solar energy (4 days ago)"
+      },
+      "reg_08dc": {
+        "name": "S4. Solar energy (5 days ago)"
+      },
+      "reg_08de": {
+        "name": "S4. Solar energy (6 days ago)"
+      },
+      "reg_000d": {
+        "name": "D1. Device Communication Address"
+      },
+      "reg_0219": {
+        "name": "S3. Maximum Grid Feed Power"
+      },
+      "reg_021d": {
+        "name": "S3. System Power Draw/Feed Setting"
+      },
+      "reg_021f": {
+        "name": "S3. Inverter Power Draw/Feed Setting"
+      },
+      "reg_023a": {
+        "name": "S3. Battery Charge/Discharge Setting"
+      },
+      "reg_1615": {
+        "name": "S3. Grid port target reactive power"
+      },
+      "reg_1616": {
+        "name": "S3. PV generation limit"
+      },
+      "reg_2200": {
+        "name": "S3. SOC lower limit"
+      },
+      "reg_2201": {
+        "name": "S3. SOC upper limit"
+      },
+      "reg_0218": {
+        "name": "S3. Grid Feed Mode Setting"
+      },
       "reg_0000": {
-        "name": "D1. Protocol version"
+        "name": "D1. Protocol Version"
       },
       "reg_0001": {
-        "name": "D1. System phase type",
+        "name": "D1. Product Category",
         "state": {
           "1": "Three-phase system",
           "2": "Single-phase system"
         }
       },
       "reg_0002": {
-        "name": "D1. Product number"
+        "name": "D1. Product Number"
       },
       "reg_0003": {
-        "name": "D1. Device serial number (SN)"
+        "name": "D1. Device Serial Number (SN)"
       },
       "reg_000b": {
-        "name": "D1. Firmware version"
+        "name": "D1. Firmware Version of the Package"
       },
       "reg_000e": {
         "name": "D1. Manufacturer"
@@ -56,127 +266,127 @@
         "name": "S2. Inverter total reactive power"
       },
       "reg_0200": {
-        "name": "D5. Grid code"
+        "name": "D5. Grid Connection Code"
       },
       "reg_0201": {
-        "name": "D1. UTC time"
+        "name": "D1. UTC Time"
       },
       "reg_0205": {
-        "name": "D1. Time zone"
+        "name": "D1. Time Zone"
       },
       "reg_0206": {
-        "name": "S2. System consumption power"
+        "name": "S2. Current Total Load Power"
       },
       "reg_0208": {
-        "name": "S2. System grid power"
+        "name": "S2. Current Grid Power"
       },
       "reg_020a": {
-        "name": "S2. System PV power"
+        "name": "S2. Current Total Solar Power"
       },
       "reg_020c": {
-        "name": "S2. System battery power"
+        "name": "S2. Current Total Battery Power"
       },
       "reg_020e": {
-        "name": "S2. System SOC"
+        "name": "S2. System State of Charge (SOC)"
       },
       "reg_020f": {
-        "name": "S3. System rated power"
+        "name": "S3. System Rated Power"
       },
       "reg_0211": {
-        "name": "D1. System status 1"
+        "name": "D1. System Status"
       },
       "reg_0213": {
-        "name": "D1. System status 2"
+        "name": "D1. System State 2"
       },
       "reg_0221": {
-        "name": "S3. Max active output power"
+        "name": "S3. Inverter Maximum Inverter Capacity"
       },
       "reg_0223": {
-        "name": "S3. Max active input power"
+        "name": "S3. Inverter Maximum Rectifier Capacity"
       },
       "reg_0225": {
-        "name": "S3. Inverter output power"
+        "name": "S3. Inverter Output Power"
       },
       "reg_0227": {
-        "name": "S3. Battery full capacity"
+        "name": "S3. Battery Capacity"
       },
       "reg_0229": {
-        "name": "S3. Battery discharge capacity"
+        "name": "S3. Battery Discharge Capacity"
       },
       "reg_022b": {
-        "name": "S3. Battery charge capacity"
+        "name": "S3. Battery Charge Capacity"
       },
       "reg_022e": {
-        "name": "S3. Grid phase A current"
+        "name": "S3. Grid Phase A Current"
       },
       "reg_0230": {
-        "name": "S3. Grid phase B current"
+        "name": "S3. Grid Phase B Current"
       },
       "reg_0232": {
-        "name": "S3. Grid phase C current"
+        "name": "S3. Grid Phase C Current"
       },
       "reg_0234": {
-        "name": "S3. Phase A voltage"
+        "name": "S3. Phase A Voltage"
       },
       "reg_0236": {
-        "name": "S3. Phase B voltage"
+        "name": "S3. Phase B Voltage"
       },
       "reg_0238": {
-        "name": "S3. Phase C voltage"
+        "name": "S3. Phase C Voltage"
       },
       "reg_023d": {
-        "name": "D3. Battery voltage"
+        "name": "D3. Battery Voltage"
       },
       "reg_023f": {
-        "name": "D3. Battery current"
+        "name": "D3. Battery Current"
       },
       "reg_0241": {
-        "name": "D3. Battery temperature"
+        "name": "D3. Battery Temperature"
       },
       "reg_0243": {
-        "name": "D5. Inverter phase A voltage"
+        "name": "D5. Inverter Phase A Voltage"
       },
       "reg_0245": {
-        "name": "D5. Inverter phase B voltage"
+        "name": "D5. Inverter Phase B Voltage"
       },
       "reg_0247": {
-        "name": "D5. Inverter phase C voltage"
+        "name": "D5. Inverter Phase C Voltage"
       },
       "reg_0249": {
-        "name": "D5. Inverter phase A current"
+        "name": "D5. Inverter Phase A Current"
       },
       "reg_024b": {
-        "name": "D5. Inverter phase B current"
+        "name": "D5. Inverter Phase B Current"
       },
       "reg_024d": {
-        "name": "D5. Inverter phase C current"
+        "name": "D5. Inverter Phase C Current"
       },
       "reg_024f": {
-        "name": "D5. Inverter temperature"
+        "name": "D5. Inverter Temperature"
       },
       "reg_0251": {
-        "name": "D5. Inverter frequency"
+        "name": "D5. Inverter Frequency"
       },
       "reg_0253": {
-        "name": "D2. PV1 voltage"
+        "name": "D2. PV1 Voltage"
       },
       "reg_0255": {
-        "name": "D2. PV2 voltage"
+        "name": "D2. PV2 Voltage"
       },
       "reg_0257": {
-        "name": "D2. PV3 voltage"
+        "name": "D2. PV3 Voltage"
       },
       "reg_0259": {
-        "name": "D2. PV1 current"
+        "name": "D2. PV1 Current"
       },
       "reg_025b": {
-        "name": "D2. PV2 current"
+        "name": "D2. PV2 Current"
       },
       "reg_025d": {
-        "name": "D2. PV3 current"
+        "name": "D2. PV3 Current"
       },
       "reg_0260": {
-        "name": "S3. Effective max feed-in power"
+        "name": "S3. Maximum Grid Feed Power Current Value"
       },
       "reg_0262": {
         "name": "D3. Battery state"
@@ -209,70 +419,70 @@
         "name": "D3. Max discharge capability"
       },
       "reg_0800": {
-        "name": "S1. Current system fault count"
+        "name": "S1. Current Number of System Faults"
       },
       "reg_0801": {
-        "name": "S1. System fault code 1"
+        "name": "S1. Fault Event 1"
       },
       "reg_0802": {
-        "name": "S1. System fault code 2"
+        "name": "S1. Fault Event 2"
       },
       "reg_0803": {
-        "name": "S1. System fault code 3"
+        "name": "S1. Fault Event 3"
       },
       "reg_0804": {
-        "name": "S1. System fault code 4"
+        "name": "S1. Fault Event 4"
       },
       "reg_0805": {
-        "name": "S1. System fault code 5"
+        "name": "S1. Fault Event 5"
       },
       "reg_0806": {
-        "name": "S1. System fault code 6"
+        "name": "S1. Fault Event 6"
       },
       "reg_0807": {
-        "name": "S1. System fault code 7"
+        "name": "S1. Fault Event 7"
       },
       "reg_0808": {
-        "name": "S1. System fault code 8"
+        "name": "S1. Fault Event 8"
       },
       "reg_0809": {
-        "name": "S1. System fault code 9"
+        "name": "S1. Fault Event 9"
       },
       "reg_080a": {
-        "name": "S1. System fault code 10"
+        "name": "S1. Fault Event 10"
       },
       "reg_080b": {
-        "name": "S1. System fault code 11"
+        "name": "S1. Fault Event 11"
       },
       "reg_080c": {
-        "name": "S1. System fault code 12"
+        "name": "S1. Fault Event 12"
       },
       "reg_080d": {
-        "name": "S1. System fault code 13"
+        "name": "S1. Fault Event 13"
       },
       "reg_080e": {
-        "name": "S1. System fault code 14"
+        "name": "S1. Fault Event 14"
       },
       "reg_080f": {
-        "name": "S1. System fault code 15"
+        "name": "S1. Fault Event 15"
       },
       "reg_0810": {
-        "name": "S1. System fault code 16"
+        "name": "S1. Fault Event 16"
       },
       "reg_0811": {
-        "name": "S1. System fault code 17"
+        "name": "S1. Fault Event 17"
       },
       "reg_0812": {
-        "name": "S1. System fault code 18"
+        "name": "S1. Fault Event 18"
       },
       "reg_0813": {
-        "name": "S1. System fault code 19"
+        "name": "S1. Fault Event 19"
       },
       "reg_0814": {
-        "name": "S1. System fault code 20"
+        "name": "S1. Fault Event 20"
       },
       "reg_0820": {
-        "name": "D4. Online battery count"
+        "name": "D4. Number of Online Batteries"
       },
       "reg_0821": {
         "name": "D4. Battery 1 SOC"
@@ -311,55 +521,55 @@
         "name": "D4. Battery 12 SOC"
       },
       "reg_0840": {
-        "name": "S4. Meter total energy (today)"
+        "name": "S4. Total Metered Energy (Today)"
       },
       "reg_0850": {
-        "name": "S4. Inverter total energy (today)"
+        "name": "S4. Total Inverter Energy (Today)"
       },
       "reg_0860": {
-        "name": "S4. Battery total energy (today)"
+        "name": "S4. Total Battery Energy (Today)"
       },
       "reg_0870": {
-        "name": "S4. Grid import energy (total)"
+        "name": "S4. Metered Grid Energy Draw (Accumulated)"
       },
       "reg_0872": {
-        "name": "S4. Grid import (today)"
+        "name": "S4. Metered Grid Energy Draw (Today)"
       },
       "reg_0880": {
-        "name": "S4. Grid export energy (total)"
+        "name": "S4. Metered Grid Energy Feed (Accumulated)"
       },
       "reg_0882": {
-        "name": "S4. Grid export (today)"
+        "name": "S4. Metered Grid Energy Feed (Today)"
       },
       "reg_0890": {
-        "name": "S4. Inverter charge energy (total)"
+        "name": "S4. Inverter AC Energy Input (Accumulated)"
       },
       "reg_0892": {
-        "name": "S4. Inverter charge (today)"
+        "name": "S4. Inverter AC Energy Input (Today)"
       },
       "reg_08a0": {
-        "name": "S4. Inverter discharge energy (total)"
+        "name": "S4. Inverter AC Energy Output (Accumulated)"
       },
       "reg_08a2": {
-        "name": "S4. Inverter discharge (today)"
+        "name": "S4. Inverter AC Energy Output (Today)"
       },
       "reg_08b0": {
-        "name": "S4. Battery charge energy (total)"
+        "name": "S4. Battery Charge Energy (Accumulated)"
       },
       "reg_08b2": {
-        "name": "S4. Battery charge (today)"
+        "name": "S4. Battery Charge Energy (Today)"
       },
       "reg_08c0": {
-        "name": "S4. Battery discharge energy (total)"
+        "name": "S4. Battery Discharge Energy (Accumulated)"
       },
       "reg_08c2": {
-        "name": "S4. Battery discharge (today)"
+        "name": "S4. Battery Discharge Energy (Today)"
       },
       "reg_08d0": {
-        "name": "S4. Solar energy (total)"
+        "name": "S4. Captured Solar Energy (Accumulated)"
       },
       "reg_08d2": {
-        "name": "S4. Solar energy (today)"
+        "name": "S4. Captured Solar Energy (Today)"
       },
       "reg_1000": {
         "name": "S1. System device count"
@@ -688,34 +898,34 @@
     },
     "number": {
       "reg_000d": {
-        "name": "D1. Device communication address"
+        "name": "D1. Device Communication Address"
       },
       "reg_0215": {
-        "name": "S3. System control command"
+        "name": "S3. System Control Command"
       },
       "reg_0217": {
-        "name": "S3. Backup reserve ratio"
+        "name": "S3. Backup Power Ratio"
       },
       "reg_0219": {
-        "name": "S3. Max grid feed-in power"
+        "name": "S3. Maximum Grid Feed Power"
       },
       "reg_021b": {
-        "name": "S3. Breaker capacity"
+        "name": "S3. Circuit Breaker Capacity Setting"
       },
       "reg_021c": {
-        "name": "D6. LED brightness"
+        "name": "D6. Device Indicator Brightness"
       },
       "reg_021d": {
-        "name": "S3. System power setpoint"
+        "name": "S3. System Power Draw/Feed Setting"
       },
       "reg_021f": {
-        "name": "S3. Inverter power setpoint"
+        "name": "S3. Inverter Power Draw/Feed Setting"
       },
       "reg_023a": {
-        "name": "S3. Battery charge/discharge setpoint"
+        "name": "S3. Battery Charge/Discharge Setting"
       },
       "reg_023c": {
-        "name": "S3. Feed-in limit percentage"
+        "name": "S3. Limitation Percentage of Feed to Grid"
       },
       "reg_0274": {
         "name": "D5. Inverter active output percentage"
@@ -774,7 +984,7 @@
     },
     "select": {
       "reg_0218": {
-        "name": "S3. Grid feed-in mode",
+        "name": "S3. Grid Feed Mode Setting",
         "state": {
           "0": "Limited mode",
           "1": "Unlimited mode",
@@ -782,7 +992,7 @@
         }
       },
       "reg_022d": {
-        "name": "S3. System operation mode",
+        "name": "S3. System Working Mode Setting",
         "state": {
           "1": "Self-use",
           "2": "AI mode"
@@ -816,6 +1026,7 @@
       "reg_1610": {
         "name": "S3. Control point",
         "state": {
+          "legacy_control": "Use legacy control",
           "none": "None",
           "battery_point": "Battery point",
           "meter_point": "Meter point",

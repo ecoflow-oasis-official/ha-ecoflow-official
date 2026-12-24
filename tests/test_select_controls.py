@@ -85,7 +85,7 @@ class SelectTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(language=path.name):
                 data = json.loads(path.read_text(encoding="utf-8"))
                 states = data["entity"]["select"]["reg_1610"]["state"]
-                self.assertEqual(set(states), keys)
+                self.assertEqual(set(states), keys | {"legacy_control"})
                 self.assertTrue(all(isinstance(value, str) and value.strip()
                                     and not value.isdigit() for value in states.values()))
         english = json.loads((COMPONENT / "strings.json").read_text(encoding="utf-8"))

@@ -27,6 +27,216 @@
   },
   "entity": {
     "sensor": {
+      "reg_0842": {
+        "name": "S4. Energia totale contatore (ieri)"
+      },
+      "reg_0844": {
+        "name": "S4. Energia totale contatore (2 giorni fa)"
+      },
+      "reg_0846": {
+        "name": "S4. Energia totale contatore (3 giorni fa)"
+      },
+      "reg_0848": {
+        "name": "S4. Energia totale contatore (4 giorni fa)"
+      },
+      "reg_084a": {
+        "name": "S4. Energia totale contatore (5 giorni fa)"
+      },
+      "reg_084c": {
+        "name": "S4. Energia totale contatore (6 giorni fa)"
+      },
+      "reg_0852": {
+        "name": "S4. Energia totale inverter (ieri)"
+      },
+      "reg_0854": {
+        "name": "S4. Energia totale inverter (2 giorni fa)"
+      },
+      "reg_0856": {
+        "name": "S4. Energia totale inverter (3 giorni fa)"
+      },
+      "reg_0858": {
+        "name": "S4. Energia totale inverter (4 giorni fa)"
+      },
+      "reg_085a": {
+        "name": "S4. Energia totale inverter (5 giorni fa)"
+      },
+      "reg_085c": {
+        "name": "S4. Energia totale inverter (6 giorni fa)"
+      },
+      "reg_0862": {
+        "name": "S4. Energia totale batteria (ieri)"
+      },
+      "reg_0864": {
+        "name": "S4. Energia totale batteria (2 giorni fa)"
+      },
+      "reg_0866": {
+        "name": "S4. Energia totale batteria (3 giorni fa)"
+      },
+      "reg_0868": {
+        "name": "S4. Energia totale batteria (4 giorni fa)"
+      },
+      "reg_086a": {
+        "name": "S4. Energia totale batteria (5 giorni fa)"
+      },
+      "reg_086c": {
+        "name": "S4. Energia totale batteria (6 giorni fa)"
+      },
+      "reg_0874": {
+        "name": "S4. Importazione dalla rete (ieri)"
+      },
+      "reg_0876": {
+        "name": "S4. Importazione dalla rete (2 giorni fa)"
+      },
+      "reg_0878": {
+        "name": "S4. Importazione dalla rete (3 giorni fa)"
+      },
+      "reg_087a": {
+        "name": "S4. Importazione dalla rete (4 giorni fa)"
+      },
+      "reg_087c": {
+        "name": "S4. Importazione dalla rete (5 giorni fa)"
+      },
+      "reg_087e": {
+        "name": "S4. Importazione dalla rete (6 giorni fa)"
+      },
+      "reg_0884": {
+        "name": "S4. Esportazione in rete (ieri)"
+      },
+      "reg_0886": {
+        "name": "S4. Esportazione in rete (2 giorni fa)"
+      },
+      "reg_0888": {
+        "name": "S4. Esportazione in rete (3 giorni fa)"
+      },
+      "reg_088a": {
+        "name": "S4. Esportazione in rete (4 giorni fa)"
+      },
+      "reg_088c": {
+        "name": "S4. Esportazione in rete (5 giorni fa)"
+      },
+      "reg_088e": {
+        "name": "S4. Esportazione in rete (6 giorni fa)"
+      },
+      "reg_0894": {
+        "name": "S4. Carica inverter (ieri)"
+      },
+      "reg_0896": {
+        "name": "S4. Carica inverter (2 giorni fa)"
+      },
+      "reg_0898": {
+        "name": "S4. Carica inverter (3 giorni fa)"
+      },
+      "reg_089a": {
+        "name": "S4. Carica inverter (4 giorni fa)"
+      },
+      "reg_089c": {
+        "name": "S4. Carica inverter (5 giorni fa)"
+      },
+      "reg_089e": {
+        "name": "S4. Carica inverter (6 giorni fa)"
+      },
+      "reg_08a4": {
+        "name": "S4. Scarica inverter (ieri)"
+      },
+      "reg_08a6": {
+        "name": "S4. Scarica inverter (2 giorni fa)"
+      },
+      "reg_08a8": {
+        "name": "S4. Scarica inverter (3 giorni fa)"
+      },
+      "reg_08aa": {
+        "name": "S4. Scarica inverter (4 giorni fa)"
+      },
+      "reg_08ac": {
+        "name": "S4. Scarica inverter (5 giorni fa)"
+      },
+      "reg_08ae": {
+        "name": "S4. Scarica inverter (6 giorni fa)"
+      },
+      "reg_08b4": {
+        "name": "S4. Carica batteria (ieri)"
+      },
+      "reg_08b6": {
+        "name": "S4. Carica batteria (2 giorni fa)"
+      },
+      "reg_08b8": {
+        "name": "S4. Carica batteria (3 giorni fa)"
+      },
+      "reg_08ba": {
+        "name": "S4. Carica batteria (4 giorni fa)"
+      },
+      "reg_08bc": {
+        "name": "S4. Carica batteria (5 giorni fa)"
+      },
+      "reg_08be": {
+        "name": "S4. Carica batteria (6 giorni fa)"
+      },
+      "reg_08c4": {
+        "name": "S4. Scarica batteria (ieri)"
+      },
+      "reg_08c6": {
+        "name": "S4. Scarica batteria (2 giorni fa)"
+      },
+      "reg_08c8": {
+        "name": "S4. Scarica batteria (3 giorni fa)"
+      },
+      "reg_08ca": {
+        "name": "S4. Scarica batteria (4 giorni fa)"
+      },
+      "reg_08cc": {
+        "name": "S4. Scarica batteria (5 giorni fa)"
+      },
+      "reg_08ce": {
+        "name": "S4. Scarica batteria (6 giorni fa)"
+      },
+      "reg_08d4": {
+        "name": "S4. Energia solare (ieri)"
+      },
+      "reg_08d6": {
+        "name": "S4. Energia solare (2 giorni fa)"
+      },
+      "reg_08d8": {
+        "name": "S4. Energia solare (3 giorni fa)"
+      },
+      "reg_08da": {
+        "name": "S4. Energia solare (4 giorni fa)"
+      },
+      "reg_08dc": {
+        "name": "S4. Energia solare (5 giorni fa)"
+      },
+      "reg_08de": {
+        "name": "S4. Energia solare (6 giorni fa)"
+      },
+      "reg_000d": {
+        "name": "D1. Indirizzo di comunicazione dispositivo"
+      },
+      "reg_0219": {
+        "name": "S3. Potenza massima di immissione in rete"
+      },
+      "reg_021d": {
+        "name": "S3. Setpoint potenza sistema"
+      },
+      "reg_021f": {
+        "name": "S3. Setpoint potenza inverter"
+      },
+      "reg_023a": {
+        "name": "S3. Setpoint carica/scarica batteria"
+      },
+      "reg_1615": {
+        "name": "S3. Potenza reattiva target della porta di rete"
+      },
+      "reg_1616": {
+        "name": "S3. Limite di produzione PV"
+      },
+      "reg_2200": {
+        "name": "S3. Limite inferiore SOC"
+      },
+      "reg_2201": {
+        "name": "S3. Limite superiore SOC"
+      },
+      "reg_0218": {
+        "name": "S3. Modalita immissione in rete"
+      },
       "reg_0000": {
         "name": "D1. Versione protocollo"
       },
@@ -816,6 +1026,7 @@
       "reg_1610": {
         "name": "S3. Punto di controllo",
         "state": {
+          "legacy_control": "Usa il controllo precedente",
           "none": "Nessuno",
           "battery_point": "Punto batteria",
           "meter_point": "Punto contatore",

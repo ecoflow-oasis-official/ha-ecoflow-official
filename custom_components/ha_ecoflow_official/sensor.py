@@ -121,11 +121,14 @@ class EcoFlowSensor(CoordinatorEntity, SensorEntity):
             device_class = SensorDeviceClass.BATTERY
         elif reg["unit"] == "%" and ("SOC" in reg["name"] or "SOH" in reg["name"]):
             self._attr_icon = "mdi:battery"
-        if reg["offset"] in _ENUM_MAPS:
+        self._enum_options = (
+            None if reg.get("raw_state") else _ENUM_MAPS.get(reg["offset"])
+        )
+        if self._enum_options:
             device_class = SensorDeviceClass.ENUM
             unit = None
             self._attr_options = [
-                str(v) for v in _ENUM_MAPS[reg["offset"]]
+                str(v) for v in self._enum_options
             ]
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = unit
@@ -150,7 +153,7 @@ class EcoFlowSensor(CoordinatorEntity, SensorEntity):
                 return None
             if self._attr_state_class == SensorStateClass.TOTAL_INCREASING and value < 0:
                 return None
-        options = _ENUM_MAPS.get(self._reg["offset"])
+        options = self._enum_options
         if options:
             return str(value) if value in options else None
         if (

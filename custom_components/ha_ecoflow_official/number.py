@@ -58,11 +58,14 @@ def _is_special(reg):
 
 def _writable_numbers(registers):
     for reg in registers:
-        if reg["permission"] in ("RW", "W") and not _is_special(reg):
+        if (reg["permission"] in ("RW", "W") and not reg.get("hidden")
+                and not _is_special(reg)):
             yield reg
 
 
 def _bounds(reg, product=None):
+    if "bounds" in reg:
+        return reg["bounds"]
     override = _BOUNDS_BY_PRODUCT.get((product, reg["offset"]))
     if override is not None:
         return override

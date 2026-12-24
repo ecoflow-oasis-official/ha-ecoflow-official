@@ -41,6 +41,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     entities = [
         EcoFlowSwitch(coordinator, reg, SWITCHES[reg["offset"]])
         for reg in coordinator.registers
-        if reg["offset"] in SWITCHES and reg["permission"] in ("RW", "W")
+        if (reg["offset"] in SWITCHES and reg["permission"] in ("RW", "W")
+            and not reg.get("hidden"))
     ]
     async_add_entities(entities)

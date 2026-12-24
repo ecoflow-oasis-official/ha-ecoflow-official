@@ -27,6 +27,216 @@
   },
   "entity": {
     "sensor": {
+      "reg_0842": {
+        "name": "S4. Całkowita energia licznika (wczoraj)"
+      },
+      "reg_0844": {
+        "name": "S4. Całkowita energia licznika (2 dni temu)"
+      },
+      "reg_0846": {
+        "name": "S4. Całkowita energia licznika (3 dni temu)"
+      },
+      "reg_0848": {
+        "name": "S4. Całkowita energia licznika (4 dni temu)"
+      },
+      "reg_084a": {
+        "name": "S4. Całkowita energia licznika (5 dni temu)"
+      },
+      "reg_084c": {
+        "name": "S4. Całkowita energia licznika (6 dni temu)"
+      },
+      "reg_0852": {
+        "name": "S4. Całkowita energia falownika (wczoraj)"
+      },
+      "reg_0854": {
+        "name": "S4. Całkowita energia falownika (2 dni temu)"
+      },
+      "reg_0856": {
+        "name": "S4. Całkowita energia falownika (3 dni temu)"
+      },
+      "reg_0858": {
+        "name": "S4. Całkowita energia falownika (4 dni temu)"
+      },
+      "reg_085a": {
+        "name": "S4. Całkowita energia falownika (5 dni temu)"
+      },
+      "reg_085c": {
+        "name": "S4. Całkowita energia falownika (6 dni temu)"
+      },
+      "reg_0862": {
+        "name": "S4. Całkowita energia baterii (wczoraj)"
+      },
+      "reg_0864": {
+        "name": "S4. Całkowita energia baterii (2 dni temu)"
+      },
+      "reg_0866": {
+        "name": "S4. Całkowita energia baterii (3 dni temu)"
+      },
+      "reg_0868": {
+        "name": "S4. Całkowita energia baterii (4 dni temu)"
+      },
+      "reg_086a": {
+        "name": "S4. Całkowita energia baterii (5 dni temu)"
+      },
+      "reg_086c": {
+        "name": "S4. Całkowita energia baterii (6 dni temu)"
+      },
+      "reg_0874": {
+        "name": "S4. Pobór z sieci (wczoraj)"
+      },
+      "reg_0876": {
+        "name": "S4. Pobór z sieci (2 dni temu)"
+      },
+      "reg_0878": {
+        "name": "S4. Pobór z sieci (3 dni temu)"
+      },
+      "reg_087a": {
+        "name": "S4. Pobór z sieci (4 dni temu)"
+      },
+      "reg_087c": {
+        "name": "S4. Pobór z sieci (5 dni temu)"
+      },
+      "reg_087e": {
+        "name": "S4. Pobór z sieci (6 dni temu)"
+      },
+      "reg_0884": {
+        "name": "S4. Oddanie do sieci (wczoraj)"
+      },
+      "reg_0886": {
+        "name": "S4. Oddanie do sieci (2 dni temu)"
+      },
+      "reg_0888": {
+        "name": "S4. Oddanie do sieci (3 dni temu)"
+      },
+      "reg_088a": {
+        "name": "S4. Oddanie do sieci (4 dni temu)"
+      },
+      "reg_088c": {
+        "name": "S4. Oddanie do sieci (5 dni temu)"
+      },
+      "reg_088e": {
+        "name": "S4. Oddanie do sieci (6 dni temu)"
+      },
+      "reg_0894": {
+        "name": "S4. Ładowanie falownika (wczoraj)"
+      },
+      "reg_0896": {
+        "name": "S4. Ładowanie falownika (2 dni temu)"
+      },
+      "reg_0898": {
+        "name": "S4. Ładowanie falownika (3 dni temu)"
+      },
+      "reg_089a": {
+        "name": "S4. Ładowanie falownika (4 dni temu)"
+      },
+      "reg_089c": {
+        "name": "S4. Ładowanie falownika (5 dni temu)"
+      },
+      "reg_089e": {
+        "name": "S4. Ładowanie falownika (6 dni temu)"
+      },
+      "reg_08a4": {
+        "name": "S4. Rozładowanie falownika (wczoraj)"
+      },
+      "reg_08a6": {
+        "name": "S4. Rozładowanie falownika (2 dni temu)"
+      },
+      "reg_08a8": {
+        "name": "S4. Rozładowanie falownika (3 dni temu)"
+      },
+      "reg_08aa": {
+        "name": "S4. Rozładowanie falownika (4 dni temu)"
+      },
+      "reg_08ac": {
+        "name": "S4. Rozładowanie falownika (5 dni temu)"
+      },
+      "reg_08ae": {
+        "name": "S4. Rozładowanie falownika (6 dni temu)"
+      },
+      "reg_08b4": {
+        "name": "S4. Ładowanie baterii (wczoraj)"
+      },
+      "reg_08b6": {
+        "name": "S4. Ładowanie baterii (2 dni temu)"
+      },
+      "reg_08b8": {
+        "name": "S4. Ładowanie baterii (3 dni temu)"
+      },
+      "reg_08ba": {
+        "name": "S4. Ładowanie baterii (4 dni temu)"
+      },
+      "reg_08bc": {
+        "name": "S4. Ładowanie baterii (5 dni temu)"
+      },
+      "reg_08be": {
+        "name": "S4. Ładowanie baterii (6 dni temu)"
+      },
+      "reg_08c4": {
+        "name": "S4. Rozładowanie baterii (wczoraj)"
+      },
+      "reg_08c6": {
+        "name": "S4. Rozładowanie baterii (2 dni temu)"
+      },
+      "reg_08c8": {
+        "name": "S4. Rozładowanie baterii (3 dni temu)"
+      },
+      "reg_08ca": {
+        "name": "S4. Rozładowanie baterii (4 dni temu)"
+      },
+      "reg_08cc": {
+        "name": "S4. Rozładowanie baterii (5 dni temu)"
+      },
+      "reg_08ce": {
+        "name": "S4. Rozładowanie baterii (6 dni temu)"
+      },
+      "reg_08d4": {
+        "name": "S4. Energia słoneczna (wczoraj)"
+      },
+      "reg_08d6": {
+        "name": "S4. Energia słoneczna (2 dni temu)"
+      },
+      "reg_08d8": {
+        "name": "S4. Energia słoneczna (3 dni temu)"
+      },
+      "reg_08da": {
+        "name": "S4. Energia słoneczna (4 dni temu)"
+      },
+      "reg_08dc": {
+        "name": "S4. Energia słoneczna (5 dni temu)"
+      },
+      "reg_08de": {
+        "name": "S4. Energia słoneczna (6 dni temu)"
+      },
+      "reg_000d": {
+        "name": "D1. Adres komunikacyjny urządzenia"
+      },
+      "reg_0219": {
+        "name": "S3. Maks. moc oddawania do sieci"
+      },
+      "reg_021d": {
+        "name": "S3. Wartość zadana mocy systemu"
+      },
+      "reg_021f": {
+        "name": "S3. Wartość zadana mocy falownika"
+      },
+      "reg_023a": {
+        "name": "S3. Wartość zadana ładowania/rozładowania baterii"
+      },
+      "reg_1615": {
+        "name": "S3. Docelowa moc bierna portu sieciowego"
+      },
+      "reg_1616": {
+        "name": "S3. Limit produkcji PV"
+      },
+      "reg_2200": {
+        "name": "S3. Dolny limit SOC"
+      },
+      "reg_2201": {
+        "name": "S3. Górny limit SOC"
+      },
+      "reg_0218": {
+        "name": "S3. Tryb oddawania do sieci"
+      },
       "reg_0000": {
         "name": "D1. Wersja protokołu"
       },
@@ -816,6 +1026,7 @@
       "reg_1610": {
         "name": "S3. Punkt sterowania",
         "state": {
+          "legacy_control": "Użyj dotychczasowego sterowania",
           "none": "Brak",
           "battery_point": "Punkt baterii",
           "meter_point": "Punkt licznika",
