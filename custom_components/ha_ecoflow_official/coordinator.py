@@ -81,14 +81,16 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
         self._partition_count = max(1, min(scan_seconds, 60))
         self._configure_registers()
 
-        self.device_info = DeviceInfo(
-            identifiers={(DOMAIN, key)},
-            name=f"{self.product} Modbus {self.host}",
-            manufacturer="EcoFlow",
-            model=self.product,
-        )
+        device_info = {
+            "identifiers": {(DOMAIN, key)},
+            "name": f"{self.product} Modbus {self.host}",
+            "manufacturer": "EcoFlow",
+            "model": self.product,
+        }
         if self.serial:
-            self.device_info["serial_number"] = self.serial
+            device_info["serial_number"] = self.serial
+
+        self.device_info = DeviceInfo(**device_info)
 
         super().__init__(
             hass,
@@ -252,8 +254,13 @@ class EcoFlowModbusCoordinator(DataUpdateCoordinator):
                 self.product = product
                 self._configure_registers()
                 self._data_cache.clear()
-                self.device_info["model"] = product
-                self.device_info["name"] = f"{product} Modbus {self.host}"
+                name = f"{product} Modbus {self.host}"
+                if isinstance(self.device_info, dict):
+                    # Older Home Assistant versions use a TypedDict.
+                    self.device_info.update(model=product, name=name)
+                else:
+                    self.device_info.model = product
+                    self.device_info.name = name
                 product_changed = True
         identity = {}
         if serial and self.entry.data.get("serial") != serial:

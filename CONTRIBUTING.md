@@ -6,6 +6,7 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 - [Home Assistant](https://www.home-assistant.io/) development environment
 - Python 3.12+
+- Home Assistant 2025.2+ for deployment (pymodbus 3.8.3 through 3.16.x)
 - Basic understanding of [Modbus TCP](https://en.wikipedia.org/wiki/Modbus)
 
 ## Development Setup
@@ -36,7 +37,7 @@ custom_components/ha_ecoflow_official/
 ├── button.py             # One-shot write entities
 ├── strings.json          # English translation source
 ├── translations/         # Multi-language translations
-└── vendor/               # Vendored pymodbus (do not modify)
+└── manifest.json         # HA-managed requirements, including pymodbus
 ```
 
 ## Making Changes
@@ -45,7 +46,7 @@ custom_components/ha_ecoflow_official/
 
 - Follow existing code patterns and naming conventions
 - Keep entity implementations simple — one class per platform
-- Do not modify files under `vendor/` — these are vendored dependencies
+- Declare third-party dependencies in `manifest.json`; do not bundle packages or modify `sys.path`.
 
 ### Register Schema
 
@@ -71,21 +72,32 @@ Translation files are in `translations/`. When adding new entities or changing e
 
 `Validate` runs the official HACS Action and Hassfest on pushes, pull requests,
 published releases and a daily schedule. HACS checks are not ignored. `Tests`
-runs the existing Python regression suite on Python 3.12, 3.13 and 3.14, plus the
-frontend checks on Node.js 22.
+runs the Python regression suite on Python 3.12, 3.13 and 3.14 with pymodbus 3.16.2,
+plus compatibility jobs for pymodbus 3.8.3, 3.9.2, 3.10.0, 3.11.2 and 3.13.1 on
+Python 3.13. Frontend checks use Node.js 22.
 
-Run the offline checks from the repository root:
+Use a separate virtual environment for local tests. Install the dependency
+declared in the manifest, then run the checks from the repository root:
 
 ```sh
+python -m pip install "pymodbus>=3.8.3,<3.17.0" packaging
 python scripts/check_repository.py
 python -m unittest discover -s tests -v
 node tests/frontend-layout.mjs
 ```
 
-These commands need no pip or npm packages; the Python tests use framework
-substitutes and the vendored Modbus client. They do not replace real-device tests.
-Before publishing a release, also run `python scripts/check_repository.py --tag
-v1.3.1`, using the version from the manifest. Tag pushes and published releases
+The Python tests use framework substitutes, packaging and the installed pymodbus dependency;
+frontend checks need no npm packages. These checks do not replace real-device tests.
+To exercise a compatibility version, install that exact pymodbus release and run
+the full suite again in a separate virtual environment. The upper dependency
+bound excludes the next untested minor API, not just a future major release.
+Version 3.17 is excluded because upstream plans to change synchronous client
+execution; widen the bound only after testing the released implementation.
+Unpatched pymodbus 3.7.4 is excluded: the TCP recovery tests reproduce incomplete
+response handling with that release. Do not lower the bound without fixing and
+revalidating the upstream transport behavior.
+Before publishing a release, also run `python scripts/check_repository.py --tag v1.3.3`,
+replacing the example tag with the version from the manifest. Tag pushes and published releases
 automatically run the same version consistency check.
 
 See the [HACS submission checklist](.github/HACS_SUBMISSION.md) for repository

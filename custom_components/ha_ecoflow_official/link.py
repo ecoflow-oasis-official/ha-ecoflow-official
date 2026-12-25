@@ -5,7 +5,7 @@ Home Assistant 2026.9 (one connection per device endpoint, shared by every
 integration that asks for the same endpoint):
 
 - ``SharedModbusLink``   uses a unit on the shared connection when available.
-- ``OwnClientLink``      falls back to our bundled pymodbus client.
+- ``OwnClientLink``      uses the manifest-managed pymodbus client otherwise.
 
 Whether the shared connection exists is decided once, when this module is
 imported (same as the reference implementation): there is no runtime switch
@@ -76,7 +76,7 @@ class ModbusLink(Protocol):
 
 
 class OwnClientLink:
-    """Our bundled synchronous pymodbus client, run via the executor."""
+    """Manifest-managed synchronous pymodbus client, run via the executor."""
 
     def __init__(self, hass, conf: dict) -> None:
         self._hass = hass
@@ -257,7 +257,7 @@ async def probe_device(hass, conf: dict) -> tuple[bool, str | None]:
 
     Uses a temporary unit on the shared connection when possible (so a device
     already held by another integration is shared rather than refused), else
-    the bundled client.
+    the manifest-managed client.
     """
     sn_probe = {"offset": 0x0003, "dtype": "STRING", "length": 8}
     # Protocol version (0x0000) is PowerOcean-only. Both SN and UTC are

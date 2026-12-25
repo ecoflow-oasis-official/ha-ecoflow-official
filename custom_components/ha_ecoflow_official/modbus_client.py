@@ -6,21 +6,14 @@ multi-word values store the high word first (0x12345678 -> [0x1234, 0x5678]).
 """
 
 import logging
-import os
+from inspect import signature
 import struct
-import sys
 import threading
 from time import monotonic
 
-# Bundled pymodbus (see vendor/) so the integration works without pip
-# access to PyPI. The vendored copy shadows any system-installed pymodbus.
-_VENDOR_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor")
-if os.path.isdir(_VENDOR_DIR) and _VENDOR_DIR not in sys.path:
-    sys.path.insert(0, _VENDOR_DIR)
-
-from pymodbus.client import ModbusTcpClient  # noqa: E402
-from pymodbus.exceptions import ConnectionException  # noqa: E402
-from pymodbus.pdu import ExceptionResponse  # noqa: E402
+from pymodbus.client import ModbusTcpClient
+from pymodbus.exceptions import ConnectionException, ModbusIOException
+from pymodbus.pdu import ExceptionResponse
 
 from .const import (
     CONF_ADDRESS_OFFSET,
@@ -32,6 +25,13 @@ from .const import (
 )
 
 LOGGER = logging.getLogger(__name__)
+
+# Pymodbus 3.10 renamed slave to device_id. Inspect once, before any I/O:
+# retrying a failed write with another signature could duplicate a command.
+_DEVICE_ID_PARAMETER = (
+    "device_id" if "device_id" in signature(ModbusTcpClient.read_holding_registers).parameters
+    else "slave"
+)
 
 WORD_COUNT = {
     "UINT16": 1,
@@ -203,9 +203,9 @@ class ModbusClient:
         address = self._pdu_address(offset)
         try:
             result = self._client.read_holding_registers(
-                address, count, slave=self.unit_id
+                address, count=count, **{_DEVICE_ID_PARAMETER: self.unit_id}
             )
-        except ConnectionException:
+        except (ConnectionException, ModbusIOException):
             self._client.close()
             return None
         if result is not None and not result.isError():
@@ -269,13 +269,13 @@ class ModbusClient:
             try:
                 if len(words) == 1:
                     result = self._client.write_register(
-                        address, words[0], slave=self.unit_id
+                        address, words[0], **{_DEVICE_ID_PARAMETER: self.unit_id}
                     )
                 else:
                     result = self._client.write_registers(
-                        address, words, slave=self.unit_id
+                        address, words, **{_DEVICE_ID_PARAMETER: self.unit_id}
                     )
-            except ConnectionException:
+            except (ConnectionException, ModbusIOException):
                 self._client.close()
                 raise
             received = self._record_response(result)

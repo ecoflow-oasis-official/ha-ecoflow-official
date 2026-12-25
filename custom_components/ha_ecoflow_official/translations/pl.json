@@ -544,6 +544,34 @@
       },
       "reg_1004": {
         "name": "D1. Identyfikator grupy systemu"
+      },
+      "reg_0286": {
+        "name": "S2. Moc licznika"
+      },
+      "reg_081f": {
+        "name": "D3. Stan pracy akumulatora",
+        "state": {
+          "0": "Czuwanie",
+          "1": "Ładowanie",
+          "2": "Rozładowywanie",
+          "3": "Wymuszone ładowanie akumulatora",
+          "4": "Kalibracja akumulatora w toku"
+        }
+      },
+      "reg_2370": {
+        "name": "D3. Pozostały czas pracy według SOC"
+      },
+      "reg_2372": {
+        "name": "D3. Pozostały czas ładowania według SOC"
+      },
+      "reg_240a": {
+        "name": "D5. Moc portu USB-A"
+      },
+      "reg_240c": {
+        "name": "D5. Moc portu USB-C"
+      },
+      "reg_240e": {
+        "name": "D5. Moc portu 4+8"
       }
     },
     "number": {
@@ -693,6 +721,21 @@
       },
       "reg_2409": {
         "name": "D6. Przełącznik bypass AC3"
+      },
+      "reg_1618": {
+        "name": "S3. Przełącznik połączenia z siecią"
+      },
+      "reg_2500": {
+        "name": "D6. Przełącznik rezerwy energii"
+      },
+      "reg_2501": {
+        "name": "D6. Przełącznik brzęczyka"
+      },
+      "reg_2502": {
+        "name": "D6. Przełącznik X-Boost"
+      },
+      "reg_1617": {
+        "name": "S3. Przełączanie trybu sieciowego/wyspowego"
       }
     }
   }

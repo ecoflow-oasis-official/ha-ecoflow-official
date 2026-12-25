@@ -544,6 +544,34 @@
       },
       "reg_1004": {
         "name": "D1. ID gruppo di sistema"
+      },
+      "reg_0286": {
+        "name": "S2. Potenza del contatore"
+      },
+      "reg_081f": {
+        "name": "D3. Stato operativo della batteria",
+        "state": {
+          "0": "Standby",
+          "1": "Carica",
+          "2": "Scarica",
+          "3": "Carica forzata della batteria",
+          "4": "Calibrazione della batteria in corso"
+        }
+      },
+      "reg_2370": {
+        "name": "D3. Autonomia residua SOC"
+      },
+      "reg_2372": {
+        "name": "D3. Tempo di carica residuo SOC"
+      },
+      "reg_240a": {
+        "name": "D5. Potenza della porta USB-A"
+      },
+      "reg_240c": {
+        "name": "D5. Potenza della porta USB-C"
+      },
+      "reg_240e": {
+        "name": "D5. Potenza della porta 4+8"
       }
     },
     "number": {
@@ -693,6 +721,21 @@
       },
       "reg_2409": {
         "name": "D6. Interruttore bypass AC3"
+      },
+      "reg_1618": {
+        "name": "S3. Interruttore di connessione alla rete"
+      },
+      "reg_2500": {
+        "name": "D6. Interruttore di riserva energetica"
+      },
+      "reg_2501": {
+        "name": "D6. Interruttore del cicalino"
+      },
+      "reg_2502": {
+        "name": "D6. Interruttore X-Boost"
+      },
+      "reg_1617": {
+        "name": "S3. Commutazione rete/fuori rete"
       }
     }
   }

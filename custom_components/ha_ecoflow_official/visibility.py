@@ -2,11 +2,10 @@
 
 import logging
 
-from .const import SYSTEM_GROUP_OFFSET
+from .const import STREAM_PRODUCTS, SYSTEM_GROUP_OFFSET
 
 LOGGER = logging.getLogger(__name__)
 MASTER_FLAG_OFFSET = 0x1001
-STREAM_PRODUCTS = {"STREAM 5000", "STREAM AC 5000"}
 
 
 def _valid_role(value):

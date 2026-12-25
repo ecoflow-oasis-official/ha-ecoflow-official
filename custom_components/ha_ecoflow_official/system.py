@@ -1,5 +1,6 @@
 """A persistent STREAM system, fed by whichever member is currently master."""
 
+import asyncio
 import logging
 
 from homeassistant import config_entries
@@ -8,13 +9,12 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .const import (
     CONF_SYSTEM_ID, DEFAULT_SYSTEM_ID, DOMAIN, PLATFORMS, SYSTEM_ENTRY, SYSTEM_NAME,
-    DEVICE_GROUP_ID, SYSTEM_ENTITY_KEY, SYSTEM_NUMBER,
+    DEVICE_GROUP_ID, STREAM_PRODUCTS, SYSTEM_ENTITY_KEY, SYSTEM_NUMBER,
 )
 from .registers_schema import REGISTERS
 from .system_naming import async_system_number, system_name
 
 LOGGER = logging.getLogger(__name__)
-STREAM_PRODUCTS = {"STREAM 5000", "STREAM AC 5000"}
 RUNTIME_KEY = "_stream_systems"
 MASTER_SEEN = "master_seen"
 SYSTEM_ID_ASSIGNED = "system_id_assigned"
@@ -63,7 +63,7 @@ def async_bind_system(hass, member):
             previous = StreamSystemCoordinator(hass, group)
         previous.group = group
         previous.number = legacy.data[SYSTEM_NUMBER]
-        previous.device_info["name"] = system_name(previous.number)
+        previous.update_device_name()
         displaced = systems.get(group)
         systems[group] = previous
         if displaced is not None and displaced is not previous:
@@ -110,6 +110,53 @@ def get_system(hass, group):
     return systems[group]
 
 
+async def async_cleanup_system_after_removal(hass, entry):
+    """Release a group's runtime only after its final configuration is removed."""
+    group = system_id(entry)
+    if group is None:
+        if entry.data.get("product") not in STREAM_PRODUCTS:
+            return
+        group = DEFAULT_SYSTEM_ID
+    systems = hass.data.get(DOMAIN, {}).get(RUNTIME_KEY, {})
+    system = systems.get(group)
+    if system is None:
+        return
+
+    def unreferenced():
+        if systems.get(group) is not system or system.members:
+            return False
+        return not any(
+            system_id(configured) == group
+            or (group == DEFAULT_SYSTEM_ID
+                and configured.data.get("product") in STREAM_PRODUCTS
+                and system_id(configured) is None)
+            for configured in hass.config_entries.async_entries(DOMAIN)
+        )
+
+    if not unreferenced():
+        return
+    task = system._entry_task
+    if task is not None and not task.done() and task is not asyncio.current_task():
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        if systems.get(group) is not system:
+            return
+        if system._entry_task is task:
+            # A member arriving during cancellation must be able to discover again.
+            system._entry_task = None
+            system._discovery_requested = False
+
+    # Cancellation yields: a new member, configuration, or runtime may now exist.
+    if not unreferenced():
+        return
+    systems.pop(group)
+    system.entry = None
+    system._entry_task = None
+    system._entry_platforms_loaded = False
+    system._discovery_requested = False
+    LOGGER.debug("Released unreferenced STREAM system runtime for group %s", group)
+
+
 class StreamSystemCoordinator(DataUpdateCoordinator):
     """Push-only entity coordinator; members own all TCP links and polling."""
 
@@ -132,12 +179,28 @@ class StreamSystemCoordinator(DataUpdateCoordinator):
         self.last_update_success = False
         self.registers = [r for r in REGISTERS if r.get("region", "").startswith("S")
                           and STREAM_PRODUCTS.intersection(r.get("products", []))]
-        self.device_info = {
+        device_info = {
             "identifiers": {(DOMAIN, self.key)},
             "name": system_name(self.number),
             "manufacturer": "EcoFlow",
             "model": "STREAM System",
         }
+        self.device_info = dr.DeviceInfo(**device_info)
+
+    def update_device_name(self) -> str:
+        """Update the name in place so existing entities keep the same device info."""
+        name = system_name(self.number)
+        if isinstance(self.device_info, dict):
+            self.device_info["name"] = name
+        else:
+            self.device_info.name = name
+        return name
+
+    def device_info_as_dict(self) -> dict:
+        """Return registry arguments for both legacy and dataclass DeviceInfo."""
+        if isinstance(self.device_info, dict):
+            return self.device_info
+        return self.device_info.as_dict()
 
     def async_attach(self, member):
         """Keep polling even when the member has no enabled D entities."""
@@ -205,7 +268,7 @@ class StreamSystemCoordinator(DataUpdateCoordinator):
                 old._entry_platforms_loaded = False
             registry = er.async_get(self.hass)
             device = dr.async_get(self.hass).async_get_or_create(
-                config_entry_id=self.entry.entry_id, **self.device_info)
+                config_entry_id=self.entry.entry_id, **self.device_info_as_dict())
             old_key = entry.data.get(SYSTEM_ENTITY_KEY, f"stream-system:{system_id(entry)}")
             moved = False
             for entity in list(registry.entities.values()):
@@ -312,15 +375,15 @@ def async_migrate_system_entities(hass, system):
     ):
         return
     system.number = async_system_number(hass, system.group)
-    system.device_info["name"] = system_name(system.number)
+    name = system.update_device_name()
     title = getattr(system.entry, "title", "")
     suffix = title[len(SYSTEM_NAME):] if title.startswith(SYSTEM_NAME) else None
     if suffix is not None and (not suffix or suffix.strip().isdigit()
             or (suffix.startswith(" (") and suffix.endswith(")") and suffix[2:-1].isdigit())):
-        hass.config_entries.async_update_entry(system.entry, title=system.device_info["name"])
+        hass.config_entries.async_update_entry(system.entry, title=name)
     device = dr.async_get(hass).async_get_or_create(
-        config_entry_id=system.entry.entry_id, **system.device_info)
-    dr.async_get(hass).async_update_device(device.id, name=system.device_info["name"])
+        config_entry_id=system.entry.entry_id, **system.device_info_as_dict())
+    dr.async_get(hass).async_update_device(device.id, name=name)
     registry = er.async_get(hass)
     sources = {e.entry_id for e in hass.config_entries.async_entries(DOMAIN)
                if not e.data.get(SYSTEM_ENTRY) and system_id(e) == system.group

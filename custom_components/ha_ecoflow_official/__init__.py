@@ -30,12 +30,14 @@ from .const import (
     DEFAULT_UNIT_ID,
     DOMAIN,
     PLATFORMS,
+    STREAM_PRODUCTS,
     SYSTEM_ENTRY,
 )
 from .coordinator import EcoFlowModbusCoordinator
 from .visibility import async_prepare_system_registers
 from .system import (
-    STREAM_PRODUCTS, async_setup_system_entry, async_bind_system,
+    async_setup_system_entry, async_bind_system,
+    async_cleanup_system_after_removal,
 )
 
 LOGGER = logging.getLogger(__name__)
@@ -172,3 +174,8 @@ async def async_unload_entry(hass: HomeAssistant, entry) -> bool:
         system.async_detach(coordinator.key)
     await coordinator.async_close()
     return True
+
+
+async def async_remove_entry(hass: HomeAssistant, entry) -> None:
+    """Clean up unused system state after HA removes a configuration entry."""
+    await async_cleanup_system_after_removal(hass, entry)

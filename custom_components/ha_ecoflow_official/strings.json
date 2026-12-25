@@ -544,6 +544,34 @@
       },
       "reg_1004": {
         "name": "D1. System group ID"
+      },
+      "reg_0286": {
+        "name": "S2. Meter power"
+      },
+      "reg_081f": {
+        "name": "D3. Battery operating status",
+        "state": {
+          "0": "Standby",
+          "1": "Charging",
+          "2": "Discharging",
+          "3": "Forced battery charging",
+          "4": "Battery calibration in progress"
+        }
+      },
+      "reg_2370": {
+        "name": "D3. SOC remaining available time"
+      },
+      "reg_2372": {
+        "name": "D3. SOC remaining charge time"
+      },
+      "reg_240a": {
+        "name": "D5. USB-A port power"
+      },
+      "reg_240c": {
+        "name": "D5. USB-C port power"
+      },
+      "reg_240e": {
+        "name": "D5. 4+8 port power"
       }
     },
     "number": {
@@ -693,6 +721,21 @@
       },
       "reg_2409": {
         "name": "D6. Bypass AC3 switch"
+      },
+      "reg_1618": {
+        "name": "S3. Grid connection switch"
+      },
+      "reg_2500": {
+        "name": "D6. Energy backup switch"
+      },
+      "reg_2501": {
+        "name": "D6. Buzzer switch"
+      },
+      "reg_2502": {
+        "name": "D6. X-Boost switch"
+      },
+      "reg_1617": {
+        "name": "S3. Grid/off-grid scene switch"
       }
     }
   }

@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, Mock
 
-from test_device_identity import COMPONENT, load_codec, load_methods
+from test_device_identity import COMPONENT, DEVICE_ID_PARAMETER, load_codec, load_methods
 
 
 class CoordinatorEntity:
@@ -35,8 +35,8 @@ class NumberControlTests(unittest.IsolatedAsyncioTestCase):
         )
         # Load the real codec and synchronous client without optional imports.
         self.codec = load_methods("const.py", {})
-        self.codec.update(logging=logging, struct=struct)
-        # Skip the module's vendored dependency bootstrap in this unit harness.
+        self.codec.update(logging=logging, struct=struct, _DEVICE_ID_PARAMETER=DEVICE_ID_PARAMETER)
+        # Load behavioral definitions without transport imports in this unit harness.
         tree = ast.parse((COMPONENT / "modbus_client.py").read_text(encoding="utf-8"))
         tree.body = [node for node in tree.body if isinstance(
             node, (ast.FunctionDef, ast.ClassDef)
@@ -122,7 +122,7 @@ class NumberControlTests(unittest.IsolatedAsyncioTestCase):
             await number.async_set_native_value(float(value))
             self.assertEqual(writes[-1], expected_word)
             client._client.write_register.assert_called_with(
-                40001 + 0x1611, expected_word, slave=1
+                40001 + 0x1611, expected_word, **{DEVICE_ID_PARAMETER: 1}
             )
             self.assertEqual(self.codec["decode_value"]("INT16", [writes[-1]]), value)
 

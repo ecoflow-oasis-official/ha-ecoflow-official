@@ -17,6 +17,11 @@ import unittest
 from time import monotonic
 from unittest.mock import AsyncMock, Mock
 
+from pymodbus import __version__ as pymodbus_version
+
+
+DEVICE_ID_PARAMETER = "device_id" if tuple(map(int, pymodbus_version.split(".")[:2])) >= (3, 10) else "slave"
+
 
 COMPONENT = Path(__file__).resolve().parents[1] / "custom_components/ha_ecoflow_official"
 
@@ -237,6 +242,7 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
         for serial, product in (
             ("ES21ZE1B2J7E0019", "STREAM 5000"),
             ("ES22ZE1B2J7E0019", "STREAM AC 5000"),
+            ("ES61000000000094", "STREAM 3000"),
             ("OTHER0019", "PowerOcean"),
             (None, "PowerOcean"),
         ):
@@ -248,16 +254,18 @@ class IdentityTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result["data"]["product"], product)
 
     async def test_discovery_reads_model_txt_field(self):
-        flow = self.flow()
-        result = await flow.async_step_zeroconf(SimpleNamespace(
-            host="192.0.2.1", port=502,
-            properties={"model": "STREAM AC 5000", "serial": "SN0019"},
-        ))
-        self.assertEqual(result["description_placeholders"]["name"],
-                         "STREAM AC 5000-0019")
-        result = await flow.async_step_zeroconf_confirm({})
-        self.assertEqual(result["data"]["product"], "STREAM AC 5000")
-        self.assertEqual(result["data"]["serial"], "SN0019")
+        for model, serial in (("STREAM AC 5000", "SN0019"), ("STREAM 3000", "ES61000000000094")):
+            with self.subTest(model=model):
+                flow = self.flow()
+                result = await flow.async_step_zeroconf(SimpleNamespace(
+                    host="192.0.2.1", port=502,
+                    properties={"model": model, "serial": serial},
+                ))
+                self.assertEqual(result["description_placeholders"]["name"],
+                                 f"{model}-{serial[-4:]}")
+                result = await flow.async_step_zeroconf_confirm({})
+                self.assertEqual(result["data"]["product"], model)
+                self.assertEqual(result["data"]["serial"], serial)
 
 
 class ProductTests(unittest.IsolatedAsyncioTestCase):
@@ -271,10 +279,20 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         for serial, expected in (
             (" ES21abcd ", "STREAM 5000"),
             ("es22abcd", "STREAM AC 5000"),
+            (" es61abcd ", "STREAM 3000"),
             ("ES23abcd", "PowerOcean"), (None, "PowerOcean"),
         ):
             with self.subTest(serial=serial):
                 self.assertEqual(self.ns["product_from_serial"](serial), expected)
+
+    def test_stream_3000_uses_the_same_registers_as_both_5000_models(self):
+        registers = self.ns["REGISTERS"]
+        stream_3000 = [reg for reg in registers if "STREAM 3000" in reg["products"]]
+        self.assertEqual(len(stream_3000), 92)
+        for product in ("STREAM 5000", "STREAM AC 5000"):
+            with self.subTest(product=product):
+                expected = [reg for reg in registers if product in reg["products"]]
+                self.assertEqual(stream_3000, expected)
 
     def test_new_model_can_be_added_using_only_profile_table(self):
         self.ns["PRODUCT_SN_PREFIXES"]["Future model"] = ("ES30", "ES31")
@@ -284,7 +302,8 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(resolve("ES310019"), "Future model")
         self.assertEqual(resolve("ES301019"), "Special model")
 
-    def coordinator(self, serial=None, source="user", product="PowerOcean"):
+    def coordinator(self, serial=None, source="user", product="PowerOcean",
+                    info_type=dict):
         class CoordinatorBase:
             def __init__(self, hass, *args, **kwargs):
                 self.hass = hass
@@ -293,7 +312,7 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
                                read_all=AsyncMock(return_value={}))
         self.ns.update(DataUpdateCoordinator=CoordinatorBase, asyncio=asyncio,
                        logging=__import__("logging"), timedelta=timedelta,
-                       create_link=Mock(return_value=link), DeviceInfo=dict)
+                       create_link=Mock(return_value=link), DeviceInfo=info_type)
         cls = load_methods("coordinator.py", self.ns)["EcoFlowModbusCoordinator"]
         existing = entry(serial=serial, source=source)
         existing.data["product"] = product
@@ -304,9 +323,36 @@ class ProductTests(unittest.IsolatedAsyncioTestCase):
         coordinator.async_refresh_device_display = AsyncMock()
         return coordinator
 
+    def test_device_info_with_known_serial(self):
+        for info_type in (dict, SimpleNamespace):
+            with self.subTest(info_type=info_type):
+                coordinator = self.coordinator(serial="ES210019", info_type=info_type)
+                info = coordinator.device_info
+                fields = info if info_type is dict else vars(info)
+                self.assertEqual(fields["serial_number"], "ES210019")
+                self.assertEqual(fields["model"], "STREAM 5000")
+
+    async def test_device_info_updated_in_place_after_identification(self):
+        for info_type in (dict, SimpleNamespace):
+            with self.subTest(info_type=info_type):
+                coordinator = self.coordinator(info_type=info_type)
+                info = coordinator.device_info
+                fields = info if info_type is dict else vars(info)
+                self.assertNotIn("serial_number", fields)
+                identifiers = set(fields["identifiers"])
+
+                coordinator.link.read_one.return_value = "ES210019"
+                await coordinator._async_update_data()
+
+                self.assertIs(coordinator.device_info, info)
+                self.assertEqual(fields["identifiers"], identifiers)
+                self.assertEqual(fields["model"], "STREAM 5000")
+                self.assertEqual(fields["name"], "STREAM 5000 Modbus 192.0.2.1")
+
     async def test_legacy_wrong_model_is_corrected_before_first_poll(self):
         for prefix, expected in (("ES21", "STREAM 5000"),
-                                 ("ES22", "STREAM AC 5000")):
+                                 ("ES22", "STREAM AC 5000"),
+                                 ("ES61", "STREAM 3000")):
             with self.subTest(prefix=prefix):
                 coordinator = self.coordinator(serial=prefix + "0019")
                 await coordinator._async_update_data()

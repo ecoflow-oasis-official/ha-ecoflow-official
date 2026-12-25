@@ -544,6 +544,34 @@
       },
       "reg_1004": {
         "name": "D1. Systeemgroep-ID"
+      },
+      "reg_0286": {
+        "name": "S2. Metervermogen"
+      },
+      "reg_081f": {
+        "name": "D3. Bedrijfsstatus batterij",
+        "state": {
+          "0": "Stand-by",
+          "1": "Opladen",
+          "2": "Ontladen",
+          "3": "Geforceerd opladen van de batterij",
+          "4": "Batterijkalibratie bezig"
+        }
+      },
+      "reg_2370": {
+        "name": "D3. Resterende gebruiksduur volgens SOC"
+      },
+      "reg_2372": {
+        "name": "D3. Resterende laadtijd volgens SOC"
+      },
+      "reg_240a": {
+        "name": "D5. Vermogen USB-A-poort"
+      },
+      "reg_240c": {
+        "name": "D5. Vermogen USB-C-poort"
+      },
+      "reg_240e": {
+        "name": "D5. Vermogen 4+8-poort"
       }
     },
     "number": {
@@ -693,6 +721,21 @@
       },
       "reg_2409": {
         "name": "D6. Bypass AC3 schakelaar"
+      },
+      "reg_1618": {
+        "name": "S3. Schakelaar voor netverbinding"
+      },
+      "reg_2500": {
+        "name": "D6. Schakelaar voor energiereserve"
+      },
+      "reg_2501": {
+        "name": "D6. Zoemerschakelaar"
+      },
+      "reg_2502": {
+        "name": "D6. X-Boost-schakelaar"
+      },
+      "reg_1617": {
+        "name": "S3. Omschakeling net/off-grid"
       }
     }
   }

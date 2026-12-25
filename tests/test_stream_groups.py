@@ -1,12 +1,26 @@
 """Firmware group identity, master IP changes and legacy device reuse."""
 import asyncio
 import ast
+from dataclasses import asdict, dataclass
 from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock
 
 import test_device_identity as identity
 import test_stream_system as stream
+
+
+@dataclass(slots=True, kw_only=True)
+class AttributeDeviceInfo:
+    """Model the HA dataclass without its deprecated mapping interface."""
+
+    identifiers: set[tuple[str, str]]
+    name: str
+    manufacturer: str
+    model: str
+
+    def as_dict(self):
+        return asdict(self)
 
 
 class GroupTests(unittest.IsolatedAsyncioTestCase):
@@ -72,6 +86,44 @@ class GroupTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(before, (sensor.entity_id, sensor.unique_id, sensor.device_id, sensor.config_entry_id))
         self.assertEqual(system.device_info["name"], "EcoFLow STREAM System")
         self.hass.config_entries.flow.async_init.assert_not_awaited()
+
+    async def test_attribute_device_info_survives_rekey_and_master_change(self):
+        self.ns["dr"].DeviceInfo = AttributeDeviceInfo
+        system, entry = self.virtual("temporary:old")
+        info = system.device_info
+        self.assertIsInstance(info, AttributeDeviceInfo)
+        entry.data["system_number"] = 2
+        first = self.member("old", 70000, old_group="temporary:old")
+        self.assertIs(self.bind(self.hass, first), system)
+        name = "EcoFLow STREAM System (2)"
+        self.assertEqual(info.name, name)
+        self.assertEqual(entry.title, name)
+        self.h.devices.async_get_or_create.assert_called_with(
+            config_entry_id=entry.entry_id,
+            identifiers={(self.ns["DOMAIN"], "stream-system:temporary:old")},
+            name=name, manufacturer="EcoFlow", model="STREAM System",
+        )
+        self.h.devices.async_update_device.assert_called_with("stable-system-device", name=name)
+
+        second = self.member("new", 70000, role=0)
+        self.assertIs(self.bind(self.hass, second), system)
+        self.h.role(first, 0)
+        self.h.role(second, 1)
+        self.assertIs(system.active_master, second)
+        self.assertIs(system.device_info, info)
+
+    async def test_attribute_device_info_registers_target_when_merging_legacy_entry(self):
+        self.ns["dr"].DeviceInfo = AttributeDeviceInfo
+        main, entry = self.virtual("10")
+        legacy, duplicate = self.virtual("temporary:dup", entry_id="duplicate")
+        sensor = self.sensor(legacy, 0x020E)
+        self.assertIsInstance(main.device_info, AttributeDeviceInfo)
+        await main._async_merge_legacy_entry(duplicate)
+        self.h.devices.async_get_or_create.assert_called_once_with(
+            config_entry_id=entry.entry_id, **main.device_info.as_dict())
+        self.assertEqual(sensor.device_id, "stable-system-device")
+        self.assertEqual(sensor.config_entry_id, entry.entry_id)
+        self.hass.config_entries.async_remove.assert_awaited_once_with(duplicate.entry_id)
 
     async def test_distinct_groups_never_share_sources_or_write_targets(self):
         first = self.member("a", 1)

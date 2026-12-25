@@ -67,7 +67,8 @@ class OwnBatchTests(unittest.TestCase):
         self.client.unit_id = 7
         self.transport.read_holding_registers.return_value = reply(WORDS)
         self.assertEqual(self.client.read_all(MIXED), EXPECTED)
-        self.transport.read_holding_registers.assert_called_once_with(0x100, 10, slave=7)
+        self.transport.read_holding_registers.assert_called_once_with(
+            0x100, count=10, **{identity.DEVICE_ID_PARAMETER: 7})
 
     def test_rejected_batch_falls_back_and_is_not_retried_next_poll(self):
         points = [reg(0), reg(1)]
@@ -75,7 +76,8 @@ class OwnBatchTests(unittest.TestCase):
             recovery.ExceptionResponse(3, 2), reply([4]), reply([9]), reply([5]), reply([10])]
         self.assertEqual(self.client.read_all(points), {0: 4, 1: 9})
         self.assertEqual(self.client.read_all(points), {0: 5, 1: 10})
-        self.assertEqual([call.args[:2] for call in self.transport.read_holding_registers.call_args_list],
+        self.assertEqual([(call.args[0], call.kwargs["count"])
+                          for call in self.transport.read_holding_registers.call_args_list],
                          [(40001, 2), (40001, 1), (40002, 1), (40001, 1), (40002, 1)])
 
     def test_short_batch_does_not_publish_partial_or_misaligned_values(self):
@@ -140,7 +142,7 @@ class SharedBatchTests(unittest.IsolatedAsyncioTestCase):
 
 class PartitionTests(unittest.IsolatedAsyncioTestCase):
     async def test_complete_scan_keeps_blocks_together_and_refreshes_every_point_once(self):
-        for prefix, requests in (("ES21", 28), ("ES22", 28), ("SN", 20)):
+        for prefix, requests in (("ES21", 29), ("ES22", 29), ("ES61", 29), ("SN", 20)):
             with self.subTest(prefix=prefix):
                 harness = identity.ProductTests()
                 harness.setUp()
@@ -159,26 +161,35 @@ class PartitionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_actual_schema_is_decoded_identically_over_both_transports(self):
         schema = runpy.run_path(str(identity.COMPONENT / "registers_schema.py"))["REGISTERS"]
-        points = [r for r in schema if "STREAM 5000" in r["products"] and r["permission"] != "W"]
-        memory, expected = {}, {}
-        for index, point in enumerate(points):
-            value = ("ES220019" if point["dtype"] == "STRING" else
-                     (-index if point["dtype"].startswith("INT") else index))
-            expected[point["offset"]] = value
-            words = CODEC["encode_value"](point["dtype"], value, point.get("length", 8))
-            for i, word in enumerate(words):
-                self.assertNotIn(point["offset"] + i, memory)
-                memory[point["offset"] + i] = word
-        def read(address, count, **kwargs):
-            return [memory[address - 40001 + i] for i in range(count)]
-        own = recovery.OwnClientRecoveryTests()
-        own.setUp()
-        own.transport.read_holding_registers.side_effect = lambda *a, **kw: reply(read(*a, **kw))
-        self.assertEqual(own.client.read_all(points), expected)
-        self.assertEqual(own.transport.read_holding_registers.call_count, 28)
-        shared = recovery.LinkRecoveryTests()
-        shared.setUp()
-        link = shared.shared_link()
-        link._unit.read_holding_registers.side_effect = read
-        self.assertEqual(await link.read_all(points), expected)
-        self.assertEqual(link._unit.read_holding_registers.await_count, 28)
+        unsupported_words = set(range(0x1608, 0x160C))
+        for product in ("STREAM 5000", "STREAM AC 5000", "STREAM 3000"):
+            with self.subTest(product=product):
+                points = [r for r in schema if product in r["products"]
+                          and r["permission"] != "W"]
+                memory, expected = {}, {}
+                for index, point in enumerate(points):
+                    value = ("ES220019" if point["dtype"] == "STRING" else
+                             (-index if point["dtype"].startswith("INT") else index))
+                    expected[point["offset"]] = value
+                    words = CODEC["encode_value"](point["dtype"], value, point.get("length", 8))
+                    for i, word in enumerate(words):
+                        self.assertNotIn(point["offset"] + i, memory)
+                        memory[point["offset"] + i] = word
+                self.assertTrue(unsupported_words.isdisjoint(memory))
+
+                def read(address, count, **kwargs):
+                    offset = address - 40001
+                    self.assertTrue(unsupported_words.isdisjoint(range(offset, offset + count)))
+                    return [memory[offset + i] for i in range(count)]
+
+                own = recovery.OwnClientRecoveryTests()
+                own.setUp()
+                own.transport.read_holding_registers.side_effect = lambda *a, **kw: reply(read(*a, **kw))
+                self.assertEqual(own.client.read_all(points), expected)
+                self.assertEqual(own.transport.read_holding_registers.call_count, 29)
+                shared = recovery.LinkRecoveryTests()
+                shared.setUp()
+                link = shared.shared_link()
+                link._unit.read_holding_registers.side_effect = read
+                self.assertEqual(await link.read_all(points), expected)
+                self.assertEqual(link._unit.read_holding_registers.await_count, 29)

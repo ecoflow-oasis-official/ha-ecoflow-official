@@ -69,7 +69,7 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         load_methods("registers_schema.py", ns)
         ns.update(logging=logging, DataUpdateCoordinator=FakeCoordinator,
                   config_entries=SimpleNamespace(SOURCE_INTEGRATION_DISCOVERY="integration_discovery"),
-                  dr=SimpleNamespace(async_get=lambda hass: self.devices),
+                  dr=SimpleNamespace(DeviceInfo=dict, async_get=lambda hass: self.devices),
                   er=SimpleNamespace(async_get=lambda hass: self.registry, RegistryEntryHider=Hider))
         self.ns = load_methods("system.py", ns)
         self.system = self.ns["get_system"](self.hass, "default")
@@ -219,6 +219,44 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(RuntimeError, "No online"):
             await self.system.async_write(0x2200, "UINT16", 40)
         self.assertEqual(second.async_write.await_count, 1)
+
+    async def test_stream_numbers_exclude_unsupported_inverter_power_limits(self):
+        removed = {0x1608, 0x160A}
+        retained = set(range(0x1600, 0x1610, 2)) - removed
+        for product in self.ns["STREAM_PRODUCTS"]:
+            with self.subTest(product=product):
+                offsets = {r["offset"] for r in self.ns["REGISTERS"]
+                           if product in r.get("products", [])}
+                self.assertTrue(removed.isdisjoint(offsets))
+                self.assertTrue(retained <= offsets)
+        offsets = {r["offset"] for r in self.system.registers}
+        self.assertTrue(removed.isdisjoint(offsets))
+        self.assertTrue(retained <= offsets)
+
+        entry = self.virtual_entry()
+        self.hass.data[self.ns["DOMAIN"]][entry.entry_id] = self.system
+        tree = ast.parse((COMPONENT / "number.py").read_text(encoding="utf-8"))
+        tree.body = [node for node in tree.body if
+                     (isinstance(node, ast.AsyncFunctionDef) and node.name == "async_setup_entry")
+                     or (isinstance(node, ast.FunctionDef)
+                         and node.name in ("_is_special", "_writable_numbers"))]
+        ns = dict(self.ns, EcoFlowNumber=lambda coordinator, point: point)
+        exec(compile(tree, "number.py", "exec"), ns)
+        added = Mock()
+        await ns["async_setup_entry"](self.hass, entry, added)
+        offsets = {r["offset"] for r in added.call_args.args[0]}
+        self.assertTrue(removed.isdisjoint(offsets))
+        self.assertTrue(retained <= offsets)
+
+    async def test_system_rejects_unsupported_inverter_limits_before_forwarding(self):
+        master = self.member("master", 1)
+        for offset in (0x1608, 0x160A):
+            with self.subTest(offset=hex(offset)):
+                with self.assertRaisesRegex(RuntimeError, "Not a STREAM system register"):
+                    await self.system.async_write(offset, "UINT32", 100)
+                master.async_write.assert_not_awaited()
+        await self.system.async_write(0x160C, "UINT32", 100)
+        master.async_write.assert_awaited_once_with(0x160C, "UINT32", 100, 8)
 
     async def test_offline_and_reconnecting_masters_are_not_sources(self):
         first = self.member("a", 1, {0x020E: 90})
@@ -526,3 +564,325 @@ class StreamSystemTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(entry.data["system_id"], "70000")
         self.assertEqual(physical._stream_system.data, {0x020E: 61})
         self.hass.config_entries.flow.async_init.assert_awaited_once()
+
+
+class SystemRemovalTests(unittest.IsolatedAsyncioTestCase):
+    """Exercise permanent removal separately from ordinary HA reloads."""
+
+    GROUP = "70000"
+
+    def setUp(self):
+        self.h = StreamSystemTests()
+        self.h.setUp()
+        self.h.ns["asyncio"] = asyncio
+        self.hass = self.h.hass
+        self.entries = self.h.entries
+        self.physicals = {}
+        self.discovery_count = 0
+        self.hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
+        self.hass.config_entries.flow.async_init.side_effect = self.discover
+        self.hass.config_entries.async_reload.side_effect = self.reload
+        self.ns = dict(self.h.ns)
+        load_methods("visibility.py", self.ns)
+        self.ns.update(
+            HomeAssistant=object, CONF_HOST="host", ConfigEntryNotReady=RuntimeError,
+            EcoFlowModbusCoordinator=lambda hass, conf, key, entry: self.physicals[key],
+            _migrate_error_code_entity=Mock(),
+        )
+        tree = ast.parse((COMPONENT / "__init__.py").read_text(encoding="utf-8"))
+        tree.body = [n for n in tree.body if isinstance(n, ast.AsyncFunctionDef)
+                     and n.name in ("async_setup_entry", "async_unload_entry", "async_remove_entry")]
+        exec(compile(tree, "__init__.py", "exec"), self.ns)
+
+    async def asyncTearDown(self):
+        pending = [task for task in self.h.tasks if not task.done()]
+        for task in pending:
+            task.cancel()
+        await asyncio.gather(*self.h.tasks, return_exceptions=True)
+
+    @property
+    def systems(self):
+        return self.hass.data[self.ns["DOMAIN"]][self.ns["RUNTIME_KEY"]]
+
+    async def drain(self):
+        while pending := [task for task in self.h.tasks if not task.done()]:
+            await asyncio.gather(*pending)
+
+    def physical(self, key="physical", *, group=70000, role=1, product="STREAM 5000", entry=None):
+        if entry is None:
+            entry = SimpleNamespace(
+                entry_id=key, title="Existing physical", data={
+                    "host": "192.0.2.1", "port": 502, "unit_id": 1, "product": product,
+                })
+            self.entries.append(entry)
+        callbacks = []
+        entry.async_on_unload = callbacks.append
+        entry.unload_callbacks = callbacks
+        physical = FakeCoordinator(self.hass)
+        physical.key, physical.entry, physical.product = key, entry, entry.data["product"]
+        physical._stream_group_id, physical._stream_role = group, role
+        physical._reconnecting, physical._data_cache = False, {}
+        physical._stream_system_values = {0x020E: 50}
+        physical.registers = [
+            reg for reg in self.ns["REGISTERS"] if physical.product in reg["products"]]
+        physical._poll_registers = list(physical.registers)
+        physical.link = SimpleNamespace(read_one=AsyncMock(
+            side_effect=lambda reg: role if reg["offset"] == 0x1001 else group))
+        for method in ("async_config_entry_first_refresh", "async_start_connection_monitor",
+                       "async_start_heartbeat", "async_refresh_device_display", "async_close"):
+            setattr(physical, method, AsyncMock())
+        self.physicals[key] = physical
+        return physical
+
+    async def discover(self, domain, *, context, data):
+        group = str(data["system_id"])
+        existing = next((entry for entry in self.entries
+                         if entry.data.get("stream_system")
+                         and self.ns["system_id"](entry) == group), None)
+        if existing is not None:
+            return {"type": "abort", "reason": "already_configured"}
+        self.discovery_count += 1
+        entry = SimpleNamespace(
+            entry_id=f"virtual-{self.discovery_count}", title="Existing system",
+            unique_id=f"stream-system:{group}",
+            data={"stream_system": True, "system_id": group, "master_seen": True,
+                  "device_group_id": int(group),
+                  "system_number": self.ns["async_system_number"](self.hass, group)})
+        self.entries.append(entry)
+        await self.ns["async_setup_system_entry"](self.hass, entry)
+        return {"type": "create_entry", "result": entry}
+
+    async def unload(self, entry):
+        self.assertTrue(await self.ns["async_unload_entry"](self.hass, entry))
+        for callback in list(getattr(entry, "unload_callbacks", [])):
+            callback()
+        if hasattr(entry, "unload_callbacks"):
+            entry.unload_callbacks.clear()
+
+    async def remove(self, entry):
+        if entry.entry_id in self.hass.data[self.ns["DOMAIN"]]:
+            await self.unload(entry)
+        self.entries.remove(entry)  # HA removes the record before its remove hook.
+        await self.ns["async_remove_entry"](self.hass, entry)
+
+    async def reload(self, entry_id):
+        entry = next(entry for entry in self.entries if entry.entry_id == entry_id)
+        await self.unload(entry)
+        if not entry.data.get("stream_system"):
+            self.physical(entry_id, entry=entry)
+        return await self.ns["async_setup_entry"](self.hass, entry)
+
+    async def installed(self):
+        physical = self.physical()
+        self.assertTrue(await self.ns["async_setup_entry"](self.hass, physical.entry))
+        await self.drain()
+        system = physical._stream_system
+        self.assertIs(system, self.systems[self.GROUP])
+        self.assertTrue(system._discovery_requested)
+        self.assertEqual(self.discovery_count, 1)
+        self.assertIsNotNone(system.entry)
+        return physical, system, system.entry
+
+    async def deletion_order(self, virtual_first):
+        physical, system, virtual = await self.installed()
+        order = (virtual, physical.entry) if virtual_first else (physical.entry, virtual)
+        await self.remove(order[0])
+        self.assertIs(self.systems[self.GROUP], system)
+        await self.remove(order[1])
+        self.assertNotIn(self.GROUP, self.systems)
+        self.assertFalse(system.members)
+        self.assertFalse(any(self.ns["system_id"](entry) == self.GROUP for entry in self.entries))
+        replacement = self.physical("replacement")
+        self.assertTrue(await self.ns["async_setup_entry"](self.hass, replacement.entry))
+        await self.drain()
+        new_system = replacement._stream_system
+        self.assertIsNot(new_system, system)
+        self.assertIs(self.systems[self.GROUP], new_system)
+        self.assertIsNotNone(new_system.entry)
+        self.assertEqual(self.discovery_count, 2)
+        self.assertIs(self.hass.data[self.ns["DOMAIN"]][new_system.entry.entry_id], new_system)
+
+    async def test_virtual_then_physical_removal_allows_readd_without_restart(self):
+        await self.deletion_order(True)
+
+    async def test_physical_then_virtual_removal_allows_readd_without_restart(self):
+        await self.deletion_order(False)
+
+    async def test_virtual_reload_preserves_runtime_entry_and_identity(self):
+        physical, system, virtual = await self.installed()
+        identity = system.key, system.number, system.device_info["name"]
+        await self.reload(virtual.entry_id)
+        await self.drain()
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIs(system.entry, virtual)
+        self.assertIs(physical._stream_system, system)
+        self.assertEqual((system.key, system.number, system.device_info["name"]), identity)
+        self.assertEqual(self.discovery_count, 1)
+
+    async def test_physical_reload_preserves_virtual_and_avoids_discovery(self):
+        physical, system, virtual = await self.installed()
+        identity = system.key, system.number, system.device_info["name"]
+        await self.reload(physical.entry.entry_id)
+        await self.drain()
+        replacement = self.physicals[physical.entry.entry_id]
+        self.assertIsNot(replacement, physical)
+        self.assertIs(replacement._stream_system, system)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIs(system.entry, virtual)
+        self.assertEqual((system.key, system.number, system.device_info["name"]), identity)
+        self.assertEqual(self.discovery_count, 1)
+
+    async def test_virtual_removal_alone_preserves_members_and_existing_flag(self):
+        physical, system, virtual = await self.installed()
+        await self.remove(virtual)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIn(physical.key, system.members)
+        self.assertTrue(system._discovery_requested)
+        self.assertEqual(self.discovery_count, 1)
+
+    async def test_physical_removal_alone_preserves_virtual_config(self):
+        physical, system, virtual = await self.installed()
+        await self.remove(physical.entry)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIs(system.entry, virtual)
+        self.assertFalse(system.members)
+        self.assertFalse(system.last_update_success)
+
+    async def test_deleting_one_member_preserves_other_member_and_system(self):
+        physical, system, virtual = await self.installed()
+        other = self.physical("other", role=0, product="STREAM 3000")
+        self.assertTrue(await self.ns["async_setup_entry"](self.hass, other.entry))
+        self.assertIs(other._stream_system, system)
+        self.assertEqual(len(other.registers), 44)
+        self.assertTrue(all(reg["region"].startswith("D") for reg in other.registers))
+        self.assertEqual(len(system.registers), 48)
+        self.assertTrue(all(reg["region"].startswith("S") for reg in system.registers))
+        await self.remove(physical.entry)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIs(system.entry, virtual)
+        self.assertIn(other.key, system.members)
+        self.assertNotIn(physical.key, system.members)
+        self.h.role(other, 1, {0x020E: 65})
+        self.assertIs(system.active_master, other)
+        self.assertEqual(system.data[0x020E], 65)
+        other.async_write = AsyncMock()
+        await system.async_write(0x2200, "UINT16", 20)
+        other.async_write.assert_awaited_once_with(0x2200, "UINT16", 20, 8)
+
+    async def test_unloaded_same_group_config_prevents_reclamation(self):
+        physical, system, virtual = await self.installed()
+        unloaded = SimpleNamespace(entry_id="unloaded", data={
+            "product": "STREAM AC 5000", "system_id": self.GROUP, "system_id_assigned": True})
+        self.entries.append(unloaded)
+        await self.remove(virtual)
+        await self.remove(physical.entry)
+        self.assertFalse(system.members)
+        self.assertIs(self.systems[self.GROUP], system)
+
+    async def test_runtime_member_prevents_reclamation_without_config(self):
+        physical, system, virtual = await self.installed()
+        self.entries.remove(virtual)
+        self.entries.remove(physical.entry)
+        await self.ns["async_remove_entry"](self.hass, virtual)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIn(physical.key, system.members)
+
+    async def test_other_groups_are_not_reclaimed(self):
+        physical, system, virtual = await self.installed()
+        other = self.ns["get_system"](self.hass, "90000")
+        await self.remove(virtual)
+        await self.remove(physical.entry)
+        self.assertNotIn(self.GROUP, self.systems)
+        self.assertIs(self.systems["90000"], other)
+
+    async def test_default_group_preserves_unassigned_legacy_stream_config(self):
+        system = self.systems["default"]
+        removed = SimpleNamespace(entry_id="removed-default",
+                                  data={"stream_system": True, "system_id": "default"})
+        remaining = SimpleNamespace(entry_id="legacy",
+                                    data={"product": "STREAM 5000", "system_id": "default"})
+        self.entries.append(remaining)
+        await self.ns["async_remove_entry"](self.hass, removed)
+        self.assertIs(self.systems["default"], system)
+
+    async def orphan_with_task(self, on_cancel=None):
+        system = self.ns["get_system"](self.hass, self.GROUP)
+        system._discovery_requested = True
+        started = asyncio.Event()
+
+        async def pending():
+            try:
+                started.set()
+                await asyncio.Future()
+            finally:
+                if on_cancel is not None:
+                    on_cancel(system)
+
+        task = asyncio.create_task(pending())
+        self.h.tasks.append(task)
+        system._entry_task = task
+        await started.wait()
+        removed = SimpleNamespace(entry_id="removed",
+                                  data={"stream_system": True, "system_id": self.GROUP})
+        await self.ns["async_remove_entry"](self.hass, removed)
+        self.assertTrue(task.cancelled())
+        return system
+
+    async def test_orphan_reclamation_cancels_and_awaits_creation_task(self):
+        system = await self.orphan_with_task()
+        self.assertNotIn(self.GROUP, self.systems)
+        self.assertTrue(system._entry_task is None or system._entry_task.done())
+
+    async def test_new_member_during_cancellation_preserves_runtime_and_can_discover(self):
+        def join(system):
+            physical = self.physical("joined")
+            physical.entry.data.update(system_id=self.GROUP, system_id_assigned=True)
+            self.ns["async_bind_system"](self.hass, physical)
+
+        system = await self.orphan_with_task(join)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertIn("joined", system.members)
+        self.assertFalse(system._discovery_requested)
+        system.async_update_source()
+        await self.drain()
+        self.assertIsNotNone(system.entry)
+        self.assertEqual(self.discovery_count, 1)
+
+    async def test_new_physical_config_during_cancellation_prevents_reclamation(self):
+        def add_config(system):
+            self.entries.append(SimpleNamespace(entry_id="not-loaded", data={
+                "product": "STREAM 5000", "system_id": self.GROUP, "system_id_assigned": True}))
+
+        system = await self.orphan_with_task(add_config)
+        self.assertIs(self.systems[self.GROUP], system)
+        self.assertFalse(system.members)
+
+    async def test_new_virtual_config_during_cancellation_prevents_reclamation(self):
+        def add_config(system):
+            self.entries.append(SimpleNamespace(entry_id="new-virtual", data={
+                "stream_system": True, "system_id": self.GROUP, "master_seen": True}))
+
+        system = await self.orphan_with_task(add_config)
+        self.assertIs(self.systems[self.GROUP], system)
+
+    async def test_replacement_runtime_during_cancellation_is_not_removed(self):
+        replacement = []
+
+        def replace(system):
+            new_system = self.ns["StreamSystemCoordinator"](self.hass, self.GROUP)
+            self.systems[self.GROUP] = new_system
+            replacement.append(new_system)
+
+        old_system = await self.orphan_with_task(replace)
+        self.assertIs(self.systems[self.GROUP], replacement[0])
+        self.assertIsNot(self.systems[self.GROUP], old_system)
+
+    async def test_cleanup_does_not_cancel_or_await_itself(self):
+        system = self.ns["get_system"](self.hass, self.GROUP)
+        current = asyncio.current_task()
+        system._entry_task = current
+        removed = SimpleNamespace(entry_id="self-removal",
+                                  data={"stream_system": True, "system_id": self.GROUP})
+        await self.ns["async_remove_entry"](self.hass, removed)
+        self.assertNotIn(self.GROUP, self.systems)
+        self.assertFalse(current.cancelled())

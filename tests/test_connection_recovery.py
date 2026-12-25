@@ -3,7 +3,6 @@ import asyncio
 import socket
 import struct
 import threading
-import sys
 import unittest
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -11,7 +10,6 @@ from unittest.mock import AsyncMock, Mock
 import test_device_identity as identity
 import test_number_controls as numbers
 
-sys.path.insert(0, str(identity.COMPONENT / "vendor"))
 from pymodbus.client import ModbusTcpClient
 from pymodbus.exceptions import ConnectionException, ModbusIOException
 from pymodbus.pdu import ExceptionResponse
@@ -333,6 +331,7 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.ns = harness.codec
         self.ns.update(threading=__import__("threading"), monotonic=lambda: 100,
                        ModbusTcpClient=Mock(), ConnectionException=OSError,
+                       ModbusIOException=ModbusIOException,
                        ExceptionResponse=ExceptionResponse,
                        LOGGER=__import__("logging").getLogger(__name__))
         self.client = self.ns["ModbusClient"]({"host": "192.0.2.1"})
@@ -343,7 +342,8 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
     def test_reconnect_closes_stale_socket_and_confirms_zero_reply(self):
         self.client.reconnect()
         self.transport.close.assert_called_once()
-        self.transport.read_holding_registers.assert_called_once_with(40001 + 0x0201, 2, slave=1)
+        self.transport.read_holding_registers.assert_called_once_with(
+            40001 + 0x0201, count=2, **{identity.DEVICE_ID_PARAMETER: 1})
         self.assertEqual(self.client.last_response, 100)
         self.assertFalse(self.client._interrupt_poll.is_set())
         self.ns["ModbusTcpClient"].assert_called_once_with(
@@ -426,7 +426,8 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.client.unit_id = 5
         self.client.address_offset = 0
         self.client.reconnect()
-        self.transport.read_holding_registers.assert_called_once_with(0x0201, 2, slave=5)
+        self.transport.read_holding_registers.assert_called_once_with(
+            0x0201, count=2, **{identity.DEVICE_ID_PARAMETER: 5})
 
     def test_write_acks_and_refusals_refresh_deadline_without_masking_write_errors(self):
         for dtype, method in (("UINT16", "write_register"), ("UINT32", "write_registers")):
@@ -445,7 +446,7 @@ class OwnClientRecoveryTests(unittest.IsolatedAsyncioTestCase):
 
 
 class TcpRecoveryTests(unittest.TestCase):
-    """Exercise the actual bundled transport, including complete TCP frames."""
+    """Exercise the installed transport, including complete TCP frames."""
 
     def run_probe(self, probe_response):
         harness = OwnClientRecoveryTests()

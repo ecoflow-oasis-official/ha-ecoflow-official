@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Add STREAM 3000 (`ES61`) with the same 92 Modbus points and virtual STREAM
+  system support as STREAM 5000 and STREAM AC 5000.
+- Support Delta4 (`D631`) and Delta4 Plus (`D641`) through manual setup and
+  mDNS discovery, with 75 protocol points per model. Keep all system and unit
+  entities on the corresponding physical device.
+- Add 12 D4 point definitions for meter power, battery operating status,
+  grid controls, remaining times, USB and 4+8 port power, and device switches.
+  Expose both grid controls as switches, translate the five battery states,
+  and display remaining times in minutes (`min`).
 - Read the firmware System group ID at Modbus 44101 (`0xAC45`) as UINT32.
   Group STREAM members by this ID while keeping it out of display names.
 - Reuse the existing virtual system and route data/control to the current
@@ -21,6 +30,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   longest-prefix matching for future model extensions.
 
 ### Changed
+- Remove inverter output and input power limit support from STREAM 5000 and
+  STREAM AC 5000. Offsets `0x1608` and `0x160A` remain supported on Delta4 and
+  Delta4 Plus. After updating, fully restart Home Assistant and manually delete
+  the two old STREAM entities.
+- Replace the bundled pymodbus and its global import-path override with the
+  HA-managed `pymodbus>=3.8.3,<3.17.0` dependency, supporting Home Assistant
+  2025.2 and newer. Use keyword `count` and detect the installed client's `slave`
+  or `device_id` parameter before sending requests, so old and new HA library
+  versions can coexist with this integration without retries or import overrides.
+- Exclude unpatched pymodbus 3.7.4, which fails TCP recovery tests due to
+  incomplete response handling; validate six supported library versions in CI,
+  including 3.16.2. Keep 3.17 and 4.x excluded pending compatibility validation.
 - Name virtual systems `EcoFLow STREAM System`, `EcoFLow STREAM System (2)`,
   and so on, using a saved display number independent of the firmware group ID.
   Migrate default entity ID prefixes to `ecoflow_stream_system_` and
@@ -29,18 +50,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Batch adjacent readable registers into FC03 requests of at most 125 words,
   without crossing address gaps or reading write-only points. Keep each block
   together when spreading polling across the configured scan interval.
-- Reduce a complete STREAM 5000 / STREAM AC 5000 scan from 93 individual
-  requests to 28 block requests with the current register schema. Both the
-  shared HA connection and bundled client remember rejected blocks and use
+- Batch a complete STREAM 5000 / STREAM AC 5000 scan of 91 readable points
+  into 29 block requests with the current register schema. Both the
+  shared HA connection and standalone client remember rejected blocks and use
   individual reads for those blocks until the integration is reloaded.
 
 ### Fixed
+- Use Home Assistant's DeviceInfo for physical devices and virtual STREAM systems.
+  Avoid deprecated dictionary access when updating device details or registering
+  and merging systems, while retaining support for older Home Assistant versions.
+- Recreate the STREAM virtual system when its physical and virtual entries
+  are both deleted and the device is added again without restarting Home Assistant.
+  Release the cached group only after all group configurations and runtime members
+  are gone; retain it during reloads and while other group members remain.
 - Load entities for an existing firmware-group virtual system even when no
   physical master is online during startup. Persist master confirmation when
   discovering the system, avoiding an empty device if the role changes before
   entity setup; keep entities unavailable until the master returns.
-- Set all eight STREAM power-limit controls (`0x1600`–`0x160E`, step 2) to
-  the confirmed range 0–100000 W instead of the UINT32 storage maximum.
+- Set the six supported STREAM power-limit controls (`0x1600`–`0x1606`, step 2,
+  plus `0x160C` and `0x160E`) to the confirmed range 0–100000 W instead of the
+  UINT32 storage maximum.
   Reject out-of-range, non-finite and fractional integer writes before Modbus I/O.
 - Expose Control Point options as semantic keys with translated labels, while
   continuing to write Modbus values 0–4. Its stored HA states are now `none`,
@@ -52,7 +81,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   values, and use input boxes for wide ranges so power setpoints can be entered.
 - Use the `model` TXT field for mDNS product identification instead of `product`.
 - Identify manually configured products by SN prefix (ES21: STREAM 5000,
-  ES22: STREAM AC 5000, otherwise PowerOcean) before loading supported registers.
+  ES22: STREAM AC 5000, D631: Delta4, D641: Delta4 Plus; otherwise PowerOcean)
+  before loading supported registers.
 - Correct existing manual entries on reload, and reload entities if the serial
   becomes available only after the initial setup.
 - Match manual setup, YAML import and mDNS discovery against both stored serial

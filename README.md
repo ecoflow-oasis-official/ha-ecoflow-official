@@ -10,18 +10,24 @@ Home Assistant custom integration that connects to EcoFlow inverters via **Modbu
 
 - **Full register coverage** — all documented Modbus points mapped to HA entities
 - **Auto-discovery** — devices broadcast via mDNS (`_ecoflow._tcp.local.`), appear in HA automatically
-- **Product filtering** — only loads registers supported by your device (STREAM 5000, STREAM AC 5000)
+- **Product filtering** — only loads registers supported by your device
+  (STREAM 3000, STREAM 5000, STREAM AC 5000)
 - **Region labels** — entity names start with the protocol region, such as
   `D1. Device serial number (SN)` and `S1. Current system fault count`.
-- **Zero dependencies** — pymodbus is vendored; installs offline with no pip requirements
+- **HA-managed dependencies** — supports pymodbus 3.8.3 through 3.16.x, installed by Home Assistant
 - **Shared Modbus connection** — on HA 2026.9+, reuses the built-in Modbus integration's connection so multiple integrations can share a single TCP link
+
+## Development guide
+
+If you have any questions, see the [**Ecoflow Local API Integration Guide**](https://developer.ecoflow.com/local-api/index.html?region=S3.+Control+-+Control).
 
 ## Supported Devices
 
 | Device | Registers | Status |
 |--------|-----------|--------|
-| STREAM 5000 | Full | Supported |
-| STREAM AC 5000 | Full | Supported |
+| STREAM 3000 | 92 | Supported |
+| STREAM 5000 | 92 | Supported |
+| STREAM AC 5000 | 92 | Supported |
 
 ## Installation
 
@@ -37,6 +43,17 @@ Home Assistant custom integration that connects to EcoFlow inverters via **Modbu
 
 Copy the `custom_components/ha_ecoflow_official` directory into your Home Assistant `config/custom_components/` folder and restart.
 
+### Upgrading
+
+Restart **Home Assistant fully** after installing an update, especially when
+upgrading from 1.3.2 or another release that bundled pymodbus. Reloading the
+integration alone can leave the previously imported library in memory. Keep
+your existing device configuration.
+
+STREAM 5000 and STREAM AC 5000 no longer expose inverter output or input power
+limits (`0x1608`, `0x160A`). After the restart, delete those leftover entities
+if they remain. Follow any additional migration notes in [CHANGELOG.md](CHANGELOG.md).
+
 ## Configuration
 
 ### Auto-Discovery (Recommended)
@@ -44,7 +61,8 @@ Copy the `custom_components/ha_ecoflow_official` directory into your Home Assist
 Devices advertise themselves via mDNS. Home Assistant will show a discovery notification — just click **Configure** and confirm.
 
 The `_ecoflow._tcp.local.` service TXT record uses `model` for the product
-model (for example, `STREAM AC 5000`) and `serial` for the device SN.
+model (for example, `STREAM 3000` or `STREAM AC 5000`) and `serial` for the
+device SN.
 
 ### UI Manual Setup
 
@@ -125,13 +143,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and contribution gu
 
 This project is licensed under the [MIT License](LICENSE).
 
-The vendored [pymodbus](https://github.com/pymodbus-dev/pymodbus) library is licensed under the [BSD-3-Clause License](custom_components/ha_ecoflow_official/vendor/LICENSE).
-
 ---
 
 [hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg
 [hacs-url]: https://hacs.xyz
-[ha-badge]: https://img.shields.io/badge/HA-2025.1%2B-41BDF5.svg
+[ha-badge]: https://img.shields.io/badge/HA-2025.2%2B-41BDF5.svg
 [ha-url]: https://www.home-assistant.io
 [license-badge]: https://img.shields.io/badge/License-MIT-yellow.svg
 [license-url]: LICENSE

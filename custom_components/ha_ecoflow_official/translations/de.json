@@ -544,6 +544,34 @@
       },
       "reg_1004": {
         "name": "D1. Systemgruppen-ID"
+      },
+      "reg_0286": {
+        "name": "S2. Zählerleistung"
+      },
+      "reg_081f": {
+        "name": "D3. Batteriebetriebszustand",
+        "state": {
+          "0": "Standby",
+          "1": "Laden",
+          "2": "Entladen",
+          "3": "Erzwungenes Laden der Batterie",
+          "4": "Batteriekalibrierung läuft"
+        }
+      },
+      "reg_2370": {
+        "name": "D3. Verbleibende SOC-Betriebszeit"
+      },
+      "reg_2372": {
+        "name": "D3. Verbleibende SOC-Ladezeit"
+      },
+      "reg_240a": {
+        "name": "D5. Leistung am USB-A-Anschluss"
+      },
+      "reg_240c": {
+        "name": "D5. Leistung am USB-C-Anschluss"
+      },
+      "reg_240e": {
+        "name": "D5. Leistung am 4+8-Anschluss"
       }
     },
     "number": {
@@ -693,6 +721,21 @@
       },
       "reg_2409": {
         "name": "D6. Bypass AC3 Schalter"
+      },
+      "reg_1618": {
+        "name": "S3. Netzanschlussschalter"
+      },
+      "reg_2500": {
+        "name": "D6. Schalter für Energiereserve"
+      },
+      "reg_2501": {
+        "name": "D6. Summer-Schalter"
+      },
+      "reg_2502": {
+        "name": "D6. X-Boost-Schalter"
+      },
+      "reg_1617": {
+        "name": "S3. Umschaltung Netz-/Inselbetrieb"
       }
     }
   }

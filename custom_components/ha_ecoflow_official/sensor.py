@@ -38,6 +38,7 @@ _MEASUREMENT_OFFSETS = frozenset({
     0x2202, 0x2204, 0x2206, 0x2207,  # Measured cell voltage/temp extremes.
     0x0225, 0x0243, 0x0245, 0x0247, 0x0249, 0x024B, 0x024D, 0x024F, 0x0251,
     0x2401, 0x2404, 0x2407,  # Bypass outlet power.
+    0x0286, 0x240A, 0x240C, 0x240E,  # Delta4 meter and output port power.
     0x0800, 0x0820, 0x1000, 0x1002, 0x2010,  # Current fault/device counts.
     *range(0x0821, 0x082D),  # Individual battery SOC.
     *range(0x2300, 0x230C),  # Individual battery SOH.
@@ -58,6 +59,8 @@ _BATTERY_CAPACITY_OFFSET = 0x0227
 # Enum sensors: offset -> {value: label}
 _ENUM_MAPS = {
     0x0001: {1: "Three-phase system", 2: "Single-phase system"},
+    0x081F: {0: "Standby", 1: "Charging", 2: "Discharging",
+             3: "Forced battery charging", 4: "Battery calibration in progress"},
     0x2400: {0: "Off grid", 1: "On grid"},
 }
 

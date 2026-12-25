@@ -9,7 +9,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -19,7 +19,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "W",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -29,7 +29,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -39,7 +39,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -49,7 +49,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -59,7 +59,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -69,7 +69,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -79,7 +79,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -89,7 +89,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -99,7 +99,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -109,7 +109,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -119,7 +119,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -129,7 +129,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -239,7 +239,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -249,7 +249,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -259,7 +259,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "S1. System Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -269,7 +269,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "RW",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -279,7 +279,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Inverter",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -299,7 +299,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S2. System Energy Flow",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -309,7 +309,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S2. System Energy Flow",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -319,7 +319,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S2. System Energy Flow",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -329,7 +329,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S2. System Energy Flow",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -339,7 +339,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "S2. System Energy Flow",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -359,7 +359,7 @@ REGISTERS = [
         "unit": "KWH",
         "permission": "R",
         "region": "S4. Energy Statistics",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -379,7 +379,7 @@ REGISTERS = [
         "unit": "KWH",
         "permission": "R",
         "region": "S4. Energy Statistics",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -399,7 +399,7 @@ REGISTERS = [
         "unit": "KWH",
         "permission": "R",
         "region": "S4. Energy Statistics",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -419,7 +419,7 @@ REGISTERS = [
         "unit": "KWH",
         "permission": "R",
         "region": "S4. Energy Statistics",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -439,7 +439,7 @@ REGISTERS = [
         "unit": "KWH",
         "permission": "R",
         "region": "S4. Energy Statistics",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -499,7 +499,7 @@ REGISTERS = [
         "unit": "KWH",
         "permission": "R",
         "region": "S4. Energy Statistics",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -569,7 +569,7 @@ REGISTERS = [
         "unit": "A",
         "permission": "RW",
         "region": "S3. Control - Grid",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -669,7 +669,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Grid",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -679,7 +679,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Grid",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -689,7 +689,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Grid",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -699,7 +699,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "RW",
         "region": "S3. Control - Battery",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -709,7 +709,7 @@ REGISTERS = [
         "unit": "WH",
         "permission": "R",
         "region": "S3. Control - Battery",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -769,7 +769,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -779,7 +779,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -819,7 +819,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Inverter",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -829,7 +829,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "S3. Control - Inverter",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -949,7 +949,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -959,7 +959,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -969,7 +969,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -979,7 +979,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -989,7 +989,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -999,7 +999,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1009,7 +1009,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1019,7 +1019,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1029,7 +1029,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1039,7 +1039,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1049,7 +1049,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1059,7 +1059,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1069,7 +1069,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "RW",
         "region": "S3. Control - Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1089,7 +1089,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1109,7 +1109,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 8,
     },
     {
@@ -1119,7 +1119,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1139,7 +1139,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 8,
     },
     {
@@ -1149,7 +1149,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1159,7 +1159,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1189,7 +1189,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1199,7 +1199,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1209,7 +1209,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1219,7 +1219,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1229,7 +1229,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1239,7 +1239,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1249,7 +1249,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1259,7 +1259,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1269,7 +1269,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1279,7 +1279,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1289,7 +1289,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D1. Device Info",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1379,7 +1379,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "D2. PV",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1389,7 +1389,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "D2. PV",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1399,7 +1399,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "D2. PV",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1409,7 +1409,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "D2. PV",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1479,7 +1479,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "RW",
         "region": "S3. Control - Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1489,7 +1489,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "RW",
         "region": "S3. Control - Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1499,7 +1499,7 @@ REGISTERS = [
         "unit": "℃",
         "permission": "R",
         "region": "D3. Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1509,7 +1509,7 @@ REGISTERS = [
         "unit": "℃",
         "permission": "R",
         "region": "D3. Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1519,7 +1519,7 @@ REGISTERS = [
         "unit": "mV",
         "permission": "R",
         "region": "D3. Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1529,7 +1529,7 @@ REGISTERS = [
         "unit": "mV",
         "permission": "R",
         "region": "D3. Battery",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -1539,7 +1539,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1549,7 +1549,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1559,7 +1559,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1569,7 +1569,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1669,7 +1669,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1679,7 +1679,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1689,7 +1689,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -1789,7 +1789,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 8,
     },
     {
@@ -1799,7 +1799,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 8,
     },
     {
@@ -1809,7 +1809,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D4. Battery Packs",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 8,
     },
     {
@@ -1989,7 +1989,7 @@ REGISTERS = [
         "unit": "Hz",
         "permission": "R",
         "region": "D5. Inverter",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -2009,7 +2009,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "R",
         "region": "D5. Inverter",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -2019,7 +2019,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "D5. Inverter",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -2029,7 +2029,7 @@ REGISTERS = [
         "unit": "W",
         "permission": "R",
         "region": "D5. Inverter",
-        "products": [],
+        "products": ["Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -2049,7 +2049,7 @@ REGISTERS = [
         "unit": "%",
         "permission": "RW",
         "region": "D6. Device Control",
-        "products": ["PowerOcean", "STREAM 5000", "STREAM AC 5000"],
+        "products": ["PowerOcean", "STREAM 3000", "STREAM 5000", "STREAM AC 5000"],
         "length": 0,
     },
     {
@@ -2059,7 +2059,7 @@ REGISTERS = [
         "unit": "/",
         "permission": "RW",
         "region": "D6. Device Control",
-        "products": ["STREAM 5000", "STREAM AC 5000"],
+        "products": ["STREAM 3000", "STREAM 5000", "STREAM AC 5000", "Delta4", "Delta4 Plus"],
         "length": 0,
     },
     {
@@ -2080,6 +2080,126 @@ REGISTERS = [
         "permission": "RW",
         "region": "D6. Device Control",
         "products": [],
+        "length": 0,
+    },
+    {
+        "offset": 0x0286,
+        "name": "Meter power",
+        "dtype": "FLOAT",
+        "unit": "W",
+        "permission": "R",
+        "region": "S2. System Energy Flow",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x081F,
+        "name": "Battery operating status",
+        "dtype": "UINT16",
+        "unit": "/",
+        "permission": "R",
+        "region": "D3. Battery",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x1617,
+        "name": "Grid/off-grid scene switch",
+        "dtype": "UINT16",
+        "unit": "/",
+        "permission": "RW",
+        "region": "S3. Control - Control",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x1618,
+        "name": "Grid connection switch",
+        "dtype": "UINT16",
+        "unit": "/",
+        "permission": "RW",
+        "region": "S3. Control - Control",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x2370,
+        "name": "SOC remaining available time",
+        "dtype": "UINT32",
+        "unit": "min",
+        "permission": "R",
+        "region": "D3. Battery",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x2372,
+        "name": "SOC remaining charge time",
+        "dtype": "UINT32",
+        "unit": "min",
+        "permission": "R",
+        "region": "D3. Battery",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x240A,
+        "name": "USB-A port power",
+        "dtype": "FLOAT",
+        "unit": "W",
+        "permission": "R",
+        "region": "D5. Inverter",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x240C,
+        "name": "USB-C port power",
+        "dtype": "FLOAT",
+        "unit": "W",
+        "permission": "R",
+        "region": "D5. Inverter",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x240E,
+        "name": "4+8 port power",
+        "dtype": "FLOAT",
+        "unit": "W",
+        "permission": "R",
+        "region": "D5. Inverter",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x2500,
+        "name": "Energy backup switch",
+        "dtype": "UINT16",
+        "unit": "/",
+        "permission": "RW",
+        "region": "D6. Device Control",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x2501,
+        "name": "Buzzer switch",
+        "dtype": "UINT16",
+        "unit": "/",
+        "permission": "RW",
+        "region": "D6. Device Control",
+        "products": ["Delta4", "Delta4 Plus"],
+        "length": 0,
+    },
+    {
+        "offset": 0x2502,
+        "name": "X-Boost switch",
+        "dtype": "UINT16",
+        "unit": "/",
+        "permission": "RW",
+        "region": "D6. Device Control",
+        "products": ["Delta4", "Delta4 Plus"],
         "length": 0,
     },
 ]

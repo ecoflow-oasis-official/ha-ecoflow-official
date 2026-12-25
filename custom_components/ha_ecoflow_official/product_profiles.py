@@ -10,8 +10,11 @@ DEFAULT_PRODUCT = "PowerOcean"
 
 # One model may have multiple prefixes. The longest matching prefix wins.
 PRODUCT_SN_PREFIXES: dict[str, tuple[str, ...]] = {
+    "STREAM 3000": ("ES61",),
     "STREAM 5000": ("ES21",),
     "STREAM AC 5000": ("ES22",),
+    "Delta4": ("D631",),
+    "Delta4 Plus": ("D641",),
 }
 
 

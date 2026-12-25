@@ -3,6 +3,7 @@
 DOMAIN = "ha_ecoflow_official"
 CONF_SYSTEM_ID = "system_id"
 DEFAULT_SYSTEM_ID = "default"
+STREAM_PRODUCTS = {"STREAM 3000", "STREAM 5000", "STREAM AC 5000"}
 SYSTEM_ENTRY = "stream_system"
 SYSTEM_NAME = "EcoFLow STREAM System"
 SYSTEM_GROUP_OFFSET = 0x1004
@@ -48,6 +49,11 @@ SWITCHES = {
     0x2409: (1, 0),  # Bypass AC3 switch
     0x0278: (1, 0),  # Force off-grid (AU)
     0x0276: (1, 2),  # Soft start switch (AU): 1=on, 2=off
+    0x1617: (1, 0),  # Grid/off-grid scene: 1=on grid, 0=off grid (Delta4).
+    0x1618: (1, 0),  # Grid connection switch (Delta4).
+    0x2500: (1, 0),  # Energy backup switch (Delta4).
+    0x2501: (1, 0),  # Buzzer switch (Delta4).
+    0x2502: (1, 0),  # X-Boost switch (Delta4).
 }
 
 # Registers rendered as dropdowns: offset -> {value: label}
