@@ -28,6 +28,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   in English, German, French, Italian, Dutch and Polish.
 - Editable product profile table with multiple SN prefixes per model and
   longest-prefix matching for future model extensions.
+- Options for devices: change the scan interval under **Configure** without
+  removing the entry. The entry reloads only when an option changes, not when
+  the integration itself stores serial or product updates.
+- Reconfigure for devices: change host, port and unit ID under **⋮ →
+  Reconfigure**, verified by reading the device. A different serial number at
+  the new address is refused. STREAM systems keep their firmware-read grouping
+  and still cannot be reconfigured.
 
 ### Changed
 - Remove inverter output and input power limit support from STREAM 5000 and

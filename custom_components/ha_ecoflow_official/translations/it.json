@@ -15,6 +15,15 @@
       "zeroconf_confirm": {
         "title": "Dispositivo ha EcoFlow official rilevato",
         "description": "Trovato {name}. Aggiungerlo?"
+      },
+      "reconfigure": {
+        "title": "Modifica connessione",
+        "description": "Aggiorna l'indirizzo di questo dispositivo EcoFlow. Il dispositivo deve essere raggiungibile e riportare lo stesso numero di serie.",
+        "data": {
+          "host": "Indirizzo IP",
+          "port": "Porta",
+          "unit_id": "ID unita"
+        }
       }
     },
     "error": {
@@ -22,7 +31,22 @@
     },
     "abort": {
       "already_configured": "Questo dispositivo e gia configurato",
-      "system_group_read_only": "L’ID del gruppo di sistema viene letto automaticamente dal dispositivo. Il raggruppamento manuale non è supportato."
+      "system_group_read_only": "L’ID del gruppo di sistema viene letto automaticamente dal dispositivo. Il raggruppamento manuale non è supportato.",
+      "wrong_device": "Il dispositivo a questo indirizzo è un altro dispositivo EcoFlow (il numero di serie non corrisponde).",
+      "reconfigure_successful": "La connessione è stata aggiornata"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni ha EcoFlow official",
+        "data": {
+          "scan_interval": "Intervallo di scansione (secondi)"
+        },
+        "data_description": {
+          "scan_interval": "Ogni quanto vengono letti tutti i registri. Intervalli più brevi generano più traffico Modbus."
+        }
+      }
     }
   },
   "entity": {

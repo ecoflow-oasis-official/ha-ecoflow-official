@@ -15,6 +15,15 @@
       "zeroconf_confirm": {
         "title": "ha EcoFlow official-apparaat gevonden",
         "description": "{name} gevonden. Toevoegen?"
+      },
+      "reconfigure": {
+        "title": "Verbinding wijzigen",
+        "description": "Werk het adres van dit EcoFlow-apparaat bij. Het apparaat moet bereikbaar zijn en hetzelfde serienummer melden.",
+        "data": {
+          "host": "IP-adres",
+          "port": "Poort",
+          "unit_id": "Unit-ID"
+        }
       }
     },
     "error": {
@@ -22,7 +31,22 @@
     },
     "abort": {
       "already_configured": "Dit apparaat is al geconfigureerd",
-      "system_group_read_only": "De systeemgroep-ID wordt automatisch van het apparaat gelezen. Handmatig groeperen wordt niet ondersteund."
+      "system_group_read_only": "De systeemgroep-ID wordt automatisch van het apparaat gelezen. Handmatig groeperen wordt niet ondersteund.",
+      "wrong_device": "Het apparaat op dit adres is een ander EcoFlow-apparaat (het serienummer komt niet overeen).",
+      "reconfigure_successful": "De verbinding is bijgewerkt"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ha EcoFlow official opties",
+        "data": {
+          "scan_interval": "Scan-interval (seconden)"
+        },
+        "data_description": {
+          "scan_interval": "Hoe vaak alle registers worden gelezen. Kortere intervallen betekenen meer Modbus-verkeer."
+        }
+      }
     }
   },
   "entity": {

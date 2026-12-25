@@ -1,4 +1,4 @@
-"""Config flow: manual form, mDNS auto-discovery and YAML import."""
+"""Config flow: manual form, mDNS auto-discovery, YAML import, reconfigure and options."""
 
 import logging
 
@@ -6,6 +6,7 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PORT
+from homeassistant.core import callback
 
 from .const import (
     CONF_ADDRESS_OFFSET,
@@ -73,9 +74,65 @@ class EcoFlowModbusFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
                   **({DEVICE_GROUP_ID: int(group)} if group.isdigit() else {})},
         )
 
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return EcoFlowModbusOptionsFlow()
+
+    @classmethod
+    @callback
+    def async_supports_options_flow(cls, config_entry):
+        """STREAM systems have no own connection; only devices have options."""
+        return not config_entry.data.get(SYSTEM_ENTRY)
+
     async def async_step_reconfigure(self, user_input=None):
-        """System groups are read from firmware rather than configured here."""
-        return self.async_abort(reason="system_group_read_only")
+        """Change a device's connection; system groups are read from firmware."""
+        entry = self._get_reconfigure_entry()
+        if entry.data.get(SYSTEM_ENTRY):
+            return self.async_abort(reason="system_group_read_only")
+        errors = {}
+        if user_input is not None:
+            conf = {**entry.data, **user_input}
+            try:
+                reachable, serial = await probe_device(self.hass, conf)
+            except Exception:  # noqa: BLE001
+                reachable, serial = False, None
+            stored = entry.data.get("serial")
+            if not reachable:
+                errors["base"] = "cannot_connect"
+            elif serial and stored and serial != stored:
+                return self.async_abort(reason="wrong_device")
+            elif serial and any(
+                other.entry_id != entry.entry_id and (
+                    other.unique_id == serial or other.data.get("serial") == serial)
+                for other in self._async_current_entries()
+            ):
+                return self.async_abort(reason="already_configured")
+            else:
+                updates = dict(user_input)
+                if serial:
+                    updates["serial"] = serial
+                # Endpoint-based IDs from older entries would go stale.
+                unique_id = entry.unique_id
+                old_endpoint = f"{entry.data[CONF_HOST]}:{entry.data.get(CONF_PORT, DEFAULT_PORT)}"
+                if serial:
+                    unique_id = serial
+                elif unique_id in (None, old_endpoint):
+                    unique_id = f"{user_input[CONF_HOST]}:{user_input[CONF_PORT]}"
+                return self.async_update_reload_and_abort(
+                    entry, unique_id=unique_id, data_updates=updates)
+        defaults = user_input or entry.data
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=vol.Schema({
+                vol.Required(CONF_HOST, default=defaults.get(CONF_HOST)): str,
+                vol.Required(CONF_PORT, default=defaults.get(CONF_PORT, DEFAULT_PORT)): int,
+                vol.Optional(
+                    CONF_UNIT_ID, default=defaults.get(CONF_UNIT_ID, DEFAULT_UNIT_ID)
+                ): int,
+            }),
+            errors=errors,
+        )
 
     async def _async_check_device(self, data, *, discovery=False):
         """Match stored identity and endpoint across all setup sources."""
@@ -187,4 +244,23 @@ class EcoFlowModbusFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         # ConfigEntryNotReady on failure (shown in UI with a retry button).
         return self.async_create_entry(
             title=f"ha EcoFlow official ({stacked[CONF_HOST]})", data=stacked
+        )
+
+
+class EcoFlowModbusOptionsFlow(config_entries.OptionsFlow):
+    """Change polling for a device without removing and re-adding it."""
+
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            # The entry's update listener reloads it with the new interval.
+            return self.async_create_entry(data=user_input)
+        current = {**self.config_entry.data, **self.config_entry.options}
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required(
+                    CONF_SCAN_INTERVAL,
+                    default=current.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
+                ): vol.All(vol.Coerce(int), vol.Range(min=1, max=3600)),
+            }),
         )
